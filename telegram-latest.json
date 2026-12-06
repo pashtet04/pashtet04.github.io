@@ -1,14 +1,14 @@
 {
   "channel": "kubertat",
-  "post": "kubertat/493",
-  "url": "https://t.me/kubertat/493",
-  "text": "Sloth — генератор SLO для Prometheus\n\nSloth автоматизирует создание SLO. Вы описываете SLO в YAML-спецификации, а эта штука генерирует готовые правила для Prometheus.\n\nМожно задать:\n\n🚀 сервис и команду-владельца\n\n🚀 целевую доступность, например 99,9%\n\n🚀 PromQL-запросы для общего количества и ошибочных запросов\n\n🚀 метки и аннотации\n\n🚀 правила маршрутизации уведомлений\n\nНа основании спецификации Sloth создаёт:\n\n🚀 recording rules для расчёта SLI в нескольких временных окнах\n\n🚀 метрики с информацией о SLO и бюджете ошибок\n\n🚀 предупреждающие и критические алерты\n\n🚀 правила Multi-Window Multi-Burn-Rate, основанные на подходе Google SRE\n\n🚀 данные для готового дашборда Grafana\n\nПоддерживаются несколько способов использования:\n\n🚀 CLI для генерации правил из файлов\n\n🚀 проверка спецификаций в CI/CD и GitOps-процессах\n\n🚀 Kubernetes Controller с CRD\n\n🚀 Prometheus Operator\n\n🚀 формат OpenSLO\n\n🚀 подключаемые SLI- и SLO-плагины\n\n🚀 библиотека для интеграции с Go-приложениями\n\nУ Sloth также есть встроенный веб-интерфейс для просмотра SLO и онлайн-редактор, в котором можно составить спецификацию и сразу проверить результат.\n\nОсновное преимущество инструмента — единый способ описания SLO для разных сервисов и команд. Инженерам не придется вручную копировать правила и адаптировать их для каждого приложения.\n\nSloth не определит полезный SLO за вас. Команде по итогу всё равно нужно выбрать значимый для пользователей показатель и написать PromQL-запросы. Инструмент возьмет на себя лишь механическую часть: формирование единообразных метрик, временных окон и burn-rate-алертов.\n\n👉 Сайт и документация Sloth\n\n👉 Репозиторий на GitHub\n\nP.S. У кого есть практический опыт применения Sloth, отпишитесь в комментах пжл.\n\n📱 Telegram | 📲 MAX",
-  "published_at": "2026-11-26T07:29:26+00:00",
-  "views": 135,
-  "comments": 7,
-  "reactions": null,
-  "forwards": 5,
+  "post": "kubertat/494",
+  "url": "https://t.me/kubertat/494",
+  "text": "💊💊💊 KEP-4080: Kubernetes will finally let you throw containers out of its core\n\nContainers live in the core of Kubernetes, and that ties the whole project to Linux and to a single way of running workloads. KEP-4080 splits the kube-apiserver code into a generic part and a container part, so you can build a Kubernetes API server with no pods at all.\n\nWe took that idea as far as it goes and tested it on a real bench. A core without pods, nodes or services managed machines on Linux, FreeBSD, OpenBSD, NetBSD, illumos, Plan 9, macOS, Windows and Android in a single cluster. Google Chrome ran as a cluster workload, and its open tabs moved from a MacBook to Windows, then to an Android phone and back. Pods and nodes came back as a separate module that plugs in with one kubectl apply, and a second module ran the same pods in FreeBSD jails and illumos zones. In the end, one Deployment spread its pods across seven operating systems.\n\nFull story: https://aenix.io/blog/2026/12/kep-4080-kubernetes-without-containers/",
+  "published_at": "2026-12-05T19:56:55+00:00",
+  "views": 98,
+  "comments": 0,
+  "reactions": 6,
+  "forwards": 0,
   "image": "telegram-latest.jpg",
   "error": null,
-  "updated_at": "2026-12-05T19:15:48.531799+00:00"
+  "updated_at": "2026-12-06T01:00:07.817513+00:00"
 }

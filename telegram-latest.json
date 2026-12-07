@@ -4,11 +4,11 @@
   "url": "https://t.me/kubertat/494",
   "text": "💊💊💊 KEP-4080: Kubernetes will finally let you throw containers out of its core\n\nContainers live in the core of Kubernetes, and that ties the whole project to Linux and to a single way of running workloads. KEP-4080 splits the kube-apiserver code into a generic part and a container part, so you can build a Kubernetes API server with no pods at all.\n\nWe took that idea as far as it goes and tested it on a real bench. A core without pods, nodes or services managed machines on Linux, FreeBSD, OpenBSD, NetBSD, illumos, Plan 9, macOS, Windows and Android in a single cluster. Google Chrome ran as a cluster workload, and its open tabs moved from a MacBook to Windows, then to an Android phone and back. Pods and nodes came back as a separate module that plugs in with one kubectl apply, and a second module ran the same pods in FreeBSD jails and illumos zones. In the end, one Deployment spread its pods across seven operating systems.\n\nFull story: https://aenix.io/blog/2026/12/kep-4080-kubernetes-without-containers/",
   "published_at": "2026-12-05T19:56:55+00:00",
-  "views": 160,
+  "views": 168,
   "comments": 0,
   "reactions": 14,
   "forwards": 1,
   "image": "telegram-latest.jpg",
   "error": null,
-  "updated_at": "2026-12-06T17:54:00.686629+00:00"
+  "updated_at": "2026-12-07T00:15:42.442107+00:00"
 }

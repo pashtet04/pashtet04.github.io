@@ -7,19 +7,203 @@
   <meta name="color-scheme" content="light dark">
   <title>Pavel Klyuev</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; padding: 0 24px; min-height: 100vh; display: grid; place-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    main { font-size: clamp(1.6rem, 5vw, 2.5rem); padding-inline-start: 2ch; }
-    h1 { font-size: inherit; text-indent: -2ch; font-weight: 600; margin: 0 0 .65rem; }
-    h1::before { content: "$ "; color: #21805a; }
-    p { font-size: clamp(.85rem, 2.5vw, 1rem); line-height: 1.6; margin: 0; }
-    @media (prefers-color-scheme: dark) { h1::before { color: #80c99b; } }
+    :root {
+      color-scheme: light dark;
+      --bg: #fcfcfb;
+      --tile: #fff;
+      --ink: #182224;
+      --muted: #556365;
+      --line: #d9e0df;
+      --accent: #187858;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101415;
+        --tile: #191f21;
+        --ink: #edf4f1;
+        --muted: #b3c1c1;
+        --line: #353f40;
+        --accent: #7ed6a7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    main { width: min(100%, 47rem); }
+    header {
+      width: fit-content;
+      margin: 0 auto clamp(2rem, 6vh, 3.5rem);
+      padding-inline-start: 2ch;
+      font-size: clamp(1.6rem, 5vw, 2.5rem);
+    }
+    h1 { font-size: inherit; text-indent: -2ch; font-weight: 600; margin: 0 0 .45rem; }
+    h1::before { content: "$ "; color: var(--accent); }
+    header p { margin: 0; font-size: clamp(.85rem, 2.5vw, 1rem); line-height: 1.6; }
+    h2 {
+      display: flex;
+      align-items: center;
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+    h2::after { content: ""; flex: 1; margin: 0 .8rem; height: 1px; background: var(--line); }
+    h2 span { order: 1; color: var(--accent); }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 1rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    li {
+      display: grid;
+      justify-items: center;
+      grid-template-rows: auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.45rem .5rem;
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      box-shadow: 0 2px 0 var(--line);
+      background: var(--tile);
+      font-size: .9375rem;
+      line-height: 1.45;
+      text-align: center;
+      text-wrap: balance;
+    }
+    svg { width: 4.5rem; height: 4.5rem; fill: #182338; shape-rendering: crispEdges; }
+    @media (max-width: 44rem) {
+      body { padding: 1.5rem .75rem; }
+      ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+      li { font-size: clamp(.8125rem, 3.3vw, .9375rem); gap: .625rem; padding: 1rem .375rem; }
+      svg { width: 3rem; height: 3rem; }
+    }
+    @media (max-width: 22.5rem) {
+      body { padding: 1rem .5rem; }
+      header { margin-bottom: 1.5rem; }
+      ul { gap: .5rem; }
+      li {
+        font-size: clamp(.75rem, 3.75vw, .8125rem);
+        letter-spacing: -.02em;
+        padding: .875rem .25rem;
+      }
+    }
+    @media (max-width: 19rem) {
+      ul { grid-template-columns: 1fr; }
+      header { padding-inline-start: 0; }
+      h1 { text-indent: 0; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Pavel Klyuev</h1>
-    <p>SRE / Platform Engineer</p>
+    <header>
+      <h1>Pavel Klyuev</h1>
+      <p>SRE / Platform Engineer</p>
+    </header>
+
+    <section aria-labelledby="achievements">
+      <h2 id="achievements">Achievements unlocked <span aria-hidden="true">6/6</span></h2>
+      <ul role="list">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 1h6v1h2v2h1v6h1v2h1v2h1v4h1v2h-1v1h-2v1h-4v-1H9v1H5v-1H3v-1H2v-2h1v-4h1v-2h1v-2h1V4h1V2h2z"/>
+            <path fill="#394962" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
+            <path fill="#f6f9ff" d="M8 5h3v1h2V5h3v4h-1v2h1v2h1v3h-1v2h-1v2H9v-2H8v-2H7v-3h1v-2h1V9H8z"/>
+            <path fill="#c1d7e7" d="M15 12h1v1h1v3h-1v2h-1v2H9v-1h4v-1h1v-2h1z"/>
+            <path d="M9 6h1v2H9zM14 6h1v2h-1zM10 8h4v1h1v1h-1v1h-4v-1H9V9h1zM4 16h4v1h1v2H4zM16 16h4v3h-5v-2h1z"/>
+            <path fill="#ffac2d" d="M10 9h4v1h-4zM4 17h3v1h1v3H5v-1H3v-2h1zM17 17h3v1h1v2h-2v1h-3v-3h1z"/>
+            <path fill="#ffde68" d="M4 17h3v1H4zM17 17h3v1h-3zM10 9h2v1h-2z"/>
+          </svg>
+          <span>10+ years <br>running Linux</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 1h6v1h2v2h2v1h2v1h1v2h1v4h-1v1h-1v1H3v-1H2v-1H1V8h1V6h2V5h2V4h1V2h2z"/>
+            <path fill="#94d0ff" d="M9 2h6v1h2v2h2v1h2v2h1v4H2V8h1V7h1V6h3V4h1V3h1z"/>
+            <path fill="#e3f7ff" d="M9 2h6v1h-5v1H9v2H7V4h1V3h1zM4 6h3v1H4zM2 8h1V7h1v2H3v2H2z"/>
+            <path fill="#5097ea" d="M15 4h1v1h1v1h-2zM18 6h2v1h-2zM20 7h1v1h1v4h-2z"/>
+            <path d="M5 8h14v1h1v12h-1v1H5v-1H4V9h1z"/>
+            <path fill="#4065bb" d="M5 10h14v4H5zM5 16h14v4H5z"/>
+            <path fill="#759ff7" d="M5 10h13v3H5zM5 16h13v3H5z"/>
+            <path fill="#c5eaff" d="M6 9h12v1H6zM5 15h14v1H5z"/>
+            <path d="M6 11h7v2H6zM6 17h7v2H6zM15 10h3v3h-3zM15 16h3v3h-3z"/>
+            <path fill="#67ffd2" d="M16 11h1v1h-1zM16 17h1v1h-1z"/>
+          </svg>
+          <span>Built a private <br>Kubernetes cloud</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
+            <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
+            <path fill="#d47b22" d="M10 7h9v2h-9zM10 11h9v2h-9zM10 15h9v2h-9zM10 18h9v1h-2v1h-7z"/>
+            <path fill="#ffbf32" d="M11 5h6v1h2v1h-2v1h-6V7h-1V6h1zM11 10h8v1h-2v1h-6zM11 14h8v1h-2v1h-6zM11 18h7v1h-7z"/>
+            <path fill="#fff28a" d="M11 5h6v1h-6zM15 8h2v1h-2zM15 12h2v1h-2zM15 16h2v1h-2z"/>
+            <path d="M6 9h5v1h2v1h1v2h1v5h-1v2h-1v1h-2v1H6v-1H4v-1H3v-2H2v-5h1v-2h1v-1h2z"/>
+            <path fill="#ee8922" d="M6 10h5v1h2v2h1v5h-1v2h-2v1H6v-1H4v-2H3v-5h1v-2h2z"/>
+            <path fill="#ffca36" d="M6 10h5v1h1v2h1v5h-2v2H6v-1H4v-2H3v-4h1v-2h2z"/>
+            <path fill="#fff7a8" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
+            <path fill="#944316" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
+          </svg>
+          <span title="Estimated savings on compute and storage compared with AWS and Google Cloud on-demand rates.">Saved ~€100K/year <br>vs on-demand rates</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
+            <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
+            <path fill="#99f3d0" d="M3 4h18v1h-1v1H4v1H3v11H2V5h1z"/>
+            <path d="M3 7h18v11H3zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8z"/>
+            <path fill="#25374a" d="M4 8h16v1H5v8H4z"/>
+            <path fill="#6cf3ad" d="M6 9h2v1h1v1h1v1h1v1h-1v1H9v1H8v1H6v-1h1v-1h1v-1h1v-1H8v-1H7v-1H6zM11 15h5v1h-5z"/>
+            <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
+            <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
+          </svg>
+          <span>48% lower cost <br>per passing CI run</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5h4v1h1v1h1v6H9v1h1v6H1v-4h1v-1h1v-1h1v-1H3v-1H2V7h1V6h1zM16 5h4v1h1v1h1v5h-1v1h-1v1h1v1h1v1h1v4h-9v-6h1v-1h-1V7h1V6h1z"/>
+            <path fill="#b69af7" d="M4 6h4v1h1v2H4v1H3V7h1zM4 15h4v4H2v-3h2z"/>
+            <path fill="#589ff1" d="M16 6h4v1h1v3h-1V9h-5V7h1zM16 15h4v1h2v3h-6z"/>
+            <path fill="#ffcb97" d="M4 9h4v4H4v-1H3v-2h1z"/>
+            <path fill="#c88b64" d="M16 9h4v1h1v2h-1v1h-4z"/>
+            <path d="M5 10h1v1H5zM18 10h1v1h-1zM10 2h5v1h1v1h1v8h-1v1h-1v1h1v1h1v1h1v1h1v5H5v-5h1v-1h1v-1h1v-1h1v-1H8v-1H7V5h1V4h1V3h1z"/>
+            <path fill="#ac5636" d="M10 3h5v1h1v5H8V5h2z"/>
+            <path fill="#f7944f" d="M10 3h4v1h-3v1H9v1H8V5h1V4h1z"/>
+            <path fill="#ffbb86" d="M10 7h1v1h4v1h1v2h-1v1h-1v1h-4v-1H9v-1H8V9h1V8h1zM10 14h4v2h-4z"/>
+            <path d="M10 9h1v2h-1zM13 9h1v2h-1z"/>
+            <path fill="#24a579" d="M8 15h2v1h1v1h2v-1h1v-1h2v2h2v4H6v-4h2z"/>
+            <path fill="#7be0ad" d="M8 15h2v1H8zM6 17h2v2H7v2H6zM10 16h1v1h-1zM11 17h2v1h-2z"/>
+          </svg>
+          <span>Led a team <br>of 4 SREs</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h6v1h2v1h2V5h2V4h6v2h2v14h-9v1h-4v-1H1V6h2z"/>
+            <path fill="#c7483c" d="M2 7h20v12h-9v1h-2v-1H2z"/>
+            <path fill="#e69d5a" d="M3 6h6v1h6V6h6v12h-7v1h-4v-1H3z"/>
+            <path fill="#fff3c9" d="M4 5h5v1h2v1h2V6h2V5h5v11h-6v1h-1v1h-2v-1h-1v-1H4z"/>
+            <path fill="#dfba80" d="M11 7h2v11h-2zM4 16h6v1H4zM14 16h6v1h-6z"/>
+            <path fill="#9c7657" d="M5 8h4v1H5zM5 10h5v1H5zM5 12h4v1H5zM14 8h5v1h-5zM14 10h4v1h-4zM14 12h5v1h-5z"/>
+            <path fill="#e25541" d="M15 14h3v6h-1v-1h-1v1h-1z"/>
+            <path fill="#ff9163" d="M15 14h1v4h-1z"/>
+          </svg>
+          <span>Still reads <br>man pages</span>
+        </li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="224" viewBox="0 0 600 224" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cap" x2="0" y2="1">
+      <stop stop-color="#3c3c3f"/>
+      <stop offset="1" stop-color="#272729"/>
+    </linearGradient>
+    <pattern id="key" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="36" height="35" rx="5" fill="url(#cap)" stroke="#48484a"/>
+    </pattern>
+    <pattern id="fn" width="40" height="24" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="36" height="20" rx="4" fill="url(#cap)"/>
+    </pattern>
+    <pattern id="wide" width="50" height="40" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="46" height="35" rx="5" fill="url(#cap)" stroke="#48484a"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="224" rx="7" fill="#111113"/>
+  <rect width="600" height="24" fill="url(#fn)"/>
+  <g transform="translate(0 24)" fill="url(#cap)" stroke="#48484a">
+    <rect width="520" height="40" fill="url(#key)" stroke="none"/>
+    <rect x="522" y="2" width="76" height="35" rx="5"/>
+    <rect x="2" y="42" width="56" height="35" rx="5"/>
+    <rect transform="translate(60 40)" width="480" height="40" fill="url(#key)" stroke="none"/>
+    <rect x="542" y="42" width="56" height="35" rx="5"/>
+    <rect x="2" y="82" width="66" height="35" rx="5"/>
+    <rect transform="translate(70 80)" width="440" height="40" fill="url(#key)" stroke="none"/>
+    <rect x="512" y="82" width="86" height="35" rx="5"/>
+    <rect x="2" y="122" width="86" height="35" rx="5"/>
+    <rect transform="translate(90 120)" width="400" height="40" fill="url(#key)" stroke="none"/>
+    <rect x="492" y="122" width="106" height="35" rx="5"/>
+    <rect y="160" width="200" height="40" fill="url(#wide)" stroke="none"/>
+    <rect x="202" y="162" width="196" height="35" rx="5"/>
+    <rect x="400" y="160" width="200" height="40" fill="url(#wide)" stroke="none"/>
+  </g>
+  <g fill="#bbbcc0" font-family="monospace" font-size="12">
+    <text x="17" y="48" textLength="486" lengthAdjust="spacing">~1234567890-=</text>
+    <text x="77" y="88" textLength="446" lengthAdjust="spacing">QWERTYUIOP[]</text>
+    <text x="87" y="128" textLength="406" lengthAdjust="spacing">ASDFGHJKL;'</text>
+    <text x="107" y="168" textLength="366" lengthAdjust="spacing">ZXCVBNM,./</text>
+    <g font-size="9">
+      <text x="10" y="16">esc</text><text x="548" y="48">back</text>
+      <text x="12" y="88">tab</text><text x="12" y="128">caps</text><text x="545" y="128">enter</text>
+      <text x="12" y="168">shift</text><text x="552" y="168">shift</text>
+      <text x="12" y="207">ctrl</text><text x="69" y="207">fn</text><text x="115" y="207">alt</text>
+      <text x="161" y="207">super</text><text x="417" y="207">alt</text>
+    </g>
+  </g>
+</svg>

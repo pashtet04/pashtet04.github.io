@@ -79,7 +79,17 @@
       color: var(--ink);
       font-family: var(--sans);
     }
-    main { width: min(100%, 47rem); margin: 0 auto; }
+    main {
+      --extra: 0px;
+      --screen: 100vh;
+      --scene: 180vh;
+      width: min(100%, 47rem);
+      margin: 0 auto;
+      overflow-anchor: none;
+    }
+    @supports (height: 100svh) {
+      main { --screen: 100svh; --scene: 180svh; }
+    }
     header {
       position: sticky;
       top: 0;
@@ -152,11 +162,10 @@
     li button:focus::after { box-shadow: inset 0 0 0 2px var(--accent); }
     li button:focus:not(:focus-visible)::after { box-shadow: none; }
     li.open { background: var(--active); border-color: var(--accent); box-shadow: 0 2px 0 var(--oak); }
+    /* Keep the manual beside the entire grid when the margins are wide enough. */
     [role="tooltip"] {
       position: fixed;
-      z-index: 2;
-      width: min(27.5rem, 100% - 24px);
-      padding-bottom: 10px;
+      width: min(25rem, var(--room));
       color: #25221f;
       font: 400 .9375rem/1.45 var(--mono);
       letter-spacing: normal;
@@ -165,13 +174,14 @@
       overflow-wrap: anywhere;
     }
     [role="tooltip"] > div {
-      padding: 1rem 1.25rem 1.125rem;
-      border-radius: .3125rem;
+      padding: 1rem 1.125rem;
+      border-radius: .5rem;
       background: var(--tip);
-      box-shadow: 0 4px 14px #14110f26, inset 0 0 0 1px var(--tip-line);
+      box-shadow: 0 2px 0 var(--tip-line), inset 0 0 0 1px var(--tip-line);
     }
     .masthead {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
       gap: .5rem;
@@ -179,15 +189,15 @@
       border-bottom: 1px solid var(--tip-line);
       text-transform: uppercase;
     }
-    .masthead span { font-size: .875em; color: #62594f; text-align: right; }
+    .masthead span { font-size: .875em; color: #62594f; }
     .stats {
       display: flex;
       padding: .5rem 0;
       border-bottom: 1px solid var(--tip-line);
     }
     .stats > div { flex: 1; }
-    .stats > div + div { padding-left: 1.25rem; border-left: 1px solid var(--tip-line); }
-    .stats strong { display: block; font-size: 2.25rem; line-height: 1.5; }
+    .stats > div + div { padding-left: 1rem; border-left: 1px solid var(--tip-line); }
+    .stats strong { display: block; font-size: 2rem; line-height: 1.5; }
     .stats span { display: block; font: 400 .9375rem/1.4 var(--sans); color: #574f45; }
     [role="tooltip"] dl { margin: 0; display: grid; gap: .625rem; padding-top: .625rem; }
     [role="tooltip"] dt {
@@ -196,23 +206,52 @@
       font-weight: 700;
       text-transform: uppercase;
     }
-    [role="tooltip"] dd { margin: .125rem 0 0 2ch; }
-    #man { width: min(17rem, 100% - 24px); }
+    [role="tooltip"] dd { margin: .125rem 0 0; }
     #man code { font: inherit; }
     #man code::before { content: "$ "; color: #775634; }
-    [role="tooltip"]::after {
+    @media (max-width: 90rem), (max-height: 48rem) {
+      [role="tooltip"] { font-size: .875rem; line-height: 1.4; }
+      [role="tooltip"] > div { padding: .875rem; }
+      [role="tooltip"] dl { gap: .5rem; padding-top: .5rem; }
+      .stats strong { font-size: 1.75rem; }
+      .stats span { font-size: .8125rem; }
+      .stats > div + div { padding-left: .75rem; }
+    }
+
+    /* Smaller screens get a full-width disclosure below the selected row. */
+    #cards.inline button::before {
+      content: "+";
+      position: absolute;
+      top: .375rem; right: .625rem;
+      color: var(--accent);
+      font: .9375rem/1 var(--mono);
+    }
+    #cards.inline .open button::before { content: "−"; }
+    #cards.inline [role="tooltip"] {
+      position: absolute;
+      top: calc(100% + .875rem);
+      width: var(--room);
+    }
+    #cards.inline [role="tooltip"]::before {
       content: "";
       position: absolute;
       left: var(--anchor);
-      bottom: 5px;
+      top: -5px;
       width: 10px;
       height: 10px;
       background: var(--tip);
-      box-shadow: 1px 1px var(--tip-line);
+      box-shadow: -1px -1px var(--tip-line);
       transform: translateX(-50%) rotate(45deg);
     }
-    [role="tooltip"].below { padding: 10px 0 0; }
-    [role="tooltip"].below::after { top: 5px; bottom: auto; box-shadow: -1px -1px var(--tip-line); }
+    #cards.expanded { grid-auto-rows: auto; align-items: start; }
+    #cards.expanded li { height: var(--card-height); }
+    #cards.expanded .open { margin-bottom: var(--extra); }
+    @media (min-width: 35rem) {
+      #cards.inline dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+      #cards.inline dl > div:only-child { grid-column: 1 / -1; }
+      #cards.inline .stats > div { display: flex; align-items: baseline; gap: .75rem; }
+      #cards.inline .stats span { margin-left: .5rem; }
+    }
     @media (max-height: 50rem), (max-width: 44rem) {
       li { gap: .625rem; padding: .875rem .5rem; }
     }
@@ -245,55 +284,6 @@
     @media (max-width: 44rem) and (max-height: 44rem) {
       li { gap: .5rem; padding-top: .625rem; padding-bottom: .625rem; }
       svg { width: 2.625rem; height: 2.625rem; }
-    }
-    @media (max-width: 26rem) {
-      [role="tooltip"] { font-size: .875rem; }
-      [role="tooltip"] > div { padding: .875rem; }
-      .stats strong { font-size: 1.875rem; }
-      .stats span { font-size: .8125rem; }
-      .stats > div + div { padding-left: .75rem; }
-    }
-    @media (max-height: 52rem) {
-      [role="tooltip"] { font-size: .875rem; line-height: 1.4; }
-      [role="tooltip"] > div { padding: .75rem 1rem; }
-      [role="tooltip"] dl { gap: .5rem; padding-top: .5rem; }
-      .stats { padding: .375rem 0; }
-      .stats strong { font-size: 1.875rem; }
-    }
-    @media (max-height: 44rem), (max-width: 22rem) and (max-height: 50rem) {
-      [role="tooltip"] { font-size: .84375rem; line-height: 1.3; }
-      [role="tooltip"] > div { padding: .5rem .625rem; }
-      .masthead { padding-bottom: .25rem; }
-      .stats { padding: .125rem 0 .25rem; }
-      .stats strong { font-size: 1.625rem; }
-      .stats span { font-size: .8125rem; }
-      [role="tooltip"] dl { gap: .1875rem; padding-top: .25rem; }
-      [role="tooltip"] dd { margin: 0 0 0 1ch; }
-    }
-    [role="tooltip"].side { width: min(27.5rem, var(--room)); padding: 0 10px; }
-    [role="tooltip"].side::after {
-      top: var(--anchor);
-      left: 5px;
-      box-shadow: -1px 1px var(--tip-line);
-      transform: translateY(-50%) rotate(45deg);
-    }
-    [role="tooltip"].side.left::after {
-      left: auto;
-      right: 5px;
-      box-shadow: 1px -1px var(--tip-line);
-    }
-    @media (max-height: 36rem) {
-      [role="tooltip"]:not(.side) dt, [role="tooltip"]:not(.side) dd { display: inline; }
-      [role="tooltip"]:not(.side) dt { margin-right: .5rem; }
-      [role="tooltip"]:not(.side) dd { margin: 0; }
-      .stats strong { font-size: 1.375rem; }
-      [role="tooltip"]:not(.side) { width: min(52rem, 100% - 24px); }
-      .stats > div + div { padding-left: .625rem; }
-    }
-    @media (min-width: 34rem) and (max-height: 36rem) {
-      [role="tooltip"]:not(.side) .stats > div { display: flex; align-items: baseline; gap: .625rem; }
-      [role="tooltip"]:not(.side) dl { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
-      [role="tooltip"]:not(.side) dl > div:nth-child(odd):last-child { grid-column: 1 / -1; }
     }
     /* The two sections also work as an ordinary document, without motion or JS. */
     .jump {
@@ -423,7 +413,8 @@
     .prompt b { color: #9fdab5; }
     .prompt i { color: #a5c9fa; font-style: normal; }
     .cursor { display: inline-block; height: 1.15em; width: .58em; vertical-align: -.2em; background: #9fdab5; }
-    .terminal dl { margin: 1rem 0; }
+    .terminal dl { margin: 0; }
+    .output { margin: 1rem 0; }
     .terminal dl > div {
       display: grid;
       grid-template-columns: 37% 1fr;
@@ -453,7 +444,7 @@
       .display { padding: .875rem .4375rem .5625rem; border-radius: .875rem .875rem .125rem .125rem; }
       .display::before { top: .32rem; }
       .terminal { padding: .875rem .75rem; font-size: .875rem; }
-      .terminal dl { margin: .5rem 0; }
+      .output { margin: .5rem 0; }
       .terminal dl > div { grid-template-columns: 1fr; gap: .125rem; padding: .625rem 0 .625rem 3rem; position: relative; }
       .terminal img { width: 2.25rem; height: 2.25rem; position: absolute; left: 0; top: calc(50% - 1.125rem); }
       .edge { height: .5rem; }
@@ -463,21 +454,106 @@
       .terminal dl > div { padding-left: 2.625rem; }
       .terminal img { width: 2rem; height: 2rem; top: calc(50% - 1rem); }
     }
+    /* The directory sets the screen height even when a file is open. */
+    .terminal, .output, #companies > div { position: relative; }
+    #companies > div, .ready { opacity: var(--reveal, 1); }
+    .typing .ready, .reading .ready { opacity: 1; }
+    .company { display: flex; align-items: center; text-align: left; }
+    .company:disabled { cursor: default; }
+    .company::after {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-radius: .375rem;
+      color: #9fdab5;
+      font: 1.25rem/1 var(--mono);
+    }
+    .company:enabled::after { content: "›"; }
+    #companies dd { padding-right: 1.25rem; }
+    .company:focus { outline: none; }
+    .company:focus::after, #back-to-work:focus { outline: 2px solid #9fdab5; outline-offset: 2px; }
+    .company:focus:not(:focus-visible)::after, #back-to-work:focus:not(:focus-visible) { outline: none; }
+    @media (hover: hover) {
+      .company:enabled:hover::after { background: #9fdab511; }
+      .company:enabled:hover, #back-to-work:hover { color: #9fdab5; }
+    }
+    .company:active::after { background: #9fdab51a; }
+    .reading #companies { visibility: hidden; }
+    .reading .command { display: none; }
+    .cat { color: #f6f5f1; }
+    .file {
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      outline: none;
+    }
+    .file:not([hidden]) { display: flex; flex-direction: column; }
+    .file-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: none;
+      padding: .5rem 0 .75rem;
+      border-bottom: 1px solid #ffffff24;
+    }
+    #file-name { display: flex; align-items: center; margin: 0; font: 600 1.125rem/1.25 var(--sans); }
+    #back-to-work { color: #9fdab5; font-size: .875rem; min-height: 2.75rem; padding: 0 .25rem; }
+    #back-to-work:hover { text-decoration: underline; text-underline-offset: .25rem; }
+    #file-text { flex: 1; min-height: 0; overflow: auto; color: #e0e3e3; font-size: .9375rem; line-height: 1.5; }
+    #file-text:focus { outline: 1px solid #9fdab5; outline-offset: 2px; }
+    #file-text p { position: relative; margin: .875rem 0 0; padding-left: 2ch; }
+    #file-text p::before { content: "-"; position: absolute; left: 0; color: #9fdab5; }
+    @media (max-width: 46rem) {
+      #file-text { font-size: .875rem; }
+    }
+    @media (max-width: 40rem) {
+      .reading .line .user, .typing .ready .user { display: none; }
+      .file-head { padding: 0 0 .25rem; }
+      #file-name { font-size: 1rem; }
+      #file-name img { position: static; margin-right: .625rem; width: 2rem; height: 2rem; }
+      #back-to-work { font-size: .8125rem; padding: 0; }
+      #file-text { font-size: .8125rem; line-height: 1.4; }
+      #file-text p { margin-top: .625rem; padding-left: 1.5ch; }
+      #companies dd { padding-right: .875rem; }
+    }
+    @media (min-width: 34rem) and (max-height: 36rem) {
+      .output { margin: .25rem 0; }
+      .file-head { padding: 0 0 .125rem; }
+      #file-name { font-size: .9375rem; }
+      #file-name img { width: 1.5rem; height: 1.5rem; }
+      #back-to-work { min-height: 1.75rem; font-size: .8125rem; }
+      #file-text { font-size: .8125rem; line-height: 1.25; }
+      #file-text p { margin-top: .1875rem; }
+    }
+    @media (min-width: 34rem) and (max-height: 23rem) {
+      .typing .line { display: none; }
+      .terminal.typing .ready { display: block; }
+      .terminal.typing { display: flex; flex-direction: column; }
+      .typing .ready { order: -1; }
+    }
 
     /* Only pin the scene when the complete layout fits in the viewport. */
-    .pinned { height: 180vh; height: 180svh; }
+    .pinned { height: calc(var(--scene) + var(--extra)); }
     .pinned .stage {
       position: sticky;
-      top: 0;
+      top: calc(0px - var(--extra));
       display: grid;
       grid-template-columns: 100%;
       align-content: center;
-      min-height: 100vh;
-      min-height: 100svh;
+      min-height: calc(var(--screen) + var(--extra));
     }
-    .pinned header { position: static; padding: 0 0 clamp(1rem, 4vh, 2.4rem); }
+    .pinned header { top: var(--head-top, 0px); padding: 0 0 clamp(1rem, 4vh, 2.4rem); }
+    .pinned header::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 100%;
+      height: var(--head-top, 0px);
+      background: var(--bg);
+    }
     .pinned section { grid-area: 2 / 1; align-self: center; }
-    .pinned #work { min-height: 0; padding: 0 0 2.5rem; margin-top: 0; }
+    .pinned #work { min-height: 0; padding: 0 0 2.5rem; margin-top: var(--extra); }
     .pinned .jump { grid-area: 3 / 1; margin-bottom: 0; }
     .pinned .jump:last-child, .pinned.end .jump:first-of-type { visibility: hidden; }
     .pinned.end .jump:last-child { visibility: visible; }
@@ -506,7 +582,6 @@
       .display { padding: .875rem .5rem .5rem; }
       .display::before { top: .3125rem; }
       .terminal { padding: .5rem 1rem; font-size: .875rem; }
-      .terminal dl { margin: .25rem 0; }
       .terminal dl > div { grid-template-columns: 36% 1fr; padding: .25rem 0; gap: .5rem; }
       .terminal dt { font-size: .875rem; }
       .terminal dd { font-size: .8125rem; }
@@ -519,7 +594,6 @@
       header p { font-size: .75rem; line-height: 1.3; }
       #work { scroll-margin-top: 3.25rem; padding: .25rem 0 1.375rem; }
       .terminal .ready { display: none; }
-      .terminal dl > div { padding: .125rem 0; }
       .terminal img { height: 1.5rem; width: 1.5rem; }
     }
     @media (min-width: 44rem) and (max-height: 42rem) {
@@ -533,13 +607,8 @@
   </style>
   <noscript>
     <style>
-      li:hover [role="tooltip"], li:focus-within [role="tooltip"] {
-        display: block;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      [role="tooltip"]::after { display: none; }
+      ul { grid-auto-rows: auto; align-items: start; }
+      li:hover [role="tooltip"], li:focus-within [role="tooltip"] { position: static; display: block; width: 100%; }
       #production .stats { display: none; }
     </style>
   </noscript>
@@ -752,26 +821,55 @@
         <div class="lid">
           <div class="display">
             <div class="terminal">
-              <div class="prompt" aria-hidden="true"><b>pavel@linux</b>:<i>~</i>$ <span class="command">./work</span></div>
-              <dl>
-                <div>
-                  <dt><img src="logos/altegio.png" alt="">Altegio</dt>
-                  <dd>Kubernetes on Talos Linux</dd>
-                </div>
-                <div>
-                  <dt><img src="logos/actum.svg" alt="">Actum</dt>
-                  <dd>AI &amp; voice infrastructure</dd>
-                </div>
-                <div>
-                  <dt><img class="leroy" src="logos/leroy-merlin.svg" alt="">Leroy Merlin</dt>
-                  <dd>Data &amp; ML platforms</dd>
-                </div>
-                <div>
-                  <dt><img class="beeline" src="logos/beeline.svg" alt="">Beeline</dt>
-                  <dd>GitLab &amp; Jira migrations</dd>
-                </div>
-              </dl>
-              <div class="prompt ready" aria-hidden="true"><b>pavel@linux</b>:<i>~</i>$ <span class="cursor"></span></div>
+              <div class="prompt line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~</i>$ <span class="command">./work</span><span class="cat"></span></div>
+              <div class="output">
+                <dl id="companies">
+                  <div>
+                    <dt><button type="button" class="company" value="altegio" aria-controls="work-file" disabled><img src="logos/altegio.png" alt="">Altegio</button></dt>
+                    <dd>Kubernetes on Talos Linux</dd>
+                    <template>
+                      <p>Built Kubernetes clusters on Hetzner with Talos and Cilium.</p>
+                      <p>Gave developers a test environment per branch.</p>
+                      <p>Automated test runner scaling and cleanup.</p>
+                    </template>
+                  </div>
+                  <div>
+                    <dt><button type="button" class="company" value="actum" aria-controls="work-file" disabled><img src="logos/actum.svg" alt="">Actum</button></dt>
+                    <dd>AI &amp; voice infrastructure</dd>
+                    <template>
+                      <p>Ran AI services and vector search on Kubernetes.</p>
+                      <p>Routed SIP with OpenSIPS and RTP with RTPengine.</p>
+                      <p>Deployed across clouds with Argo CD and Helm.</p>
+                    </template>
+                  </div>
+                  <div>
+                    <dt><button type="button" class="company" value="leroy-merlin" aria-controls="work-file" disabled><img class="leroy" src="logos/leroy-merlin.svg" alt="">Leroy Merlin</button></dt>
+                    <dd>Data &amp; ML platforms</dd>
+                    <template>
+                      <p>Built Kubernetes clusters for data and ML teams.</p>
+                      <p>Tuned Apache NiFi disk I/O and JVM settings.</p>
+                      <p>Isolated team workspaces and scheduled GPUs in Kubeflow.</p>
+                    </template>
+                  </div>
+                  <div>
+                    <dt><button type="button" class="company" value="beeline" aria-controls="work-file" disabled><img class="beeline" src="logos/beeline.svg" alt="">Beeline</button></dt>
+                    <dd>GitLab &amp; Jira migrations</dd>
+                    <template>
+                      <p>Merged three Jira instances and migrated GitLab without downtime.</p>
+                      <p>Used logical replication for a live PostgreSQL upgrade from 9.6 to 11.2.</p>
+                      <p>Automated K8s deployments and integrated Vault.</p>
+                    </template>
+                  </div>
+                </dl>
+                <article id="work-file" class="file" aria-labelledby="file-name" aria-describedby="file-text" tabindex="-1" hidden>
+                  <div class="file-head">
+                    <h2 id="file-name"></h2>
+                    <button type="button" id="back-to-work" aria-label="Back to companies" aria-keyshortcuts="Escape">← Back</button>
+                  </div>
+                  <div id="file-text"></div>
+                </article>
+              </div>
+              <div class="prompt ready" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~</i>$ <span class="typed"></span><span class="cursor"></span></div>
             </div>
           </div>
           <div class="cover" aria-hidden="true">&gt;_</div>
@@ -785,81 +883,106 @@
     const startYear = Number(document.getElementById('production-start').textContent);
     document.getElementById('experience').textContent = (new Date().getFullYear() - startYear) + ' years';
 
-    let active, tapped;
+    const grid = document.getElementById('cards');
+    const cards = [...grid.children];
+    let active, inline, extra = 0;
 
     function placeTip() {
-      if (!active) return;
+      if (!active || inline) return;
       const tip = active.querySelector('[role="tooltip"]');
+      const bounds = grid.getBoundingClientRect();
       const box = active.getBoundingClientRect();
-      const width = document.documentElement.clientWidth;
-      if (box.right <= 0 || box.left >= width || box.bottom <= 0 || box.top >= innerHeight) {
-        setActive(null);
-        return;
-      }
-      const room = innerHeight - box.bottom;
-      const sideRoom = Math.max(box.left, width - box.right);
-      const lastRow = active.matches(':last-child');
-      // On short landscape screens, use the space beside the card.
-      const side = !lastRow && innerHeight <= 576 && sideRoom >= 238;
-      tip.classList.toggle('side', side);
-      if (side) {
-        const left = box.left > width - box.right;
-        tip.classList.remove('below');
-        tip.classList.toggle('left', left);
-        tip.style.setProperty('--room', sideRoom + 'px');
-        const center = (Math.max(0, box.top) + Math.min(innerHeight, box.bottom)) / 2;
-        const top = Math.max(6, Math.min(center - tip.offsetHeight / 2, innerHeight - tip.offsetHeight - 6));
-        tip.style.left = (left ? box.left - tip.offsetWidth : box.right) + 'px';
-        tip.style.top = top + 'px';
-        tip.style.setProperty('--anchor', Math.max(12, Math.min(tip.offsetHeight - 12, center - top)) + 'px');
-        return;
-      }
-      const center = (Math.max(0, box.left) + Math.min(width, box.right)) / 2;
-      const left = Math.max(12, Math.min(center - tip.offsetWidth / 2, width - tip.offsetWidth - 12));
-      tip.style.left = left + 'px';
-      tip.style.setProperty('--anchor', Math.max(12, Math.min(tip.offsetWidth - 12, center - left)) + 'px');
+      if (box.bottom <= 0 || box.top >= innerHeight) return setActive(null);
+      const left = box.right < bounds.left + bounds.width / 2;
+      tip.style.setProperty('--room', (bounds.left - 32) + 'px');
+      tip.style.left = (left ? bounds.left - tip.offsetWidth - 16 : bounds.right + 16) + 'px';
+      const center = box.top + (box.height - tip.offsetHeight) / 2;
+      tip.style.top = Math.max(12, Math.min(innerHeight - tip.offsetHeight - 12, center)) + 'px';
+    }
 
-      const height = tip.offsetHeight;
-      const below = box.top < height + 6 ? room > box.top : lastRow && room >= height + 6;
-      tip.classList.toggle('below', below);
-      const top = below ? box.bottom : box.top - height;
-      tip.style.top = Math.max(6, Math.min(innerHeight - height - 6, top)) + 'px';
+    // Keep keyboard focus within the cards even if Tab scrolls past the open row.
+    function revealCard(card, end = card) {
+      const top = card.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+      const bottom = end.getBoundingClientRect().bottom;
+      const delta = Math.min(top, Math.max(0, bottom - innerHeight + 12));
+      const y = distance ? Math.min(extra, Math.min(scrollY, extra) + delta) : scrollY + delta;
+      if (Math.abs(scrollY - y) > 1) window.scrollTo(0, Math.max(0, y));
     }
 
     function setActive(card) {
       if (card === active) return;
+      const oldExtra = extra;
+      const start = scrollY;
       if (active) {
         active.classList.remove('open');
-        active.querySelector('[role="tooltip"]').hidden = true;
+        const tip = active.querySelector('[role="tooltip"]');
+        tip.hidden = true;
+        tip.removeAttribute('style');
+        if (inline) {
+          active.querySelector('button').setAttribute('aria-expanded', 'false');
+          grid.classList.remove('expanded');
+          story.style.removeProperty('--extra');
+          extra = 0;
+        }
       }
       active = card;
       if (active) {
         active.classList.add('open');
-        active.querySelector('[role="tooltip"]').hidden = false;
-        placeTip();
+        const tip = active.querySelector('[role="tooltip"]');
+        tip.hidden = false;
+        if (!inline) return placeTip();
+        active.querySelector('button').setAttribute('aria-expanded', 'true');
+        const bounds = grid.getBoundingClientRect();
+        const box = active.getBoundingClientRect();
+        const inset = box.left - bounds.left + active.clientLeft;
+        tip.style.setProperty('--room', bounds.width + 'px');
+        tip.style.setProperty('--anchor', inset + active.clientWidth / 2 + 'px');
+        tip.style.left = -inset + 'px';
+        extra = Math.ceil(tip.getBoundingClientRect().bottom - box.bottom) + 2;
+        grid.style.setProperty('--card-height', box.height + 'px');
+        story.style.setProperty('--extra', extra + 'px');
+        grid.classList.add('expanded');
       }
+      if (distance && start > extra && oldExtra) window.scrollTo(0, Math.max(0, start - oldExtra));
+      if (active) revealCard(active, active.querySelector('[role="tooltip"]'));
     }
 
-    document.querySelectorAll('#cards li').forEach(card => {
-      const button = card.querySelector('button');
-      const show = () => setActive(card);
-      const hide = () => { if (active === card) setActive(null); };
-      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
-      card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
-      button.addEventListener('focus', show);
-      button.addEventListener('blur', hide);
-      button.addEventListener('click', e => e.detail && tapped === card ? hide() : show());
-    });
+    function layoutTips() {
+      setActive(null);
+      inline = grid.getBoundingClientRect().left < 244 || innerHeight < 500 || matchMedia('(pointer: coarse)').matches;
+      grid.classList.toggle('inline', inline);
+      cards.forEach(card => {
+        const button = card.querySelector('button');
+        const id = card.querySelector('[role="tooltip"]').id;
+        if (inline) {
+          button.setAttribute('aria-controls', id);
+          button.setAttribute('aria-expanded', 'false');
+        } else {
+          button.removeAttribute('aria-controls');
+          button.removeAttribute('aria-expanded');
+        }
+      });
+    }
 
-    document.addEventListener('pointerdown', e => {
-      if (active && !active.contains(e.target)) setActive(null);
-      // Some touch browsers focus the button before the click arrives.
-      tapped = e.pointerType === 'touch' ? active : null;
+    cards.forEach(card => {
+      const button = card.querySelector('button');
+      const hide = () => { if (!inline && active === card) setActive(null); };
+      card.addEventListener('pointerenter', e => { if (!inline && e.pointerType === 'mouse') setActive(card); });
+      card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+      button.addEventListener('focus', () => {
+        if (!inline) setActive(card);
+        else if (extra && distance) revealCard(card);
+      });
+      button.addEventListener('blur', hide);
+      button.addEventListener('click', () => setActive(inline && active === card ? null : card));
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') setActive(null); });
+    document.addEventListener('click', e => {
+      if (active && !e.target.closest('#cards, #work, .jump')) setActive(null);
+    });
 
     const story = document.querySelector('main');
     const stage = document.querySelector('.stage');
+    const header = stage.querySelector('header');
     const achievements = document.getElementById('achievements');
     const work = document.getElementById('work');
     const command = work.querySelector('.command');
@@ -868,14 +991,81 @@
     let distance = 0;
     let focusTarget;
 
+    const terminal = work.querySelector('.terminal');
+    const companies = [...work.querySelectorAll('.company')];
+    const file = document.getElementById('work-file');
+    const fileName = document.getElementById('file-name');
+    const fileText = document.getElementById('file-text');
+    const typed = terminal.querySelector('.typed');
+    const cat = terminal.querySelector('.cat');
+    let selected, typingTimer;
+
+    function updateFileScroll() {
+      if (file.hidden) return;
+      if (fileText.scrollHeight > fileText.clientHeight) fileText.tabIndex = 0;
+      else fileText.removeAttribute('tabindex');
+    }
+
+    function closeFile(restoreFocus = true) {
+      if (!selected) return;
+      clearTimeout(typingTimer);
+      typed.textContent = cat.textContent = '';
+      terminal.classList.remove('typing', 'reading');
+      file.hidden = true;
+      if (restoreFocus) selected.focus({preventScroll: true});
+      selected = null;
+    }
+
+    function readFile(button) {
+      closeFile(false);
+      selected = button;
+      const line = 'cat ' + button.value + '.md';
+      let count = 0;
+      terminal.classList.add('typing');
+
+      function type() {
+        if (!reducedMotion.matches && count < line.length) {
+          typed.textContent = line.slice(0, ++count);
+          typingTimer = setTimeout(type, count === line.length ? 120 : 25);
+          return;
+        }
+        typed.textContent = '';
+        cat.textContent = line;
+        fileName.textContent = button.textContent;
+        fileName.prepend(button.querySelector('img').cloneNode());
+        fileText.textContent = '';
+        fileText.append(button.closest('div').querySelector('template').content.cloneNode(true));
+        terminal.classList.replace('typing', 'reading');
+        file.hidden = false;
+        fileText.scrollTop = 0;
+        updateFileScroll();
+        file.focus({preventScroll: true});
+      }
+      type();
+    }
+
+    companies.forEach(button => button.addEventListener('click', () => readFile(button)));
+    document.getElementById('back-to-work').addEventListener('click', () => closeFile());
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (selected) closeFile();
+      else if (!story.classList.contains('entering')) setActive(null);
+    });
+
+
     function renderStory() {
-      if (!distance) return placeTip();
-      const progress = Math.min(1, Math.max(0, scrollY / distance));
+      if (!distance) {
+        if (selected && (scrollY <= 0 || work.getBoundingClientRect().top >= innerHeight)) closeFile(false);
+        return placeTip();
+      }
+      // Let an expanded row scroll into view before opening the laptop.
+      const progress = Math.min(1, Math.max(0, (scrollY - extra) / distance));
       const part = (from, to) => Math.min(1, Math.max(0, (progress - from) / (to - from)));
       const smooth = t => t * t * (3 - 2 * t);
       const fade = smooth(part(.035, .24));
       const open = smooth(part(.2, .7));
-      if (progress > 0 && active) setActive(null);
+      if (progress > 0 && !inline && active) setActive(null);
+      if (progress < .65) closeFile(false);
       story.classList.toggle('entering', progress > .1);
       story.classList.toggle('exit', progress >= .24);
       story.classList.toggle('end', progress > .83);
@@ -891,35 +1081,48 @@
       command.style.clipPath = 'inset(0 ' + (100 - typed * 100 / length) + '% 0 0)';
       rows.forEach((row, index) => {
         const start = .62 + index * .065;
-        row.style.opacity = part(start, start + .08);
+        const visible = part(start, start + .08);
+        row.style.setProperty('--reveal', visible);
+        if (companies[index]) companies[index].disabled = visible < .9;
       });
-      if (focusTarget && (focusTarget === work ? progress > .99 : progress < .01)) {
+      if (focusTarget && (focusTarget === work ? progress > .99 : scrollY <= 1)) {
         focusTarget.focus({preventScroll: true});
         focusTarget = null;
       }
     }
 
     function layoutStory() {
+      layoutTips();
+      header.style.removeProperty('--head-top');
       story.classList.toggle('pinned', !reducedMotion.matches);
       if (stage.offsetHeight > innerHeight + 1) story.classList.remove('pinned');
       distance = story.classList.contains('pinned') ? story.offsetHeight - innerHeight : 0;
       if (distance > 0) {
+        header.style.setProperty('--head-top', (header.getBoundingClientRect().top - stage.getBoundingClientRect().top) + 'px');
         renderStory();
       } else {
         story.classList.remove('pinned', 'entering', 'exit', 'end');
         [achievements, work, command, ...rows].forEach(el => el.removeAttribute('style'));
+        companies.forEach(button => button.disabled = false);
         distance = 0;
         focusTarget = null;
       }
+      updateFileScroll();
       placeTip();
     }
 
     document.querySelectorAll('.jump').forEach(link => {
+      link.addEventListener('focus', () => {
+        if (distance && extra && link.hash === '#work' && !story.classList.contains('entering')) {
+          window.scrollTo(0, extra);
+        }
+      });
       link.addEventListener('click', event => {
+        if (link.hash === '#profile') closeFile(false);
         if (!distance || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         focusTarget = link.hash === '#work' ? work : story;
-        window.scrollTo({top: link.hash === '#work' ? distance : 0, behavior: 'smooth'});
+        window.scrollTo({top: link.hash === '#work' ? distance + extra : 0, behavior: 'smooth'});
       });
     });
     window.addEventListener('scroll', renderStory, {passive: true});

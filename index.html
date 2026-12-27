@@ -239,11 +239,26 @@
           </svg>
           <span>Debugging tricky <br>production issues</span>
         </li>
+        <li title="PostgreSQL (CloudNativePG / CNPG), ClickHouse (Altinity Operator), Valkey">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 1h8v1h3v1h2v1h1v5h-1v1h1v5h-1v1h1v4h-1v1h-2v1h-3v1H8v-1H5v-1H3v-1H2v-4h1v-1H2v-5h1V9H2V4h1V3h2V2h3z"/>
+            <path fill="#247e97" d="M3 6h18v3h-2v1h-3v1H8v-1H5V9H3zM3 11h18v4h-2v1h-3v1H8v-1H5v-1H3zM3 17h18v3h-2v1h-3v1H8v-1H5v-1H3z"/>
+            <path fill="#3cbab7" d="M3 6h12v5H8v-1H5V9H3zM3 11h12v6H8v-1H5v-1H3zM3 17h12v5H8v-1H5v-1H3z"/>
+            <path fill="#98eee1" d="M5 7h2v3H5zM5 12h2v4H5zM5 18h2v3H5z"/>
+            <path d="M3 5h18v2h-2v1h-3v1H8V8H5V7H3zM3 10h2v1h3v1h8v-1h3v-1h2v1h-2v1h-3v1H8v-1H5v-1H3zM3 16h2v1h3v1h8v-1h3v-1h2v1h-2v1h-3v1H8v-1H5v-1H3z"/>
+            <path fill="#71dfde" d="M8 2h8v1h3v1h2v2h-2v1h-3v1H8V7H5V6H3V4h2V3h3z"/>
+            <path fill="#d3ffef" d="M8 2h8v1H9v1H6v1H4V4h1V3h3z"/>
+            <path fill="#40b9bd" d="M10 4h5v2h-5z"/>
+            <path fill="#ffe26c" d="M17 9h2v1h-2zM17 14h2v1h-2zM17 19h2v1h-2z"/>
+          </svg>
+          <span>Running production <br>databases on K8s</span>
+        </li>
       </template>
     </section>
   </main>
   <script>
     const grid = document.getElementById('cards');
+    const fixed = grid.querySelector('[data-fixed]');
     const waiting = [...document.getElementById('reserve').content.children];
     const returned = [];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -255,10 +270,16 @@
       return cards.splice(Math.floor(Math.random() * cards.length), 1)[0];
     }
 
+    // Include the no-JS fallback cards in the first random draw.
+    const initial = [...grid.children].filter(card => card !== fixed);
+    waiting.push(...initial);
+    initial.forEach(card => card.remove());
+    fixed.before(...initial.map(() => draw(waiting)));
+
     function flipCard() {
       // Show every waiting card before recycling any of the ones just removed.
       if (!waiting.length) waiting.push(...returned.splice(0));
-      const choices = [...grid.children].filter(card => !card.hasAttribute('data-fixed') && card !== lastShown);
+      const choices = [...grid.children].filter(card => card !== fixed && card !== lastShown);
       if (document.hidden || !waiting.length || !choices.length) return;
 
       const current = draw(choices);

@@ -56,6 +56,7 @@
       list-style: none;
     }
     li {
+      position: relative;
       display: grid;
       justify-items: center;
       grid-template-rows: auto 1fr;
@@ -72,6 +73,66 @@
       text-wrap: balance;
     }
     svg { width: 4.5rem; height: 4.5rem; fill: #182338; shape-rendering: crispEdges; }
+    button {
+      font: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    li button { outline: none; }
+    li button::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; left: 0;
+      border-radius: .55rem;
+    }
+    li button:focus::after { box-shadow: inset 0 0 0 2px var(--accent); }
+    li button:focus:not(:focus-visible)::after { box-shadow: none; }
+    li.open { border-color: var(--accent); box-shadow: 0 2px 0 var(--accent); }
+    [role="tooltip"] {
+      position: fixed;
+      z-index: 2;
+      width: max-content;
+      max-width: min(40ch, 100% - 24px);
+      padding-bottom: 10px;
+      color: #f1f6f4;
+      text-align: left;
+      text-wrap: pretty;
+      font-size: .875rem;
+      line-height: 1.55;
+      letter-spacing: normal;
+      overflow-wrap: anywhere;
+    }
+    [role="tooltip"] div {
+      position: relative;
+      padding: .75rem 1rem .75rem 2rem;
+      background: #172522;
+      border-radius: .5rem;
+      box-shadow: 0 4px 14px #0002, inset 0 0 0 1px #b0eed433;
+    }
+    [role="tooltip"] div::before {
+      content: "#";
+      position: absolute;
+      left: .85rem;
+      color: #7ed6a7;
+      font-weight: bold;
+    }
+    #cards li:last-child [role="tooltip"] div::before { content: "$"; }
+    [role="tooltip"]::after {
+      content: "";
+      position: absolute;
+      left: var(--anchor);
+      bottom: 5px;
+      width: 10px;
+      height: 10px;
+      background: #172522;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    [role="tooltip"].below { padding: 10px 0 0; }
+    [role="tooltip"].below::after { top: 5px; bottom: auto; }
     @media (max-height: 50rem), (max-width: 44rem) {
       body { padding: 1rem; }
       header { margin-bottom: 1.5rem; }
@@ -97,6 +158,85 @@
       header { padding-inline-start: 0; }
       h1 { text-indent: 0; }
     }
+    #show-more:not([hidden]) {
+      display: block;
+      margin: .75rem auto 0;
+      padding: .75rem 1rem;
+      font-size: .875rem;
+      color: var(--accent);
+    }
+    #show-more:hover { text-decoration: underline; text-underline-offset: .25em; }
+    #more:not([hidden]) {
+      position: absolute;
+      top: 0; right: 0; left: 0;
+      display: flex;
+      align-items: center;
+      background: var(--tile);
+      border-bottom: 1px solid var(--line);
+    }
+    #extras {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      gap: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    #extras::-webkit-scrollbar { display: none; }
+    #extras li {
+      display: flex;
+      justify-content: center;
+      flex: 0 0 max(15rem, 14vw);
+      min-height: 4.25rem;
+      padding: .5rem;
+      text-align: left;
+      font-size: .8125rem;
+      border: 0;
+      border-radius: 0;
+      box-shadow: inset -1px 0 var(--line);
+    }
+    #extras li.open { box-shadow: inset 0 -2px var(--accent); }
+    #extras svg { width: 2.5rem; height: 2.5rem; margin-right: .75rem; flex-shrink: 0; }
+    #extras button { text-align: left; }
+    #extras button::after { border-radius: 0; }
+    .controls { display: flex; padding: 0 .5rem; border-left: 1px solid var(--line); }
+    .controls button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+    .controls button:hover, #pause { color: var(--accent); }
+    .controls button::before {
+      content: "";
+      width: .5rem;
+      height: .5rem;
+      border: solid currentColor;
+      border-width: 2px 2px 0 0;
+      transform: rotate(45deg);
+    }
+    #prev::before { transform: rotate(-135deg); }
+    #pause::before { width: .25rem; height: .875rem; border-width: 0 3px; transform: none; }
+    #pause.paused::before {
+      width: 0; height: 0;
+      border-width: .5rem 0 .5rem .75rem;
+      border-color: transparent transparent transparent currentColor;
+    }
+    @media (max-height: 44rem), (max-width: 44rem) and (max-height: 50rem) {
+      body.expanded { padding-top: 5.5rem; }
+    }
+    @media (max-width: 31rem) {
+      #extras li { flex-basis: 100%; }
+      #extras svg { width: 2rem; height: 2rem; margin-right: .5rem; }
+      .controls { padding: 0; }
+      .controls button { width: 2.25rem; }
+    }
+    @media (max-width: 22rem) {
+      #extras li { font-size: .75rem; padding: .25rem; }
+      .controls button { width: 2rem; }
+    }
+    @media (max-width: 24rem) and (max-height: 38rem) {
+      body.expanded { padding-top: 4.75rem; padding-bottom: .25rem; }
+      .expanded header { margin-bottom: .875rem; }
+      .expanded #cards li { padding-top: .625rem; padding-bottom: .625rem; }
+      .expanded #show-more { margin-top: .25rem; padding: .5rem 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -108,7 +248,7 @@
 
     <section aria-label="Achievements">
       <ul id="cards" role="list">
-        <li>
+        <li title="Managed Linux servers, upgraded Kubernetes clusters and restored services after outages.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v6h1v2h1v2h1v4h1v2h-1v1h-2v1h-4v-1H9v1H5v-1H3v-1H2v-2h1v-4h1v-2h1v-2h1V4h1V2h2z"/>
             <path fill="#394962" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
@@ -120,7 +260,22 @@
           </svg>
           <span>Keeping production <br>running since 2012</span>
         </li>
-        <li>
+        <li title="Estimated savings on compute and storage compared with AWS and Google Cloud on-demand rates.">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
+            <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
+            <path fill="#d47b22" d="M10 7h9v2h-9zM10 11h9v2h-9zM10 15h9v2h-9zM10 18h9v1h-2v1h-7z"/>
+            <path fill="#ffbf32" d="M11 5h6v1h2v1h-2v1h-6V7h-1V6h1zM11 10h8v1h-2v1h-6zM11 14h8v1h-2v1h-6zM11 18h7v1h-7z"/>
+            <path fill="#fff28a" d="M11 5h6v1h-6zM15 8h2v1h-2zM15 12h2v1h-2zM15 16h2v1h-2z"/>
+            <path d="M6 9h5v1h2v1h1v2h1v5h-1v2h-1v1h-2v1H6v-1H4v-1H3v-2H2v-5h1v-2h1v-1h2z"/>
+            <path fill="#ee8922" d="M6 10h5v1h2v2h1v5h-1v2h-2v1H6v-1H4v-2H3v-5h1v-2h2z"/>
+            <path fill="#ffca36" d="M6 10h5v1h1v2h1v5h-2v2H6v-1H4v-2H3v-4h1v-2h2z"/>
+            <path fill="#fff7a8" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
+            <path fill="#944316" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
+          </svg>
+          <span>Cut compute costs <br>by ~€100K/year</span>
+        </li>
+        <li title="Built self-managed clusters on Hetzner with Talos Linux, Terraform and Cilium.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h2v1h2v1h1v2h1v4h-1v1h-1v1H3v-1H2v-1H1V8h1V6h2V5h2V4h1V2h2z"/>
             <path fill="#94d0ff" d="M9 2h6v1h2v2h2v1h2v2h1v4H2V8h1V7h1V6h3V4h1V3h1z"/>
@@ -135,35 +290,21 @@
           </svg>
           <span>Building K8s <br>on Talos Linux</span>
         </li>
-        <li>
+        <li title="PostgreSQL with CloudNativePG (CNPG), ClickHouse with the Altinity Operator, and Valkey.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
-            <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
-            <path fill="#d47b22" d="M10 7h9v2h-9zM10 11h9v2h-9zM10 15h9v2h-9zM10 18h9v1h-2v1h-7z"/>
-            <path fill="#ffbf32" d="M11 5h6v1h2v1h-2v1h-6V7h-1V6h1zM11 10h8v1h-2v1h-6zM11 14h8v1h-2v1h-6zM11 18h7v1h-7z"/>
-            <path fill="#fff28a" d="M11 5h6v1h-6zM15 8h2v1h-2zM15 12h2v1h-2zM15 16h2v1h-2z"/>
-            <path d="M6 9h5v1h2v1h1v2h1v5h-1v2h-1v1h-2v1H6v-1H4v-1H3v-2H2v-5h1v-2h1v-1h2z"/>
-            <path fill="#ee8922" d="M6 10h5v1h2v2h1v5h-1v2h-2v1H6v-1H4v-2H3v-5h1v-2h2z"/>
-            <path fill="#ffca36" d="M6 10h5v1h1v2h1v5h-2v2H6v-1H4v-2H3v-4h1v-2h2z"/>
-            <path fill="#fff7a8" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
-            <path fill="#944316" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
+            <path d="M8 1h8v1h3v1h2v1h1v5h-1v1h1v5h-1v1h1v4h-1v1h-2v1h-3v1H8v-1H5v-1H3v-1H2v-4h1v-1H2v-5h1V9H2V4h1V3h2V2h3z"/>
+            <path fill="#247e97" d="M3 6h18v3h-2v1h-3v1H8v-1H5V9H3zM3 11h18v4h-2v1h-3v1H8v-1H5v-1H3zM3 17h18v3h-2v1h-3v1H8v-1H5v-1H3z"/>
+            <path fill="#3cbab7" d="M3 6h12v5H8v-1H5V9H3zM3 11h12v6H8v-1H5v-1H3zM3 17h12v5H8v-1H5v-1H3z"/>
+            <path fill="#98eee1" d="M5 7h2v3H5zM5 12h2v4H5zM5 18h2v3H5z"/>
+            <path d="M3 5h18v2h-2v1h-3v1H8V8H5V7H3zM3 10h2v1h3v1h8v-1h3v-1h2v1h-2v1h-3v1H8v-1H5v-1H3zM3 16h2v1h3v1h8v-1h3v-1h2v1h-2v1h-3v1H8v-1H5v-1H3z"/>
+            <path fill="#71dfde" d="M8 2h8v1h3v1h2v2h-2v1h-3v1H8V7H5V6H3V4h2V3h3z"/>
+            <path fill="#d3ffef" d="M8 2h8v1H9v1H6v1H4V4h1V3h3z"/>
+            <path fill="#40b9bd" d="M10 4h5v2h-5z"/>
+            <path fill="#ffe26c" d="M17 9h2v1h-2zM17 14h2v1h-2zM17 19h2v1h-2z"/>
           </svg>
-          <span title="Estimated savings on compute and storage compared with AWS and Google Cloud on-demand rates.">Cut compute costs <br>by ~€100K/year</span>
+          <span>Running production <br>databases on K8s</span>
         </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
-            <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
-            <path fill="#99f3d0" d="M3 4h18v1h-1v1H4v1H3v11H2V5h1z"/>
-            <path d="M3 7h18v11H3zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8z"/>
-            <path fill="#25374a" d="M4 8h16v1H5v8H4z"/>
-            <path fill="#6cf3ad" d="M6 9h2v1h1v1h1v1h1v1h-1v1H9v1H8v1H6v-1h1v-1h1v-1h1v-1H8v-1H7v-1H6zM11 15h5v1h-5z"/>
-            <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
-            <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
-          </svg>
-          <span>48% lower cost <br>per passing CI run</span>
-        </li>
-        <li>
+        <li title="Coordinated the on-call rotation, incident response and follow-up fixes.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 5h4v1h1v1h1v6H9v1h1v6H1v-4h1v-1h1v-1h1v-1H3v-1H2V7h1V6h1zM16 5h4v1h1v1h1v5h-1v1h-1v1h1v1h1v1h1v4h-9v-6h1v-1h-1V7h1V6h1z"/>
             <path fill="#b69af7" d="M4 6h4v1h1v2H4v1H3V7h1zM4 15h4v4H2v-3h2z"/>
@@ -180,7 +321,7 @@
           </svg>
           <span>Led on-call and <br>incident response</span>
         </li>
-        <li data-fixed>
+        <li title="man 1 man">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4h6v1h2v1h2V5h2V4h6v2h2v14h-9v1h-4v-1H1V6h2z"/>
             <path fill="#c7483c" d="M2 7h20v12h-9v1h-2v-1H2z"/>
@@ -194,224 +335,324 @@
           <span>Still reads <br>man pages</span>
         </li>
       </ul>
-      <template id="reserve">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 1h6v1h2v1h2v2h2v2h1v2h1v6h-1v2h-1v2h-2v2h-2v1h-2v1H9v-1H7v-1H5v-2H3v-2H2v-2H1V9h1V7h1V5h2V3h2V2h2z"/>
-            <path fill="#3673cc" d="M9 2h6v1h2v1h2v2h1v1h1v2h1v6h-1v2h-1v1h-2v2h-1v1h-2v1H9v-1H7v-1H6v-2H4v-1H3v-2H2V9h1V7h1V6h2V4h1V3h2z"/>
-            <path fill="#60baf7" d="M9 2h6v1h2v1h1v2h1v7h-1v2h-2v2h-2v1H6v-1H3v-2H2V9h1V7h1V6h2V4h1V3h2z"/>
-            <path fill="#36a464" d="M4 7h3V5h5v2h-2v2H8v3H6v-1H4zM7 12h4v1h2v3h-2v2h-1v3H8v-3H7v-2H6v-3h1zM16 5h2v1h2v1h1v2h1v6h-1v2h-2v-2h-1v-2h-3V9h2V8h-2V6h1z"/>
-            <path fill="#83e689" d="M4 7h2V5h2V4h4v2h-2v2H7v2H5V9H4zM6 12h4v1h2v2h-2v1H8v-1H6zM15 9h3V8h2v4h-2v-1h-3z"/>
-            <path fill="#ceedff" d="M7 3h2V2h5v1H9v1H7zM3 7h1V6h1v2H4v2H3z"/>
-            <path d="M15 14h4v1h1v1h2v1h1v4h-1v1H12v-1h-1v-3h1v-1h2v-2h1z"/>
-            <path fill="#b3d5f2" d="M15 16h1v-1h3v2h2v1h1v3H12v-3h3z"/>
-            <path fill="#fff" d="M15 16h1v-1h3v2h2v2h-4v1h-5v-2h3z"/>
-          </svg>
-          <span title="Experience with AWS, Google Cloud, Azure, Yandex Cloud, Timeweb and DigitalOcean.">Cloud operations <br>AWS · GCP · Azure</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M11 1h2v1h2v1h3v1h4v9h-1v2h-1v2h-2v2h-2v2h-2v1h-1v1h-2v-1H10v-1H8v-2H6v-2H4v-2H3v-2H2V4h4V3h3V2h2z"/>
-            <path fill="#8262ca" d="M11 2h2v1h2v1h3v1h3v8h-1v2h-1v2h-2v2h-2v1h-2v1h-2v-1H9v-1H7v-2H5v-2H4v-2H3V5h3V4h3V3h2z"/>
-            <path fill="#d6b9ff" d="M11 2h2v1h2v1h3v1h3v1h-4V5h-3V4h-3v1H9v1H7v1H5v5H4v1H3V5h3V4h3V3h2z"/>
-            <path fill="#483288" d="M11 4h2v1h2v1h2v1h2v6h-1v2h-2v2h-2v1h-1v1h-2v-1h-1v-1H8v-2H6v-2H5V7h2V6h2V5h2z"/>
-            <path fill="#6747b4" d="M11 5h1v13h-1v-1H9v-2H7v-2H6V8h2V7h2V6h1z"/>
-            <path d="M15 8h2v3h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-3h2v1h1v1h2v-1h1v-1h1V9h1z"/>
-            <path fill="#c3ffdf" d="M15 8h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-2h2v1h1v1h2v-1h1v-1h1V9h1z"/>
-            <path fill="#fff" d="M11 2h2v1h-2zM3 5h3v1H4v2H3zM7 10h2v1H7zM15 8h2v1h-2z"/>
-          </svg>
-          <span title="Built clusters across availability zones and set up standby sites for traffic failover.">Multi-zone clusters <br>and failover</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 13h3v2h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-1h-1v-2h-2v-2h2z"/>
-            <path fill="#f27b3c" d="M17 16h1v1h2v1h1v1h1v2h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1z"/>
-            <path fill="#ffcc6b" d="M17 16h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1z"/>
-            <path d="M7 1h6v1h2v1h2v2h1v2h1v6h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z"/>
-            <path fill="#63839c" d="M7 2h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-2H2V7h1V5h1V4h1V3h2z"/>
-            <path fill="#bad5e5" d="M7 2h6v1h2v1h-2v1H7v2H5v6H3V7h1V5h1V4h2z"/>
-            <path d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2z"/>
-            <path fill="#8ecdec" d="M7 5h6v1h1v1h1v6h-1v1h-1v1H7v-1H6v-1H5V7h1V6h1z"/>
-            <path fill="#dbf6fe" d="M7 5h5v1h1v5h-1v2h-2v1H7v-1H5V7h1V6h1z"/>
-            <path fill="#fff" d="M7 6h2v1H7v2H6V7h1z"/>
-            <path fill="#c53942" d="M9 6h2v5H9zM9 12h2v2H9z"/>
-            <path fill="#fe7465" d="M9 6h1v4H9zM9 12h1v1H9z"/>
-          </svg>
-          <span>Debugging tricky <br>production issues</span>
-        </li>
-        <li title="PostgreSQL (CloudNativePG / CNPG), ClickHouse (Altinity Operator), Valkey">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8 1h8v1h3v1h2v1h1v5h-1v1h1v5h-1v1h1v4h-1v1h-2v1h-3v1H8v-1H5v-1H3v-1H2v-4h1v-1H2v-5h1V9H2V4h1V3h2V2h3z"/>
-            <path fill="#247e97" d="M3 6h18v3h-2v1h-3v1H8v-1H5V9H3zM3 11h18v4h-2v1h-3v1H8v-1H5v-1H3zM3 17h18v3h-2v1h-3v1H8v-1H5v-1H3z"/>
-            <path fill="#3cbab7" d="M3 6h12v5H8v-1H5V9H3zM3 11h12v6H8v-1H5v-1H3zM3 17h12v5H8v-1H5v-1H3z"/>
-            <path fill="#98eee1" d="M5 7h2v3H5zM5 12h2v4H5zM5 18h2v3H5z"/>
-            <path d="M3 5h18v2h-2v1h-3v1H8V8H5V7H3zM3 10h2v1h3v1h8v-1h3v-1h2v1h-2v1h-3v1H8v-1H5v-1H3zM3 16h2v1h3v1h8v-1h3v-1h2v1h-2v1h-3v1H8v-1H5v-1H3z"/>
-            <path fill="#71dfde" d="M8 2h8v1h3v1h2v2h-2v1h-3v1H8V7H5V6H3V4h2V3h3z"/>
-            <path fill="#d3ffef" d="M8 2h8v1H9v1H6v1H4V4h1V3h3z"/>
-            <path fill="#40b9bd" d="M10 4h5v2h-5z"/>
-            <path fill="#ffe26c" d="M17 9h2v1h-2zM17 14h2v1h-2zM17 19h2v1h-2z"/>
-          </svg>
-          <span>Running production <br>databases on K8s</span>
-        </li>
-        <li title="Services authenticated with AppRole, JWTs or workload identity. External Secrets Operator synced secrets to Kubernetes.">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 1h6v1h2v2h1v2h1v6h-5V6h-1V5h-2v1h-1v6H5V6h1V4h1V2h2z"/>
-            <path fill="#7591b3" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
-            <path fill="#c5eaff" d="M9 2h6v1h1v1h-2V3h-4v1H9v1H8v2H7v3H6V6h1V4h1V3h1zM15 6h1v3h-1z"/>
-            <path fill="#fff" d="M9 2h4v1H9zM7 4h1v2H7z"/>
-            <path d="M5 9h14v1h1v1h1v10h-1v1h-1v1H5v-1H4v-1H3V11h1v-1h1z"/>
-            <path fill="#d36a21" d="M5 10h14v1h1v10h-1v1H5v-1H4V11h1z"/>
-            <path fill="#ffb52e" d="M5 10h14v10H5v-1H4v-8h1z"/>
-            <path fill="#ffdf66" d="M5 10h14v1H6v1H5v7H4v-8h1zM6 13h1v4H6zM15 20h3v1h-3z"/>
-            <path fill="#fff7bc" d="M5 10h5v1H5zM4 11h1v2H4z"/>
-            <path fill="#ffe780" d="M10 14h4v1h1v3h-1v2h-4v-2H9v-3h1z"/>
-            <path d="M10 13h4v1h1v2h-1v1h-1v2h-2v-2h-1v-1H9v-2h1z"/>
-            <path fill="#415374" d="M10 14h2v1h-2z"/>
-          </svg>
-          <span>Managed secrets <br>in Vault &amp; OpenBao</span>
-        </li>
-        <li title="Keycloak handled single sign-on via OpenID Connect (OIDC). Kubernetes RBAC controlled what each team could access.">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 4h18v1h1v1h1v13h-1v1h-1v1H3v-1H2v-1H1V6h1V5h1z"/>
-            <path fill="#7e9ed0" d="M3 5h18v1h1v13h-1v1H3v-1H2V6h1z"/>
-            <path fill="#d7eeff" d="M2 8h19v11H3v-1H2z"/>
-            <path fill="#f6fbff" d="M2 9h18v1H3v8H2z"/>
-            <path fill="#4975c8" d="M3 5h18v1h1v3H2V6h1z"/>
-            <path fill="#7ccaff" d="M3 5h17v1H3v2H2V6h1z"/>
-            <path d="M9 1h6v1h1v5h-1v1H9V7H8V2h1z"/>
-            <path fill="#7991ae" d="M9 2h6v5H9z"/>
-            <path fill="#e1f5ff" d="M9 2h5v1h-4v3H9zM11 5h2v1h-2z"/>
-            <path d="M6 10h3v1h1v3H9v1h1v1h1v2H4v-2h1v-1h1v-1H5v-3h1z"/>
-            <path fill="#ffb583" d="M6 12h3v2H6z"/>
-            <path fill="#5873db" d="M6 16h3v1H6z"/>
-            <path fill="#517295" d="M12 11h7v1h-7zM12 13h4v1h-4z"/>
-            <path d="M17 14h5v1h1v6h-1v1h-2v1h-3v-1h-2v-1h-1v-5h1v-1h2z"/>
-            <path fill="#169663" d="M17 15h5v6h-2v1h-3v-1h-2v-5h2z"/>
-            <path fill="#42ce90" d="M17 15h4v4h-1v1h-5v-4h2z"/>
-            <path fill="#fff" d="M20 16h2v1h-1v1h-1v1h-1v1h-2v-1h-1v-2h1v1h2v-1h1z"/>
-          </svg>
-          <span>Set up SSO and <br>role-based access</span>
-        </li>
-        <li title="Used cert-manager to issue and renew TLS certificates in Kubernetes.">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 1h12v1h1v1h1v1h1v1h1v1h1v14h-1v1H4v-1H3V2h1z"/>
-            <path fill="#da9c58" d="M4 2h11v5h5v13H4z"/>
-            <path fill="#ffe0a1" d="M4 2h11v5h4v12H4z"/>
-            <path fill="#fff4cd" d="M5 2h10v5h3v10H5z"/>
-            <path fill="#fff" d="M5 2h9v1H6v4H5z"/>
-            <path d="M14 2h1v4h5v1h-6z"/>
-            <path fill="#ffbd4e" d="M15 2h1v1h1v1h1v1h1v1h-4z"/>
-            <path fill="#906036" d="M7 5h5v1H7zM6 8h11v1H6zM6 10h8v1H6zM6 14h2v1h1v-1h2v1h-1v1H7v-1H6z"/>
-            <path d="M14 12h5v1h1v1h1v4h-1v5h-2v-1h-1v-1h-1v1h-1v1h-2v-5h-1v-4h1v-1h1z"/>
-            <path fill="#db3849" d="M14 16h5v6h-1v-1h-1v-1h-1v1h-1v1h-1z"/>
-            <path fill="#f89b21" d="M14 13h5v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1z"/>
-            <path fill="#ffe067" d="M14 13h4v1h1v2h-1v1h-4v-1h-1v-2h1z"/>
-            <path fill="#fff9bb" d="M14 14h2v1h-1v1h-1z"/>
-          </svg>
-          <span>Automated TLS <br>certificate renewal</span>
-        </li>
-        <li title="Checked container images for known vulnerabilities in software packages.">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M1 2h6v3H4v3H1zM17 2h6v6h-3V5h-3zM1 16h3v3h3v3H1zM20 16h3v6h-6v-3h3z"/>
-            <path fill="#38ddac" d="M2 3h4v1H3v3H2zM18 3h4v4h-1V4h-3zM2 17h1v3h3v1H2zM21 17h1v4h-4v-1h3z"/>
-            <path d="M10 3h4v1h2v1h2v1h2v12h-2v1h-2v1h-2v1h-4v-1H8v-1H6v-1H4V6h2V5h2V4h2z"/>
-            <path fill="#9881e8" d="M10 4h4v1h2v1h2v1h-2v1h-2v1h-4V8H8V7H6V6h2V5h2z"/>
-            <path fill="#d7c7ff" d="M10 4h3v1h-3v1H8v1H6V6h2V5h2zM8 7h2V6h2V5h2v1h-2v1h-2v1H8z"/>
-            <path fill="#7761cf" d="M5 8h2v1h2v1h2v10h-1v-1H8v-1H6v-1H5z"/>
-            <path fill="#503ca1" d="M13 10h2V9h2V8h2v9h-1v1h-2v1h-2v1h-1z"/>
-            <path fill="#b49cff" d="M5 8h1v8H5zM8 9h2v3H8zM10 16h1v3h-1z"/>
-            <path d="M1 12h22v3H1z"/>
-            <path fill="#53f6b4" d="M2 13h20v1H2z"/>
-            <path fill="#e0ffef" d="M6 13h9v1H6zM19 13h2v1h-2z"/>
-          </svg>
-          <span>Scanned container <br>images with Trivy</span>
-        </li>
-        <li title="Tested restores from isolated Raft snapshots and used Google Cloud KMS for OpenBao auto-unseal.">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 2h15v1h1v1h1v14h-1v2h-1v1h-3v-2H7v2H4v-1H3v-1H2v-1H1V4h1V3h1z"/>
-            <path fill="#426088" d="M3 3h15v1h1v13h-1v1H3v-1H2V4h1z"/>
-            <path fill="#9cbad1" d="M3 3h14v1h1v12H3v-1H2V4h1z"/>
-            <path fill="#e0f5ff" d="M3 3h14v1H3v10H2V4h1z"/>
-            <path d="M4 5h13v11H4z"/>
-            <path fill="#617c9c" d="M5 6h11v9H5z"/>
-            <path fill="#bcdff5" d="M3 7h2v2H3zM3 12h2v2H3zM14 9h1v3h-1z"/>
-            <path d="M8 7h3v1h1v1h1v3h-1v1h-1v1H8v-1H7v-1H6V9h1V8h1z"/>
-            <path fill="#ffc348" d="M8 8h3v1h1v3h-1v1H8v-1H7V9h1z"/>
-            <path d="M9 9h1v2H9zM14 11h2v2h4v1h2v2h1v4h-1v1h-1v1h-2v1h-7v-4h6v-1h-2v2h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
-            <path fill="#17a475" d="M15 12v2h5v1h1v1h1v4h-2v1h-1v1h-6v-2h6v-3h-4v2h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
-            <path fill="#76f6b2" d="M15 13v1h5v1h1v2h-1v-1h-6v1h-1v-2h1v-1h1zM13 20h5v1h-5z"/>
-          </svg>
-          <span>Restored OpenBao <br>from snapshots</span>
-        </li>
-        <li title="Configured IPsec gateways, routing and firewall rules with Terraform to connect private networks.">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 6h14v12H5z" fill="none" stroke="#182338" stroke-width="2"/>
-            <path fill="#50c99b" d="M13 5h2v1h-2zM16 5h3v1h-3zM18 7h1v2h-1zM4 14h1v2H4zM5 17h2v1H5zM8 17h2v1H8z"/>
-            <path d="M2 2h9v1h1v8H8v1h2v1H3v-1h2v-1H1V3h1zM13 12h9v1h1v8h-4v1h2v1h-7v-1h2v-1h-4v-8h1z"/>
-            <path fill="#3984cc" d="M2 3h9v6H2zM13 13h9v6h-9z"/>
-            <path fill="#76d8ff" d="M2 3h8v1H9v1H8v1H7v1H6v1H2zM13 13h8v1h-1v1h-1v1h-1v1h-1v1h-4z"/>
-            <path fill="#e0faff" d="M2 3h6v1H3v3H2zM19 13h2v1h-2z"/>
-            <path fill="#a2bad3" d="M2 9h9v1H2zM13 19h9v1h-9z"/>
-            <path d="M10 6h4v1h1v1h1v2h1v7H7v-7h1V8h1V7h1z"/>
-            <path fill="#eef6ff" d="M10 7h4v1h1v2h-1V8h-4v2H9V8h1z"/>
-            <path fill="#f59428" d="M8 11h8v5H8z"/>
-            <path fill="#ffd85a" d="M8 11h7v4H8z"/>
-            <path d="M11 12h2v3h-2z"/>
-          </svg>
-          <span>Linked networks <br>with IPsec VPNs</span>
-        </li>
-      </template>
+      <button type="button" id="show-more" aria-expanded="false" aria-controls="more" hidden></button>
+      <div id="more" hidden>
+        <ul id="extras" role="list" aria-label="More achievements">
+          <li title="Measured infrastructure cost per successful GitLab CI test run on Kubernetes.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
+              <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
+              <path fill="#99f3d0" d="M3 4h18v1h-1v1H4v1H3v11H2V5h1z"/>
+              <path d="M3 7h18v11H3zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8z"/>
+              <path fill="#25374a" d="M4 8h16v1H5v8H4z"/>
+              <path fill="#6cf3ad" d="M6 9h2v1h1v1h1v1h1v1h-1v1H9v1H8v1H6v-1h1v-1h1v-1h1v-1H8v-1H7v-1H6zM11 15h5v1h-5z"/>
+              <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
+              <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
+            </svg>
+            <span>48% lower cost <br>per passing CI run</span>
+          </li>
+          <li title="AWS, Google Cloud, Azure, Yandex Cloud, Timeweb and DigitalOcean.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 1h6v1h2v1h2v2h2v2h1v2h1v6h-1v2h-1v2h-2v2h-2v1h-2v1H9v-1H7v-1H5v-2H3v-2H2v-2H1V9h1V7h1V5h2V3h2V2h2z"/>
+              <path fill="#3673cc" d="M9 2h6v1h2v1h2v2h1v1h1v2h1v6h-1v2h-1v1h-2v2h-1v1h-2v1H9v-1H7v-1H6v-2H4v-1H3v-2H2V9h1V7h1V6h2V4h1V3h2z"/>
+              <path fill="#60baf7" d="M9 2h6v1h2v1h1v2h1v7h-1v2h-2v2h-2v1H6v-1H3v-2H2V9h1V7h1V6h2V4h1V3h2z"/>
+              <path fill="#36a464" d="M4 7h3V5h5v2h-2v2H8v3H6v-1H4zM7 12h4v1h2v3h-2v2h-1v3H8v-3H7v-2H6v-3h1zM16 5h2v1h2v1h1v2h1v6h-1v2h-2v-2h-1v-2h-3V9h2V8h-2V6h1z"/>
+              <path fill="#83e689" d="M4 7h2V5h2V4h4v2h-2v2H7v2H5V9H4zM6 12h4v1h2v2h-2v1H8v-1H6zM15 9h3V8h2v4h-2v-1h-3z"/>
+              <path fill="#ceedff" d="M7 3h2V2h5v1H9v1H7zM3 7h1V6h1v2H4v2H3z"/>
+              <path d="M15 14h4v1h1v1h2v1h1v4h-1v1H12v-1h-1v-3h1v-1h2v-2h1z"/>
+              <path fill="#b3d5f2" d="M15 16h1v-1h3v2h2v1h1v3H12v-3h3z"/>
+              <path fill="#fff" d="M15 16h1v-1h3v2h2v2h-4v1h-5v-2h3z"/>
+            </svg>
+            <span>Cloud operations <br>AWS · GCP · Azure</span>
+          </li>
+          <li title="Built clusters across availability zones and set up standby sites for traffic failover.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 1h2v1h2v1h3v1h4v9h-1v2h-1v2h-2v2h-2v2h-2v1h-1v1h-2v-1H10v-1H8v-2H6v-2H4v-2H3v-2H2V4h4V3h3V2h2z"/>
+              <path fill="#8262ca" d="M11 2h2v1h2v1h3v1h3v8h-1v2h-1v2h-2v2h-2v1h-2v1h-2v-1H9v-1H7v-2H5v-2H4v-2H3V5h3V4h3V3h2z"/>
+              <path fill="#d6b9ff" d="M11 2h2v1h2v1h3v1h3v1h-4V5h-3V4h-3v1H9v1H7v1H5v5H4v1H3V5h3V4h3V3h2z"/>
+              <path fill="#483288" d="M11 4h2v1h2v1h2v1h2v6h-1v2h-2v2h-2v1h-1v1h-2v-1h-1v-1H8v-2H6v-2H5V7h2V6h2V5h2z"/>
+              <path fill="#6747b4" d="M11 5h1v13h-1v-1H9v-2H7v-2H6V8h2V7h2V6h1z"/>
+              <path d="M15 8h2v3h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-3h2v1h1v1h2v-1h1v-1h1V9h1z"/>
+              <path fill="#c3ffdf" d="M15 8h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-2h2v1h1v1h2v-1h1v-1h1V9h1z"/>
+              <path fill="#fff" d="M11 2h2v1h-2zM3 5h3v1H4v2H3zM7 10h2v1H7zM15 8h2v1h-2z"/>
+            </svg>
+            <span>Multi-zone clusters <br>and failover</span>
+          </li>
+          <li title="Traced failures across Kubernetes, RabbitMQ and databases using logs and metrics.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 13h3v2h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-1h-1v-2h-2v-2h2z"/>
+              <path fill="#f27b3c" d="M17 16h1v1h2v1h1v1h1v2h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1z"/>
+              <path fill="#ffcc6b" d="M17 16h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1z"/>
+              <path d="M7 1h6v1h2v1h2v2h1v2h1v6h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z"/>
+              <path fill="#63839c" d="M7 2h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-2H2V7h1V5h1V4h1V3h2z"/>
+              <path fill="#bad5e5" d="M7 2h6v1h2v1h-2v1H7v2H5v6H3V7h1V5h1V4h2z"/>
+              <path d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2z"/>
+              <path fill="#8ecdec" d="M7 5h6v1h1v1h1v6h-1v1h-1v1H7v-1H6v-1H5V7h1V6h1z"/>
+              <path fill="#dbf6fe" d="M7 5h5v1h1v5h-1v2h-2v1H7v-1H5V7h1V6h1z"/>
+              <path fill="#fff" d="M7 6h2v1H7v2H6V7h1z"/>
+              <path fill="#c53942" d="M9 6h2v5H9zM9 12h2v2H9z"/>
+              <path fill="#fe7465" d="M9 6h1v4H9zM9 12h1v1H9z"/>
+            </svg>
+            <span>Debugging tricky <br>production issues</span>
+          </li>
+          <li title="Services used AppRole, JWTs or workload identity. External Secrets Operator synced secrets to Kubernetes.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 1h6v1h2v2h1v2h1v6h-5V6h-1V5h-2v1h-1v6H5V6h1V4h1V2h2z"/>
+              <path fill="#7591b3" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
+              <path fill="#c5eaff" d="M9 2h6v1h1v1h-2V3h-4v1H9v1H8v2H7v3H6V6h1V4h1V3h1zM15 6h1v3h-1z"/>
+              <path fill="#fff" d="M9 2h4v1H9zM7 4h1v2H7z"/>
+              <path d="M5 9h14v1h1v1h1v10h-1v1h-1v1H5v-1H4v-1H3V11h1v-1h1z"/>
+              <path fill="#d36a21" d="M5 10h14v1h1v10h-1v1H5v-1H4V11h1z"/>
+              <path fill="#ffb52e" d="M5 10h14v10H5v-1H4v-8h1z"/>
+              <path fill="#ffdf66" d="M5 10h14v1H6v1H5v7H4v-8h1zM6 13h1v4H6zM15 20h3v1h-3z"/>
+              <path fill="#fff7bc" d="M5 10h5v1H5zM4 11h1v2H4z"/>
+              <path fill="#ffe780" d="M10 14h4v1h1v3h-1v2h-4v-2H9v-3h1z"/>
+              <path d="M10 13h4v1h1v2h-1v1h-1v2h-2v-2h-1v-1H9v-2h1z"/>
+              <path fill="#415374" d="M10 14h2v1h-2z"/>
+            </svg>
+            <span>Managed secrets <br>in Vault &amp; OpenBao</span>
+          </li>
+          <li title="Keycloak handled sign-in via OpenID Connect (OIDC). Kubernetes RBAC controlled team permissions.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4h18v1h1v1h1v13h-1v1h-1v1H3v-1H2v-1H1V6h1V5h1z"/>
+              <path fill="#7e9ed0" d="M3 5h18v1h1v13h-1v1H3v-1H2V6h1z"/>
+              <path fill="#d7eeff" d="M2 8h19v11H3v-1H2z"/>
+              <path fill="#f6fbff" d="M2 9h18v1H3v8H2z"/>
+              <path fill="#4975c8" d="M3 5h18v1h1v3H2V6h1z"/>
+              <path fill="#7ccaff" d="M3 5h17v1H3v2H2V6h1z"/>
+              <path d="M9 1h6v1h1v5h-1v1H9V7H8V2h1z"/>
+              <path fill="#7991ae" d="M9 2h6v5H9z"/>
+              <path fill="#e1f5ff" d="M9 2h5v1h-4v3H9zM11 5h2v1h-2z"/>
+              <path d="M6 10h3v1h1v3H9v1h1v1h1v2H4v-2h1v-1h1v-1H5v-3h1z"/>
+              <path fill="#ffb583" d="M6 12h3v2H6z"/>
+              <path fill="#5873db" d="M6 16h3v1H6z"/>
+              <path fill="#517295" d="M12 11h7v1h-7zM12 13h4v1h-4z"/>
+              <path d="M17 14h5v1h1v6h-1v1h-2v1h-3v-1h-2v-1h-1v-5h1v-1h2z"/>
+              <path fill="#169663" d="M17 15h5v6h-2v1h-3v-1h-2v-5h2z"/>
+              <path fill="#42ce90" d="M17 15h4v4h-1v1h-5v-4h2z"/>
+              <path fill="#fff" d="M20 16h2v1h-1v1h-1v1h-1v1h-2v-1h-1v-2h1v1h2v-1h1z"/>
+            </svg>
+            <span>Set up SSO and <br>role-based access</span>
+          </li>
+          <li title="Used cert-manager to issue and renew TLS certificates in Kubernetes.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 1h12v1h1v1h1v1h1v1h1v1h1v14h-1v1H4v-1H3V2h1z"/>
+              <path fill="#da9c58" d="M4 2h11v5h5v13H4z"/>
+              <path fill="#ffe0a1" d="M4 2h11v5h4v12H4z"/>
+              <path fill="#fff4cd" d="M5 2h10v5h3v10H5z"/>
+              <path fill="#fff" d="M5 2h9v1H6v4H5z"/>
+              <path d="M14 2h1v4h5v1h-6z"/>
+              <path fill="#ffbd4e" d="M15 2h1v1h1v1h1v1h1v1h-4z"/>
+              <path fill="#906036" d="M7 5h5v1H7zM6 8h11v1H6zM6 10h8v1H6zM6 14h2v1h1v-1h2v1h-1v1H7v-1H6z"/>
+              <path d="M14 12h5v1h1v1h1v4h-1v5h-2v-1h-1v-1h-1v1h-1v1h-2v-5h-1v-4h1v-1h1z"/>
+              <path fill="#db3849" d="M14 16h5v6h-1v-1h-1v-1h-1v1h-1v1h-1z"/>
+              <path fill="#f89b21" d="M14 13h5v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1z"/>
+              <path fill="#ffe067" d="M14 13h4v1h1v2h-1v1h-4v-1h-1v-2h1z"/>
+              <path fill="#fff9bb" d="M14 14h2v1h-1v1h-1z"/>
+            </svg>
+            <span>Automated TLS <br>certificate renewal</span>
+          </li>
+          <li title="Checked packages in container images for known vulnerabilities.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 2h6v3H4v3H1zM17 2h6v6h-3V5h-3zM1 16h3v3h3v3H1zM20 16h3v6h-6v-3h3z"/>
+              <path fill="#38ddac" d="M2 3h4v1H3v3H2zM18 3h4v4h-1V4h-3zM2 17h1v3h3v1H2zM21 17h1v4h-4v-1h3z"/>
+              <path d="M10 3h4v1h2v1h2v1h2v12h-2v1h-2v1h-2v1h-4v-1H8v-1H6v-1H4V6h2V5h2V4h2z"/>
+              <path fill="#9881e8" d="M10 4h4v1h2v1h2v1h-2v1h-2v1h-4V8H8V7H6V6h2V5h2z"/>
+              <path fill="#d7c7ff" d="M10 4h3v1h-3v1H8v1H6V6h2V5h2zM8 7h2V6h2V5h2v1h-2v1h-2v1H8z"/>
+              <path fill="#7761cf" d="M5 8h2v1h2v1h2v10h-1v-1H8v-1H6v-1H5z"/>
+              <path fill="#503ca1" d="M13 10h2V9h2V8h2v9h-1v1h-2v1h-2v1h-1z"/>
+              <path fill="#b49cff" d="M5 8h1v8H5zM8 9h2v3H8zM10 16h1v3h-1z"/>
+              <path d="M1 12h22v3H1z"/>
+              <path fill="#53f6b4" d="M2 13h20v1H2z"/>
+              <path fill="#e0ffef" d="M6 13h9v1H6zM19 13h2v1h-2z"/>
+            </svg>
+            <span>Scanned container <br>images with Trivy</span>
+          </li>
+          <li title="Tested restores from isolated Raft snapshots and used Google Cloud KMS for OpenBao auto-unseal.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 2h15v1h1v1h1v14h-1v2h-1v1h-3v-2H7v2H4v-1H3v-1H2v-1H1V4h1V3h1z"/>
+              <path fill="#426088" d="M3 3h15v1h1v13h-1v1H3v-1H2V4h1z"/>
+              <path fill="#9cbad1" d="M3 3h14v1h1v12H3v-1H2V4h1z"/>
+              <path fill="#e0f5ff" d="M3 3h14v1H3v10H2V4h1z"/>
+              <path d="M4 5h13v11H4z"/>
+              <path fill="#617c9c" d="M5 6h11v9H5z"/>
+              <path fill="#bcdff5" d="M3 7h2v2H3zM3 12h2v2H3zM14 9h1v3h-1z"/>
+              <path d="M8 7h3v1h1v1h1v3h-1v1h-1v1H8v-1H7v-1H6V9h1V8h1z"/>
+              <path fill="#ffc348" d="M8 8h3v1h1v3h-1v1H8v-1H7V9h1z"/>
+              <path d="M9 9h1v2H9zM14 11h2v2h4v1h2v2h1v4h-1v1h-1v1h-2v1h-7v-4h6v-1h-2v2h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
+              <path fill="#17a475" d="M15 12v2h5v1h1v1h1v4h-2v1h-1v1h-6v-2h6v-3h-4v2h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
+              <path fill="#76f6b2" d="M15 13v1h5v1h1v2h-1v-1h-6v1h-1v-2h1v-1h1zM13 20h5v1h-5z"/>
+            </svg>
+            <span>Restored OpenBao <br>from snapshots</span>
+          </li>
+          <li title="Configured IPsec gateways, routing and firewall rules with Terraform to connect private networks.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 6h14v12H5z" fill="none" stroke="#182338" stroke-width="2"/>
+              <path fill="#50c99b" d="M13 5h2v1h-2zM16 5h3v1h-3zM18 7h1v2h-1zM4 14h1v2H4zM5 17h2v1H5zM8 17h2v1H8z"/>
+              <path d="M2 2h9v1h1v8H8v1h2v1H3v-1h2v-1H1V3h1zM13 12h9v1h1v8h-4v1h2v1h-7v-1h2v-1h-4v-8h1z"/>
+              <path fill="#3984cc" d="M2 3h9v6H2zM13 13h9v6h-9z"/>
+              <path fill="#76d8ff" d="M2 3h8v1H9v1H8v1H7v1H6v1H2zM13 13h8v1h-1v1h-1v1h-1v1h-1v1h-4z"/>
+              <path fill="#e0faff" d="M2 3h6v1H3v3H2zM19 13h2v1h-2z"/>
+              <path fill="#a2bad3" d="M2 9h9v1H2zM13 19h9v1h-9z"/>
+              <path d="M10 6h4v1h1v1h1v2h1v7H7v-7h1V8h1V7h1z"/>
+              <path fill="#eef6ff" d="M10 7h4v1h1v2h-1V8h-4v2H9V8h1z"/>
+              <path fill="#f59428" d="M8 11h8v5H8z"/>
+              <path fill="#ffd85a" d="M8 11h7v4H8z"/>
+              <path d="M11 12h2v3h-2z"/>
+            </svg>
+            <span>Linked networks <br>with IPsec VPNs</span>
+          </li>
+        </ul>
+        <div class="controls">
+          <button type="button" id="prev" aria-label="Previous achievement"></button>
+          <button type="button" id="pause" aria-label="Pause scrolling"></button>
+          <button type="button" id="next" aria-label="Next achievement"></button>
+        </div>
+      </div>
     </section>
   </main>
   <script>
     const grid = document.getElementById('cards');
-    const fixed = grid.querySelector('[data-fixed]');
-    const waiting = [...document.getElementById('reserve').content.children];
-    const returned = [];
+    const more = document.getElementById('more');
+    const toggle = document.getElementById('show-more');
+    const extras = document.getElementById('extras');
+    const pause = document.getElementById('pause');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const face = angle => ({ transform: `perspective(48rem) rotateY(${angle}deg)` });
-    let lastShown;
-    let timer;
+    let paused = reducedMotion.matches;
+    let timer, active, tapped;
+    let direction = 1;
 
-    function draw(cards) {
-      return cards.splice(Math.floor(Math.random() * cards.length), 1)[0];
-    }
-
-    // Include the no-JS fallback cards in the first random draw.
-    const initial = [...grid.children].filter(card => card !== fixed);
-    waiting.push(...initial);
-    initial.forEach(card => card.remove());
-    fixed.before(...initial.map(() => draw(waiting)));
-
-    function flipCard() {
-      // Show every waiting card before recycling any of the ones just removed.
-      if (!waiting.length) waiting.push(...returned.splice(0));
-      const choices = [...grid.children].filter(card => card !== fixed && card !== lastShown);
-      if (document.hidden || !waiting.length || !choices.length) return;
-
-      const current = draw(choices);
-      const next = draw(waiting);
-      function swap() {
-        current.replaceWith(next);
-        returned.push(current);
-        lastShown = next;
+    function placeTip() {
+      if (!active) return;
+      const tip = active.querySelector('[role="tooltip"]');
+      const box = active.getBoundingClientRect();
+      const width = document.documentElement.clientWidth;
+      const end = active.parentElement === extras ? extras.clientWidth : width;
+      if (box.right <= 0 || box.left >= end || box.bottom <= 0 || box.top >= innerHeight) {
+        setActive(null);
+        return;
       }
-      if (reducedMotion.matches || !current.animate) return swap();
+      const center = (Math.max(0, box.left) + Math.min(end, box.right)) / 2;
+      const left = Math.max(12, Math.min(center - tip.offsetWidth / 2, width - tip.offsetWidth - 12));
+      tip.style.left = left + 'px';
+      tip.style.setProperty('--anchor', Math.max(12, Math.min(tip.offsetWidth - 12, center - left)) + 'px');
 
-      const turn = current.animate([face(0), face(90)], { duration: 300, easing: 'ease-in', fill: 'forwards' });
-      turn.onfinish = () => {
-        swap();
-        turn.cancel();
-        next.animate([face(-90), face(0)], { duration: 300, easing: 'ease-out' });
-      };
+      const height = tip.offsetHeight;
+      const room = innerHeight - box.bottom;
+      const lastRow = active.offsetTop === grid.lastElementChild.offsetTop;
+      const below = box.top < height + 6 ? room > box.top : lastRow && room >= height + 6;
+      tip.classList.toggle('below', below);
+      const top = below ? box.bottom : box.top - height;
+      tip.style.top = Math.max(6, Math.min(innerHeight - height - 6, top)) + 'px';
     }
 
-    function schedule() {
+    function setActive(card) {
+      if (card === active) return;
+      if (active) {
+        active.classList.remove('open');
+        active.querySelector('[role="tooltip"]').hidden = true;
+      }
+      active = card;
+      if (active) {
+        active.classList.add('open');
+        active.querySelector('[role="tooltip"]').hidden = false;
+        placeTip();
+      }
+      syncScroll();
+    }
+
+    // Keep native titles as the fallback when JavaScript is disabled.
+    document.querySelectorAll('li[title]').forEach((card, index) => {
+      const label = card.querySelector('span');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.append(...label.childNodes);
+      label.replaceWith(button);
+
+      const tip = document.createElement('div');
+      tip.hidden = true;
+      tip.id = 'tip-' + index;
+      tip.setAttribute('role', 'tooltip');
+      tip.appendChild(document.createElement('div')).textContent = card.title;
+      button.setAttribute('aria-describedby', tip.id);
+      card.removeAttribute('title');
+      card.append(tip);
+
+      const show = () => setActive(card);
+      const hide = () => { if (active === card) setActive(null); };
+      card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
+      card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+      button.addEventListener('focus', show);
+      button.addEventListener('blur', hide);
+      button.addEventListener('click', e => e.detail && tapped === card ? hide() : show());
+    });
+
+    document.addEventListener('pointerdown', e => {
+      if (active && !active.contains(e.target)) setActive(null);
+      // Some touch browsers focus the button before the click arrives.
+      tapped = e.pointerType === 'touch' ? active : null;
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setActive(null); });
+    window.addEventListener('resize', placeTip);
+    window.addEventListener('scroll', placeTip, { passive: true });
+    extras.addEventListener('scroll', placeTip, { passive: true });
+
+    // Move one pixel per tick. No cloned cards or duplicate tab stops.
+    function syncScroll() {
       clearInterval(timer);
-      if (!document.hidden) timer = setInterval(flipCard, 10_000);
+      if (more.hidden || document.hidden || paused || active) return;
+      timer = setInterval(() => {
+        if (extras.scrollLeft >= extras.scrollWidth - extras.clientWidth - 1) direction = -1;
+        if (extras.scrollLeft <= 0) direction = 1;
+        extras.scrollLeft += direction;
+      }, 33);
     }
-    document.addEventListener('visibilitychange', schedule);
-    schedule();
+
+    function setPaused(value) {
+      paused = value;
+      pause.classList.toggle('paused', paused);
+      pause.setAttribute('aria-label', paused ? 'Start scrolling' : 'Pause scrolling');
+      syncScroll();
+    }
+
+    function step(by) {
+      setPaused(true);
+      const width = extras.firstElementChild.getBoundingClientRect().width;
+      // Account for browsers that round scrollLeft to whole pixels.
+      const index = (extras.scrollLeft + by) / width;
+      const target = by > 0 ? Math.floor(index) + 1 : Math.ceil(index) - 1;
+      const end = extras.scrollWidth - extras.clientWidth;
+      if (by > 0 && extras.scrollLeft >= end - 1) extras.scrollLeft = 0;
+      else if (by < 0 && extras.scrollLeft <= 1) extras.scrollLeft = end;
+      else extras.scrollLeft = target * width;
+    }
+
+    const moreLabel = '+' + extras.childElementCount + ' more';
+    toggle.textContent = moreLabel;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      setActive(null);
+      more.hidden = !more.hidden;
+      toggle.setAttribute('aria-expanded', String(!more.hidden));
+      toggle.textContent = more.hidden ? moreLabel : 'Show less';
+      document.body.classList.toggle('expanded', !more.hidden);
+      if (!more.hidden) {
+        window.scrollTo(0, 0);
+        extras.scrollLeft = 0;
+        direction = 1;
+      }
+      syncScroll();
+    });
+    pause.addEventListener('click', () => setPaused(!paused));
+    document.getElementById('prev').addEventListener('click', () => step(-1));
+    document.getElementById('next').addEventListener('click', () => step(1));
+    extras.addEventListener('touchmove', () => setPaused(true), { passive: true });
+    extras.addEventListener('wheel', e => {
+      if (e.deltaX || e.shiftKey) setPaused(true);
+    }, { passive: true });
+    reducedMotion.addEventListener('change', () => setPaused(reducedMotion.matches));
+    document.addEventListener('visibilitychange', syncScroll);
+    setPaused(paused);
   </script>
 </body>
 </html>

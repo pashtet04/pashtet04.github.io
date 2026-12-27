@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pavel Klyuev — SRE / Platform Engineer.">
+  <meta name="description" content="Pavel Klyuev, SRE and platform engineer. Running production systems since 2012.">
   <meta name="color-scheme" content="light dark">
-  <title>Pavel Klyuev</title>
+  <title>Pavel Klyuev — SRE / Platform Engineer</title>
+  <link rel="icon" href="/favicon.ico?v=tux" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Fraunces-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
@@ -834,12 +835,12 @@
             <div>
               <div class="masthead" aria-hidden="true"><b>Production(8)</b><span>Operations</span></div>
               <div class="stats">
-                <div><strong id="experience"></strong> <span>in production</span></div>
+                <div><strong id="experience"></strong> <span>running production systems</span></div>
               </div>
               <dl>
-                <div><dt>Failover</dt><dd>Built standby sites to take over during outages.</dd></div>
+                <div><dt>Failover</dt><dd>Built standby sites to handle traffic during outages.</dd></div>
                 <div><dt>IaC</dt><dd>Terraform, Terragrunt and Ansible</dd></div>
-                <div><dt>Network</dt><dd>IPsec VPNs, routing, DNS and firewall rules</dd></div>
+                <div><dt>Networking</dt><dd>IPsec VPNs, routing, DNS and firewall rules</dd></div>
               </dl>
             </div>
           </div>
@@ -862,10 +863,10 @@
             <div>
               <div class="masthead" aria-hidden="true"><b>Cloud(7)</b><span>Costs</span></div>
               <div class="stats">
-                <div><strong>€1.3M/year</strong> <span>estimated cloud costs avoided</span></div>
+                <div><strong>€1.3M/year</strong> <span>less than a full move to Google Cloud</span></div>
               </div>
               <dl>
-                <div><dt>Comparison</dt><dd>Scaling on Hetzner vs. a full migration to Google Cloud at on-demand rates.</dd></div>
+                <div><dt>Estimate</dt><dd>Compared the cost of scaling on Hetzner with Google Cloud’s on-demand pricing.</dd></div>
               </dl>
             </div>
           </div>
@@ -883,16 +884,16 @@
             <path d="M6 11h7v2H6zM6 17h7v2H6zM15 10h3v3h-3zM15 16h3v3h-3z"/>
             <path fill="#67ffd2" d="M16 11h1v1h-1zM16 17h1v1h-1z"/>
           </svg>
-          <button type="button" aria-describedby="kubernetes">Building &amp; running <br>Kubernetes</button>
+          <button type="button" aria-describedby="kubernetes">Building &amp; running <br>Kubernetes clusters</button>
           <div role="tooltip" id="kubernetes" hidden>
             <div>
               <div class="masthead" aria-hidden="true"><b>Kubernetes(8)</b><span>Clusters</span></div>
               <dl>
                 <div><dt>Self-managed</dt><dd>Talos Linux and Cilium on Hetzner</dd></div>
-                <div><dt>Managed</dt><dd>AWS (EKS), Google Cloud (GKE)</dd></div>
+                <div><dt>Managed</dt><dd>Amazon EKS and Google Kubernetes Engine (GKE)</dd></div>
                 <div><dt>Databases</dt><dd>PostgreSQL, MySQL, ClickHouse, Redis and Valkey</dd></div>
                 <div><dt>Messaging</dt><dd>RabbitMQ and Kafka</dd></div>
-                <div><dt>Recovery</dt><dd>Backups and WAL in S3</dd></div>
+                <div><dt>Recovery</dt><dd>PostgreSQL backups and WAL archives in S3</dd></div>
               </dl>
             </div>
           </div>
@@ -915,11 +916,11 @@
             <div>
               <div class="masthead" aria-hidden="true"><b>CI/CD(1)</b><span>Self-service</span></div>
               <div class="stats">
-                <div><strong>4×</strong> <span>testing capacity</span></div>
-                <div><strong>−48%</strong> <span>cost per test run</span></div>
+                <div><strong>4×</strong> <span>as many test runs at once</span></div>
+                <div><strong>48%</strong> <span>lower cost per test run</span></div>
               </div>
               <dl>
-                <div><dt>Description</dt><dd>Developers get a test environment per branch.</dd></div>
+                <div><dt>Test environments</dt><dd>Developers can deploy any branch to its own test environment.</dd></div>
                 <div><dt>CI/CD</dt><dd>GitLab CI, GitHub Actions, Jenkins and TeamCity</dd></div>
                 <div><dt>GitOps</dt><dd>Argo CD and Helm</dd></div>
               </dl>
@@ -946,7 +947,7 @@
             <div>
               <div class="masthead" aria-hidden="true"><b>On-call(8)</b><span>Observability</span></div>
               <dl>
-                <div><dt>Description</dt><dd>Managing on-call rotations and leading incident response.</dd></div>
+                <div><dt>Operations</dt><dd>Managed on-call rotations and led incident response.</dd></div>
                 <div><dt>Metrics</dt><dd>Prometheus, VictoriaMetrics and Grafana</dd></div>
                 <div><dt>Logs</dt><dd>Elasticsearch and OpenSearch</dd></div>
               </dl>
@@ -973,9 +974,9 @@
             <div>
               <div class="masthead" aria-hidden="true"><b>Security(7)</b><span>Access control</span></div>
               <dl>
-                <div><dt>Description</dt><dd>Engineers use single sign-on. Each service has its own identity.</dd></div>
-                <div><dt>People</dt><dd>Keycloak SSO and Kubernetes RBAC</dd></div>
-                <div><dt>Services</dt><dd>Workload identity, JWTs or AppRole</dd></div>
+                <div><dt>Engineers</dt><dd>Keycloak SSO and Kubernetes RBAC</dd></div>
+                <div><dt>Services</dt><dd>Each service has its own identity.</dd></div>
+                <div><dt>Authentication</dt><dd>Workload identity, JWTs or AppRole</dd></div>
                 <div><dt>Secrets</dt><dd>Vault and OpenBao</dd></div>
               </dl>
             </div>
@@ -1042,9 +1043,9 @@
                       </dt>
                       <dd>Kubernetes on Talos Linux</dd>
                       <template>
-                        <p>Built Kubernetes clusters on Hetzner with Talos and Cilium.</p>
+                        <p>Built Kubernetes clusters on Hetzner with Talos Linux and Cilium.</p>
                         <p>Provided developers with a test environment for each branch.</p>
-                        <p>Automated test runner scaling and cleanup.</p>
+                        <p>Automated scaling and cleanup for test runners.</p>
                       </template>
                     </div>
                     <div>
@@ -1061,9 +1062,9 @@
                       </dt>
                       <dd>SIP, RTP &amp; vector search</dd>
                       <template>
-                        <p>Ran AI services and vector search on Kubernetes.</p>
-                        <p>Routed SIP with OpenSIPS and RTP with RTPengine.</p>
-                        <p>Deployed across clouds with Argo CD and Helm.</p>
+                        <p>Hosted AI services and vector search on Kubernetes.</p>
+                        <p>Routed SIP calls through OpenSIPS and RTP streams through RTPengine.</p>
+                        <p>Deployed services to AWS, Google Cloud and Yandex Cloud with Argo CD and Helm.</p>
                       </template>
                     </div>
                     <div>
@@ -1082,8 +1083,8 @@
                       <dd>Data &amp; ML platforms</dd>
                       <template>
                         <p>Built Kubernetes clusters for data and ML teams.</p>
-                        <p>Tuned Apache NiFi disk I/O and JVM settings.</p>
-                        <p>Isolated team workspaces and scheduled GPUs in Kubeflow.</p>
+                        <p>Tuned disk I/O and JVM settings for Apache NiFi.</p>
+                        <p>Isolated team workspaces and configured GPU scheduling in Kubeflow.</p>
                       </template>
                     </div>
                     <div>
@@ -1101,10 +1102,10 @@
                       </dt>
                       <dd>World Cup traffic on AWS</dd>
                       <template>
-                        <p>Prepared a delivery app for the World Cup with AWS Auto Scaling and Cloudflare WAF.</p>
+                        <p>Configured AWS Auto Scaling and Cloudflare WAF for World Cup traffic.</p>
                         <p>Wrote on-call and disaster recovery runbooks.</p>
                         <p>Added distributed tracing with Jaeger and OpenTelemetry.</p>
-                        <p>Moved ML workloads from Azure Databricks to Amazon SageMaker.</p>
+                        <p>Migrated ML workloads from Azure Databricks to Amazon SageMaker.</p>
                       </template>
                     </div>
                     <div>
@@ -1121,8 +1122,8 @@
                       </dt>
                       <dd>8+ PB ClickHouse cluster</dd>
                       <template>
-                        <p>Deployed an 8+&nbsp;PB ClickHouse cluster with custom Ansible roles and playbooks.</p>
-                        <p>Set up cluster monitoring.</p>
+                        <p>Wrote Ansible roles and playbooks to deploy an 8+&nbsp;PB ClickHouse cluster.</p>
+                        <p>Configured monitoring for ClickHouse.</p>
                         <p>Built highly available PostgreSQL clusters with Patroni.</p>
                         <p>Deployed Kubernetes with Kubespray and managed Vault access policies.</p>
                       </template>
@@ -1141,9 +1142,10 @@
                       </dt>
                       <dd>GitLab &amp; Jira migrations</dd>
                       <template>
-                        <p>Merged three Jira instances and migrated GitLab without downtime.</p>
-                        <p>Used logical replication for a live PostgreSQL upgrade from 9.6 to 11.2.</p>
-                        <p>Automated K8s deployments and integrated Vault.</p>
+                        <p>Consolidated three Jira instances into one.</p>
+                        <p>Migrated GitLab without downtime.</p>
+                        <p>Upgraded PostgreSQL from 9.6 to 11.2 using logical replication.</p>
+                        <p>Automated Kubernetes deployments and managed secrets with Vault.</p>
                       </template>
                     </div>
                   </dl>
@@ -1395,7 +1397,7 @@
       } catch {
         const selection = getSelection();
         selection.selectAllChildren(address);
-        copyStatus.textContent = 'Address selected. Copy it manually.';
+        copyStatus.textContent = 'Email address selected. Copy it manually.';
       }
       copyTimer = setTimeout(() => {
         copy.classList.remove('copied');

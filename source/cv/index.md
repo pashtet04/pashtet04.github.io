@@ -5,14 +5,14 @@ date: 2023-07-06 11:29:33
 
 <table border="0">
     <tr>
-        <td><b style="font-size:20px">Pavel Klyuev</br>Site Reliability Engineer, Data Platform</b></td>
-        <td><b style="font-size:30px"></td>
+        <td><b style="font-size:20px">Pavel Klyuev<br>Site Reliability Engineer, Data Platform</b></td>
+        <td></td>
     </tr>
     <tr>
         <td>
 
 
-## Work Experience
+## Work experience
 
 ### Global retail company
 <div style="text-align: right">
@@ -23,14 +23,16 @@ _Moscow, Russia_ -- _Dec 2020 to Present_
 
 **Site Reliability Engineer**
 
-- Administered and contributed to the open-source Kubeflow installation, with experience deploying and managing Kubernetes clusters on Yandex.Cloud, GKE, and On-premise environments using Terraform.
-- Developed and maintained Helm charts for applications, and utilized Infrastructure as a Code tools (such as Packer, Terraform, Ansible, and Vault) to manage playbooks, scripts, templates, and configuration files.
-- Implemented Continuous Integration and Continuous Delivery pipelines for Jenkins using Scripted Pipelines.
-- Managed and scaled data flows in Apache NiFi cluster, and implemented Apache Flink and Apache Spark via Kubernetes-Native methods.
-- Maintained logging systems using Opensearch, Opensearch Dashboards, Fluentd, and developed and contributed to the Opensearch Ansible role.
-- Utilized monitoring tools such as Prometheus, Grafana, and VictoriaMetrics to ensure system stability.
-- Ensured security by hardening both applications and infrastructure with configurations such as TLS, mTLS, SAML, and LDAP.
-- Mentored and provided guidance to junior team members.
+- Maintained Kubeflow and helped improve its deployment configuration.
+- Used Terraform to provision Kubernetes clusters on premises, in Yandex Cloud and on Google Kubernetes Engine (GKE).
+- Maintained Helm charts, built images with Packer and managed configuration with Ansible.
+- Managed secrets with Vault.
+- Scripted CI/CD pipelines in Jenkins.
+- Scaled Apache NiFi data flows and deployed Apache Flink and Spark on Kubernetes.
+- Managed logs with OpenSearch, OpenSearch Dashboards and Fluentd. Contributed to the Ansible role for OpenSearch.
+- Monitored production systems with Prometheus, Grafana and VictoriaMetrics.
+- Secured service traffic with TLS and mutual TLS. Configured authentication with SAML and LDAP.
+- Mentored junior engineers.
 
 ### Delivery marketplace
 <div style="text-align: right">
@@ -41,20 +43,18 @@ _Doha, Qatar_ -- _May 2022 to Jan 2023_
 
 **DevOps Tech Lead**
 
-- Prepared infrastructure for FIFA World Cup 2022 in Qatar
-- Implemented Continuous Integration, Delivery, and Deployment using Azure DevOps and GitLab CI
-- Conducted an audit of the legacy VM-based architecture and migrated applications to a container-based architecture
-- Developed Terraform modules and Infrastructure as Code (IaaC) for Microsoft Azure from scratch
-- Built IaaC based on Pulumi Python for AWS from scratch
-- Reduced Amazon Web Services costs significantly by refactoring architecture and migrating databases to managed services with proper resource planning
-- Provided observability to developers using Prometheus, Jaeger, OpenTelemetry, Grafana, and Pixie in Kubernetes
-- Implemented security hardening measures
-- Worked with DS/DE teams to prepare ML/DS infrastructure moving from Azure Databricks to AWS Sagemaker
-- Supported current infrastructure and numerous business services in production environments, both legacy and current, for some time
-- Designed and implemented interaction between infrastructure, development, and business teams
-- Managed domains and DNS
-- Configured Cloudflare to prevent DDOS attacks
-- Prepared Disaster Recovery plan
+- Configured AWS Auto Scaling for traffic during the 2022 FIFA World Cup in Qatar.
+- Built CI/CD pipelines with Azure DevOps and GitLab CI.
+- Audited the VM infrastructure and moved applications to containers.
+- Wrote Terraform modules for Azure and Pulumi programs in Python for AWS.
+- Reduced AWS costs by adjusting resource allocations and moving databases to managed services.
+- Set up monitoring and distributed tracing on Kubernetes with Prometheus, Grafana, Jaeger, OpenTelemetry and Pixie.
+- Worked with data scientists and data engineers to migrate ML workloads from Azure Databricks to Amazon SageMaker.
+- Supported both legacy and containerized applications in production.
+- Coordinated infrastructure work with developers and business teams.
+- Hardened production systems and configured Cloudflare for DDoS protection.
+- Managed domains and DNS.
+- Wrote the disaster recovery plan.
 
 </td>
 <td> 
@@ -75,7 +75,7 @@ Website: **[pashtet04.github.io](https://pashtet04.github.io)**
 
 `Kubernetes`
 
-`Infrastructure as a Code`
+`Infrastructure as code`
 
 `CI/CD`
 
@@ -99,26 +99,21 @@ Website: **[pashtet04.github.io](https://pashtet04.github.io)**
 
 **Languages** 
 Russian: native
-English: Intermediate, B1
+English: intermediate (B1)
 
 ## Education
 
-### Russian State University for the Humanities, Moscow,
+### Russian State University for the Humanities
 Moscow, Russia
-**Specialist of Information security**
-2009-2012
+**Information Security Specialist**
+2009–2012
 Specialization: Computer and Information Systems Security
 
-## About me
+## Interests
 
-I’m interesting for
-Information Security
-Programming
-Reading blogs and have discussions in chat rooms
-Books (prefer historical drama)
-Ice-hockey, skiing
-Linux <3
-Building high-resilience systems
+Linux, information security, programming and building reliable systems.
+
+Technical blogs, online discussions, historical drama, ice hockey and skiing.
 
 </div>
 

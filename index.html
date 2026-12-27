@@ -133,7 +133,6 @@
     }
     [role="tooltip"].below { padding: 10px 0 0; }
     [role="tooltip"].below::after { top: 5px; bottom: auto; }
-    .testing { padding-left: .125rem; padding-right: .125rem; }
     @media (max-height: 50rem), (max-width: 44rem) {
       body { padding: 1rem; }
       header { margin-bottom: 1.5rem; }
@@ -143,7 +142,6 @@
       body { padding: 1rem .75rem; }
       ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
       li { font-size: clamp(.8125rem, 3.3vw, .9375rem); padding: 1rem .375rem; }
-      .testing { font-size: clamp(.6875rem, 3.3vw, .9375rem); letter-spacing: -.03em; }
       svg { width: 3rem; height: 3rem; }
     }
     @media (max-width: 23.75rem) {
@@ -154,7 +152,6 @@
         letter-spacing: -.02em;
         padding: .875rem .125rem;
       }
-      .testing { letter-spacing: -.05em; }
     }
     @media (max-width: 19rem) {
       ul { grid-template-columns: 1fr; }
@@ -263,7 +260,7 @@
           </svg>
           <span>Keeping production <br>running since 2012</span>
         </li>
-        <li title="Estimated savings on compute and storage compared with AWS and Google Cloud on-demand rates.">
+        <li title="Built a Kubernetes platform to scale on Hetzner. A full move to Google Cloud at on-demand rates would have cost an estimated €1.3M more per year.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
             <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
@@ -276,7 +273,7 @@
             <path fill="#fff7a8" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
             <path fill="#944316" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
           </svg>
-          <span>Cut compute costs <br>by ~€100K/year</span>
+          <span>Avoided ~€1.3M/year <br>in cloud costs</span>
         </li>
         <li title="Built and ran self-managed clusters on Hetzner with Talos Linux, Terraform and Cilium.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -293,18 +290,20 @@
           </svg>
           <span>Built a Kubernetes <br>platform in-house</span>
         </li>
-        <li class="testing" title="Developers use self-service environments to test any branch. GitLab CI now handles 4 runs at once, up from 1. Each successful run costs 48% less.">
+        <li title="Developers can deploy any branch without waiting for an SRE. 4× testing capacity, 48% lower unit cost.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
-            <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
-            <path fill="#99f3d0" d="M3 4h18v1h-1v1H4v1H3v11H2V5h1z"/>
-            <path d="M3 7h18v11H3zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8z"/>
-            <path fill="#25374a" d="M4 8h16v1H5v8H4z"/>
-            <path fill="#6cf3ad" d="M6 9h2v1h1v1h1v1h1v1h-1v1H9v1H8v1H6v-1h1v-1h1v-1h1v-1H8v-1H7v-1H6zM11 15h5v1h-5z"/>
-            <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
-            <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
+            <path d="M4 1h5v1h1v1h1v5h-1v1H9v1H8v4h1v1h1v1h1v5h-1v1H9v1H4v-1H3v-1H2v-5h1v-1h1v-1h1v-4H4V9H3V8H2V3h1V2h1z"/>
+            <path d="M16 2h5v1h1v1h1v5h-1v1h-1v1h-1v2h-1v2h-1v1h-2v1h-6v-1H8v-2h1v-1h6v-1h1v-2h-1V9h-1V4h1V3h1z"/>
+            <path fill="#28a879" d="M6 8h1v9H6zM10 14h6v-1h1v-3h2v3h-1v1h-1v1h-2v1h-4z"/>
+            <path fill="#72f3bc" d="M9 14h7v1H9zM17 10h1v3h-1z"/>
+            <path fill="#1b966c" d="M4 2h5v1h1v5H9v1H4V8H3V3h1zM4 15h5v1h1v5H9v1H4v-1H3v-5h1z"/>
+            <path fill="#66dfab" d="M4 2h4v1h1v4H8v1H4V7H3V3h1zM4 15h4v1h1v4H8v1H4v-1H3v-4h1z"/>
+            <path fill="#4086d3" d="M16 3h5v1h1v5h-1v1h-5V9h-1V4h1z"/>
+            <path fill="#82caff" d="M16 3h4v1h1v4h-1v1h-4V8h-1V4h1z"/>
+            <path fill="#eafff7" d="M4 2h4v1H4zM3 3h1v3H3zM4 15h4v1H4zM3 16h1v3H3zM16 3h4v1h-4zM15 4h1v3h-1z"/>
+            <path d="M5 4h3v3H5zM5 17h3v3H5zM17 5h3v3h-3z"/>
           </svg>
-          <span>4× testing capacity <br>48% lower cost per run</span>
+          <span>Self-service <br>test environments</span>
         </li>
         <li title="Coordinated the on-call rotation, incident response and follow-up fixes.">
           <svg viewBox="0 0 24 24" aria-hidden="true">

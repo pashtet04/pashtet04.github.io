@@ -82,13 +82,13 @@
     main {
       --extra: 0px;
       --screen: 100vh;
-      --scene: 180vh;
+      --scene: 300vh;
       width: min(100%, 47rem);
       margin: 0 auto;
       overflow-anchor: none;
     }
     @supports (height: 100svh) {
-      main { --screen: 100svh; --scene: 180svh; }
+      main { --screen: 100svh; --scene: 300svh; }
     }
     header {
       position: sticky;
@@ -285,7 +285,7 @@
       li { gap: .5rem; padding-top: .625rem; padding-bottom: .625rem; }
       svg { width: 2.625rem; height: 2.625rem; }
     }
-    /* The two sections also work as an ordinary document, without motion or JS. */
+    /* All sections also work as an ordinary document, without motion or JS. */
     .jump {
       display: flex;
       align-items: center;
@@ -299,7 +299,6 @@
       padding: 0 1rem;
     }
     .jump:hover, .jump:focus-visible { color: var(--title); text-decoration: underline; text-underline-offset: .25rem; }
-    .jump:last-child { margin-bottom: 1rem; }
     #projects {
       margin-top: 2rem;
       scroll-margin-top: 7rem;
@@ -314,13 +313,51 @@
     .laptop {
       width: 86%;
       margin: auto;
+      scroll-margin-top: inherit;
       position: relative;
       perspective: 3200px;
       perspective-origin: 50% 100%;
       isolation: isolate;
     }
-    .lid, .deck { transform-style: preserve-3d; }
+    .machine, .lid, .deck { transform-style: preserve-3d; }
+    .machine { transform-origin: center bottom; }
     .lid { transform-origin: bottom; transform: rotateX(var(--lid, 0deg)); }
+    /* Expose the thickness of the display and keyboard as they turn edge-on. */
+    .lid::after, .ports {
+      content: "";
+      position: absolute;
+      left: 100%; top: 0; bottom: 0;
+      transform: rotateY(90deg);
+      transform-origin: left;
+      backface-visibility: hidden;
+      pointer-events: none;
+      background: linear-gradient(90deg, #858586, #d6d5d2 30%, #acaba9 84%, #777);
+    }
+    .lid::after { width: 5px; top: .5rem; border-radius: 3px 3px 0 0; border-left: 1px solid #363536; }
+    .ports {
+      width: .75rem;
+      border-radius: 0 2px 6px 0;
+      box-shadow: 2px 0 5px #14110f24;
+    }
+    .ports::before {
+      content: "";
+      position: absolute;
+      left: 30%; width: 40%; height: 5%; top: 14%;
+      background: #303132;
+      border-radius: 2px;
+      box-shadow: 0 1.85rem #303132;
+    }
+    .hinge {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: .75rem;
+      border-radius: 0 0 .375rem .375rem;
+      transform-origin: top;
+      transform: rotateX(-90deg);
+      backface-visibility: hidden;
+      background: linear-gradient(#707071, #bbbcb9 25%, #aaa9a7 65%, #717173);
+      box-shadow: 0 5px 12px #14110f30;
+    }
     .display, .cover {
       border-radius: 1.125rem 1.125rem .3rem .3rem;
       backface-visibility: hidden;
@@ -409,7 +446,10 @@
       color: #f6f5f1;
       font: 1rem/1.5 var(--mono);
     }
-    .command { display: inline-block; }
+    .command, .ls { display: inline-block; }
+    .prompt { white-space: nowrap; }
+    .list-line { opacity: var(--reveal, 1); }
+    .reading .list-line { opacity: 1; }
     .prompt b { color: #9fdab5; }
     .prompt i { color: #a5c9fa; font-style: normal; }
     .cursor { display: inline-block; height: 1.15em; width: .58em; vertical-align: -.2em; background: #9fdab5; }
@@ -447,7 +487,8 @@
       .output { margin: .5rem 0; }
       .terminal dl > div { grid-template-columns: 1fr; gap: .125rem; padding: .625rem 0 .625rem 3rem; position: relative; }
       .terminal img { width: 2.25rem; height: 2.25rem; position: absolute; left: 0; top: calc(50% - 1.125rem); }
-      .edge { height: .5rem; }
+      .edge, .hinge { height: .5rem; }
+      .ports { width: .5rem; }
     }
     @media (max-width: 22rem) {
       .terminal { padding: .875rem .625rem; font-size: .8125rem; }
@@ -482,7 +523,13 @@
     }
     .company:active::after { background: #9fdab51a; }
     .reading #companies { visibility: hidden; }
-    .reading .command { display: none; }
+    .reading .ls { display: none; }
+    @media (max-width: 23.75rem) {
+      .reading .list-line i, .typing .ready i { display: none; }
+    }
+    @media (max-width: 21.5rem) {
+      .line .user { display: none; }
+    }
     .cat { color: #f6f5f1; }
     .file {
       position: absolute;
@@ -509,7 +556,7 @@
       #file-text { font-size: .875rem; }
     }
     @media (max-width: 40rem) {
-      .reading .line .user, .typing .ready .user { display: none; }
+      .list-line .user, .ready .user { display: none; }
       .file-head { padding: 0 0 .25rem; }
       #file-name { font-size: 1rem; }
       #file-name img { position: static; margin-right: .625rem; width: 2rem; height: 2rem; }
@@ -528,10 +575,130 @@
       #file-text p { margin-top: .1875rem; }
     }
     @media (min-width: 34rem) and (max-height: 23rem) {
-      .typing .line { display: none; }
+      .typing .list-line { display: none; }
       .terminal.typing .ready { display: block; }
       .terminal.typing { display: flex; flex-direction: column; }
       .typing .ready { order: -1; }
+      .typing .line { order: -2; }
+    }
+
+    /* The same contact panel sits below the terminal in the static layout. */
+    .steps { display: flex; justify-content: center; }
+    .steps .jump { margin-left: 0; margin-right: 0; }
+    .contact-steps { padding-bottom: 1rem; }
+    #contact {
+      position: relative;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 1.625rem;
+      margin: 3rem auto 0;
+      width: 86%;
+      min-height: 25rem;
+      padding: 1.5rem .5rem;
+      border: 1px solid #828383;
+      border-radius: 1.1rem 1.1rem .45rem .45rem;
+      background: linear-gradient(115deg, #e0dfdc, #cac9c6 32%, #d5d4d1 63%, #aeadaa);
+      box-shadow: inset 0 0 0 2px #ffffff80, inset 0 -4px 6px #16161418, 0 4px 0 -1px #797875, 0 15px 24px -12px #16161477;
+      scroll-margin-top: 8rem;
+      outline: none;
+    }
+    #contact::after {
+      content: "";
+      position: absolute;
+      left: 14%; right: 14%; bottom: -3px;
+      height: 6px;
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(#5c5b5c, #242529 55%, #494a4c);
+      box-shadow: 0 1px 1px #0004;
+    }
+    .penguin {
+      width: 6.5rem; height: 6.5rem;
+      transform: rotate(-7deg);
+      filter: drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 3px white) drop-shadow(0 -3px white) drop-shadow(0 2px 2px #201e1b45);
+    }
+    #contact a { text-decoration: none; color: inherit; }
+    #contact a:focus, #copy:focus { outline: 3px solid #184f89; outline-offset: 4px; }
+    #contact a:focus:not(:focus-visible), #copy:focus:not(:focus-visible) { outline: none; }
+    .address, .social a {
+      display: flex;
+      align-items: center;
+      background: #fffcf6;
+      color: #222326;
+      border-radius: .625rem;
+      box-shadow: 0 1px 0 #0003, 0 2px 4px #17161430;
+    }
+    .address {
+      position: relative;
+      font: 700 1.375rem/1.2 var(--mono);
+      transform: rotate(-1.5deg);
+      padding: .25rem;
+    }
+    .address a { padding: .6rem .875rem; }
+    .address a:hover { text-decoration: underline; text-underline-offset: .18em; }
+    #copy {
+      width: 3rem; height: 2.875rem;
+      border-radius: .375rem;
+      color: #55534f;
+    }
+    #copy:hover { background: #ece6db; }
+    #copy svg { width: 1.25rem; height: 1.25rem; shape-rendering: auto; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #copy .check, #copy.copied g { display: none; }
+    #copy.copied .check { display: block; stroke: #22643c; }
+    .address [role="status"] {
+      position: absolute;
+      bottom: calc(100% + .375rem); right: 0;
+      border-radius: .35rem;
+      background: #27282c; color: white;
+      font: 500 .8125rem/1.35 var(--sans);
+    }
+    .address [role="status"]:not(:empty) { padding: .4rem .625rem; }
+    .social {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 1.125rem;
+    }
+    #contact .social a {
+      min-height: 3rem;
+      padding: .5rem .875rem .5rem .625rem;
+      color: #fff;
+      border: 3px solid white;
+      font: 700 1rem/1 var(--sans);
+      letter-spacing: -.025em;
+      transform: rotate(var(--tilt));
+    }
+    .social svg { width: 1.45rem; height: 1.45rem; shape-rendering: auto; fill: currentColor; }
+    .social span { margin-left: .5rem; }
+    .social .github { --tilt: -5deg; background: #222428; }
+    .social .telegram { --tilt: 3deg; background: #087bb4; }
+    .social .linkedin { --tilt: -3deg; background: #0a66c2; }
+    @media (hover: hover) {
+      #contact .social a:hover { transform: translateY(-3px); box-shadow: 0 4px 6px #17161433; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .social a { transition: transform .16s, box-shadow .16s; }
+    }
+    @media (max-width: 40rem) {
+      #contact { width: 90%; min-height: 22rem; gap: 1.375rem; }
+      .penguin { width: 5rem; height: 5rem; }
+      .address { font-size: clamp(.875rem, 4.65vw, 1.125rem); }
+      .address a { padding: .625rem .5rem; }
+      #copy { width: 2.75rem; height: 2.75rem; }
+      #contact .social a { width: 3rem; justify-content: center; padding: 0; border-radius: .8rem; }
+      .social svg { width: 1.625rem; height: 1.625rem; }
+      .social span { display: none; }
+    }
+    @media (max-height: 36rem) {
+      #contact { min-height: 13rem; padding: .75rem .375rem; gap: .75rem; scroll-margin-top: 5rem; }
+      .penguin { width: 3.125rem; height: 3.125rem; }
+      .address { font-size: 1rem; padding: 0; }
+      #copy { height: 2.75rem; }
+      #contact .social a { min-height: 2.75rem; }
+    }
+    @media (max-width: 19rem) {
+      .address { font-size: .8125rem; }
+      .address a { padding-left: .25rem; padding-right: .25rem; }
+      .social { gap: .625rem; }
     }
 
     /* Only pin the scene when the complete layout fits in the viewport. */
@@ -552,11 +719,22 @@
       height: var(--head-top, 0px);
       background: var(--bg);
     }
-    .pinned section { grid-area: 2 / 1; align-self: center; }
+    .pinned .stage > section { grid-area: 2 / 1; align-self: center; }
     .pinned #projects { min-height: 0; padding: 0 0 2.5rem; margin-top: var(--extra); }
-    .pinned .jump { grid-area: 3 / 1; margin-bottom: 0; }
-    .pinned .jump:last-child, .pinned.end .jump:first-of-type { visibility: hidden; }
-    .pinned.end .jump:last-child { visibility: visible; }
+    .pinned .stage > .jump, .pinned .steps { grid-area: 3 / 1; margin-bottom: 0; padding-bottom: 0; }
+    .pinned.end .stage > .jump, .pinned:not(.end) .project-steps,
+    .pinned.rear .project-steps, .pinned:not(.rear) .contact-steps { visibility: hidden; }
+    .pinned .stage > #contact { display: none; }
+    .pinned #contact {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%; min-height: 0;
+      margin: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(180deg) translateZ(5px);
+    }
+    .pinned:not(.rear) #contact, .pinned.rear .display, .pinned.rear .cover { visibility: hidden; }
     .pinned:not(.entering) #projects, .pinned.exit #achievements { visibility: hidden; }
     .pinned.entering #achievements { pointer-events: none; }
     @media (max-height: 45rem) {
@@ -577,7 +755,7 @@
 
     @media (min-width: 34rem) and (max-height: 36rem) {
       #projects { padding: .5rem 0 1.625rem; }
-      .jump:last-child { margin: 0 auto; }
+      .jump { margin-top: 0; }
       .laptop { width: 92%; max-width: 37rem; }
       .display { padding: .875rem .5rem .5rem; }
       .display::before { top: .3125rem; }
@@ -592,7 +770,10 @@
       header { padding: .25rem 0; font-size: 1.5rem; }
       h1 { margin-bottom: 0; }
       header p { font-size: .75rem; line-height: 1.3; }
-      #projects { scroll-margin-top: 3.25rem; padding: .25rem 0 1.375rem; }
+      #projects { scroll-margin-top: 3.25rem; padding: .25rem 0 1.25rem; }
+      #contact { scroll-margin-top: 3.625rem; }
+      .display { padding-bottom: .3125rem; }
+      .terminal { padding-block: .25rem; line-height: 1.2; }
       .terminal .ready { display: none; }
       .terminal img { height: 1.5rem; width: 1.5rem; }
     }
@@ -626,7 +807,7 @@
     <section id="achievements" aria-label="Achievements">
       <ul id="cards" role="list">
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="tux" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v6h1v2h1v2h1v4h1v2h-1v1h-2v1h-4v-1H9v1H5v-1H3v-1H2v-2h1v-4h1v-2h1v-2h1V4h1V2h2z"/>
             <path fill="#394962" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
             <path fill="#f6f9ff" d="M8 5h3v1h2V5h3v4h-1v2h1v2h1v3h-1v2h-1v2H9v-2H8v-2H7v-3h1v-2h1V9H8z"/>
@@ -814,69 +995,109 @@
 
     <section id="projects" tabindex="-1" aria-label="Selected projects">
       <div class="laptop" id="work">
-        <div class="deck" aria-hidden="true">
-          <div class="keyboard"></div>
-          <div class="edge"></div>
-        </div>
-        <div class="lid">
-          <div class="display">
-            <div class="terminal">
-              <div class="prompt line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~</i>$ <span class="command">./projects</span><span class="cat"></span></div>
-              <div class="output">
-                <dl id="companies">
-                  <div>
-                    <dt><button type="button" class="company" value="altegio" aria-controls="project-file" disabled><img src="logos/altegio.png" alt="">Altegio</button></dt>
-                    <dd>Kubernetes on Talos Linux</dd>
-                    <template>
-                      <p>Built Kubernetes clusters on Hetzner with Talos and Cilium.</p>
-                      <p>Gave developers a test environment per branch.</p>
-                      <p>Automated test runner scaling and cleanup.</p>
-                    </template>
-                  </div>
-                  <div>
-                    <dt><button type="button" class="company" value="actum" aria-controls="project-file" disabled><img src="logos/actum.svg" alt="">Actum</button></dt>
-                    <dd>AI &amp; voice infrastructure</dd>
-                    <template>
-                      <p>Ran AI services and vector search on Kubernetes.</p>
-                      <p>Routed SIP with OpenSIPS and RTP with RTPengine.</p>
-                      <p>Deployed across clouds with Argo CD and Helm.</p>
-                    </template>
-                  </div>
-                  <div>
-                    <dt><button type="button" class="company" value="leroy-merlin" aria-controls="project-file" disabled><img class="leroy" src="logos/leroy-merlin.svg" alt="">Leroy Merlin</button></dt>
-                    <dd>Data &amp; ML platforms</dd>
-                    <template>
-                      <p>Built Kubernetes clusters for data and ML teams.</p>
-                      <p>Tuned Apache NiFi disk I/O and JVM settings.</p>
-                      <p>Isolated team workspaces and scheduled GPUs in Kubeflow.</p>
-                    </template>
-                  </div>
-                  <div>
-                    <dt><button type="button" class="company" value="beeline" aria-controls="project-file" disabled><img class="beeline" src="logos/beeline.svg" alt="">Beeline</button></dt>
-                    <dd>GitLab &amp; Jira migrations</dd>
-                    <template>
-                      <p>Merged three Jira instances and migrated GitLab without downtime.</p>
-                      <p>Used logical replication for a live PostgreSQL upgrade from 9.6 to 11.2.</p>
-                      <p>Automated K8s deployments and integrated Vault.</p>
-                    </template>
-                  </div>
-                </dl>
-                <article id="project-file" class="file" aria-labelledby="file-name" aria-describedby="file-text" tabindex="-1" hidden>
-                  <div class="file-head">
-                    <h2 id="file-name"></h2>
-                    <button type="button" id="back-to-projects" aria-label="Back to projects" aria-keyshortcuts="Escape">← Back</button>
-                  </div>
-                  <div id="file-text"></div>
-                </article>
-              </div>
-              <div class="prompt ready" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~</i>$ <span class="typed"></span><span class="cursor"></span></div>
-            </div>
+        <div class="machine">
+          <div class="deck" aria-hidden="true">
+            <div class="keyboard"></div>
+            <div class="edge"></div>
+            <div class="ports"></div>
+            <div class="hinge"></div>
           </div>
-          <div class="cover" aria-hidden="true">&gt;_</div>
+          <div class="lid">
+            <div class="display">
+              <div class="terminal">
+                <div class="prompt line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~</i>$ <span class="command">cd ~/projects</span></div>
+                <div class="prompt list-line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~/projects</i>$ <span class="ls">ls</span><span class="cat"></span></div>
+                <div class="output">
+                  <dl id="companies">
+                    <div>
+                      <dt><button type="button" class="company" value="altegio" aria-controls="project-file" disabled><img src="logos/altegio.png" alt="">Altegio</button></dt>
+                      <dd>Kubernetes on Talos Linux</dd>
+                      <template>
+                        <p>Built Kubernetes clusters on Hetzner with Talos and Cilium.</p>
+                        <p>Gave developers a test environment per branch.</p>
+                        <p>Automated test runner scaling and cleanup.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt><button type="button" class="company" value="actum" aria-controls="project-file" disabled><img src="logos/actum.svg" alt="">Actum</button></dt>
+                      <dd>AI &amp; voice infrastructure</dd>
+                      <template>
+                        <p>Ran AI services and vector search on Kubernetes.</p>
+                        <p>Routed SIP with OpenSIPS and RTP with RTPengine.</p>
+                        <p>Deployed across clouds with Argo CD and Helm.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt><button type="button" class="company" value="leroy-merlin" aria-controls="project-file" disabled><img class="leroy" src="logos/leroy-merlin.svg" alt="">Leroy Merlin</button></dt>
+                      <dd>Data &amp; ML platforms</dd>
+                      <template>
+                        <p>Built Kubernetes clusters for data and ML teams.</p>
+                        <p>Tuned Apache NiFi disk I/O and JVM settings.</p>
+                        <p>Isolated team workspaces and scheduled GPUs in Kubeflow.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt><button type="button" class="company" value="beeline" aria-controls="project-file" disabled><img class="beeline" src="logos/beeline.svg" alt="">Beeline</button></dt>
+                      <dd>GitLab &amp; Jira migrations</dd>
+                      <template>
+                        <p>Merged three Jira instances and migrated GitLab without downtime.</p>
+                        <p>Used logical replication for a live PostgreSQL upgrade from 9.6 to 11.2.</p>
+                        <p>Automated K8s deployments and integrated Vault.</p>
+                      </template>
+                    </div>
+                  </dl>
+                  <article id="project-file" class="file" aria-labelledby="file-name" aria-describedby="file-text" tabindex="-1" hidden>
+                    <div class="file-head">
+                      <h2 id="file-name"></h2>
+                      <button type="button" id="back-to-projects" aria-label="Back to projects" aria-keyshortcuts="Escape">← Back</button>
+                    </div>
+                    <div id="file-text"></div>
+                  </article>
+                </div>
+                <div class="prompt ready" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~/projects</i>$ <span class="typed"></span><span class="cursor"></span></div>
+              </div>
+            </div>
+            <div class="cover" aria-hidden="true">&gt;_</div>
+          </div>
         </div>
       </div>
     </section>
-    <a class="jump" href="#profile" aria-label="Back to achievements">↑ cd ..</a>
+    <nav class="steps project-steps" aria-label="From projects">
+      <a class="jump" href="#profile" aria-label="Back to achievements">↑ cd ..</a>
+      <a class="jump" href="#contact" aria-label="Show contact details">↓ ~/contact</a>
+    </nav>
+
+    <section id="contact" aria-label="Contact" tabindex="-1">
+      <svg class="penguin" viewBox="0 0 24 24" aria-hidden="true"><use href="#tux"/></svg>
+      <div class="address">
+        <a href="mailto:pavel@klyuev.icu">pavel@klyuev.icu</a>
+        <button type="button" id="copy" aria-label="Copy email address" title="Copy email address" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></g>
+            <path class="check" d="m4 12 5 5L20 6"/>
+          </svg>
+        </button>
+        <span role="status"></span>
+      </div>
+      <div class="social">
+        <a class="github" href="https://github.com/pashtet04" aria-label="GitHub, pashtet04">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.2c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="telegram" href="https://t.me/pklyuev" aria-label="Telegram, @pklyuev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.2 20.8 4c1.2-.45 1.75.1 1.57 1.24l-2.7 14.13c-.21 1.25-1.04 1.51-2.05.84l-6.25-4.64c-.72-.5-.66-.94-.12-1.45l6-5.67c.53-.51.16-.76-.35-.45l-8.32 5.28c-.72.46-1.33.52-2.06.3l-4.13-1.27c-.85-.28-.86-.76.11-1.11Z"/></svg>
+          <span>Telegram</span>
+        </a>
+        <a class="linkedin" href="https://www.linkedin.com/in/pklyuev/" aria-label="LinkedIn, Pavel Klyuev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="4.5" r="2.5"/><path d="M2.4 9h4.2v13H2.4zM9.6 9h4v1.8a4.5 4.5 0 0 1 4-2.14c4.24 0 4.9 2.77 4.9 6.37V22h-4.2v-6.2c0-1.62 0-3.55-2.16-3.55-2.25 0-2.4 1.7-2.4 3.42V22H9.6Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </section>
+    <nav class="steps contact-steps" aria-label="From contact details">
+      <a class="jump" href="#projects" aria-label="Back to projects">↑ ~/projects</a>
+      <a class="jump" href="#profile" aria-label="Back to achievements">↑ ~</a>
+    </nav>
   </div>
   </main>
   <script>
@@ -977,7 +1198,7 @@
       button.addEventListener('click', () => setActive(inline && active === card ? null : card));
     });
     document.addEventListener('click', e => {
-      if (active && !e.target.closest('#cards, #projects, .jump')) setActive(null);
+      if (active && !e.target.closest('#cards, #projects, #contact, .jump')) setActive(null);
     });
 
     const story = document.querySelector('main');
@@ -986,7 +1207,9 @@
     const achievements = document.getElementById('achievements');
     const projects = document.getElementById('projects');
     const command = projects.querySelector('.command');
-    const rows = [...projects.querySelectorAll('dl > div'), projects.querySelector('.ready')];
+    const listCommand = projects.querySelector('.ls');
+    const listLine = projects.querySelector('.list-line');
+    const rows = [...projects.querySelectorAll('#companies > div'), projects.querySelector('.ready')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let distance = 0;
     let focusTarget;
@@ -1052,40 +1275,86 @@
       else if (!story.classList.contains('entering')) setActive(null);
     });
 
+    const contact = document.getElementById('contact');
+    const contactSteps = document.querySelector('.contact-steps');
+    const lid = projects.querySelector('.lid');
+    const machine = projects.querySelector('.machine');
+    const copy = document.getElementById('copy');
+    const address = contact.querySelector('a');
+    const copyStatus = contact.querySelector('[role="status"]');
+    let copyTimer;
+
+    copy.hidden = !navigator.clipboard?.writeText;
+    copy.addEventListener('click', async () => {
+      clearTimeout(copyTimer);
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        copy.classList.add('copied');
+        copyStatus.textContent = 'Copied';
+      } catch {
+        const selection = getSelection();
+        selection.selectAllChildren(address);
+        copyStatus.textContent = 'Address selected. Copy it manually.';
+      }
+      copyTimer = setTimeout(() => {
+        copy.classList.remove('copied');
+        copyStatus.textContent = '';
+      }, 2000);
+    });
+
+    function drawCommand(element, progress) {
+      const length = element.textContent.length;
+      const count = Math.floor(progress * length);
+      element.style.clipPath = 'inset(0 ' + (100 - count * 100 / length) + '% 0 0)';
+    }
+
+    // Rotate the whole computer around the hinge, keeping the keyboard in frame.
+    let ratio = 1;
+    function turnLaptop(turn) {
+      const side = Math.sin(turn * Math.PI);
+      const scale = 1 / (1 + side * ratio * (.52 + .24 * (1 - side)));
+      const shift = side * ratio * scale * 50;
+      machine.style.transform = turn === 0 ? '' :
+        'translate3d(' + shift + '%, ' + (-side * 12) + '%, ' + (-5 * turn) + 'px) ' +
+        'scale3d(' + scale + ',' + scale + ',' + scale + ') ' +
+        'rotateX(' + (-side * 12) + 'deg) rotateY(' + (-turn * 180) + 'deg)';
+    }
 
     function renderStory() {
       if (!distance) {
         if (selected && (scrollY <= 0 || projects.getBoundingClientRect().top >= innerHeight)) closeFile(false);
         return placeTip();
       }
-      // Let an expanded row scroll into view before opening the laptop.
-      const progress = Math.min(1, Math.max(0, (scrollY - extra) / distance));
+      // The first screen opens the laptop. The second turns it around.
+      const progress = Math.max(0, (scrollY - extra) / distance);
       const part = (from, to) => Math.min(1, Math.max(0, (progress - from) / (to - from)));
       const smooth = t => t * t * (3 - 2 * t);
       const fade = smooth(part(.035, .24));
-      const open = smooth(part(.2, .7));
+      const open = smooth(part(.2, .69));
+      const turn = smooth(part(1.18, 1.93));
       if (progress > 0 && !inline && active) setActive(null);
-      if (progress < .65) closeFile(false);
+      if (progress < .6 || turn >= .5) closeFile(false);
       story.classList.toggle('entering', progress > .1);
       story.classList.toggle('exit', progress >= .24);
       story.classList.toggle('end', progress > .83);
+      story.classList.toggle('rear', turn >= .5);
       achievements.style.opacity = 1 - fade;
       achievements.style.transform = progress > .1 ? 'translateY(' + (-32 * part(.1, .24)) + 'px)' : '';
       projects.style.opacity = smooth(part(.1, .26));
       projects.style.transform = 'translateY(' + (-68 * (1 - open)) + '%)';
-      // Both panels start flat against each other and pivot at the same hinge.
       projects.style.setProperty('--lid', (-128 * (1 - open)) + 'deg');
-      projects.style.setProperty('--deck', (52 + 35 * open) + 'deg');
-      const length = command.textContent.length;
-      const typed = Math.floor(part(.47, .62) * length);
-      command.style.clipPath = 'inset(0 ' + (100 - typed * 100 / length) + '% 0 0)';
+      projects.style.setProperty('--deck', (52 + 35 * open + 6 * turn) + 'deg');
+      turnLaptop(turn);
+      drawCommand(command, part(.38, .56));
+      listLine.style.setProperty('--reveal', part(.55, .58));
+      drawCommand(listCommand, part(.57, .62));
       rows.forEach((row, index) => {
-        const start = .62 + index * .065;
+        const start = .62 + index * .06;
         const visible = part(start, start + .08);
         row.style.setProperty('--reveal', visible);
-        if (companies[index]) companies[index].disabled = visible < .9;
+        if (companies[index]) companies[index].disabled = visible < .9 || turn > .15;
       });
-      if (focusTarget && (focusTarget === projects ? progress > .99 : scrollY <= 1)) {
+      if (focusTarget && Math.abs(scrollY - positionFor(focusTarget)) < 2) {
         focusTarget.focus({preventScroll: true});
         focusTarget = null;
       }
@@ -1096,13 +1365,16 @@
       header.style.removeProperty('--head-top');
       story.classList.toggle('pinned', !reducedMotion.matches);
       if (stage.offsetHeight > innerHeight + 1) story.classList.remove('pinned');
-      distance = story.classList.contains('pinned') ? story.offsetHeight - innerHeight : 0;
+      distance = story.classList.contains('pinned') ? (story.offsetHeight - innerHeight) / 2 : 0;
       if (distance > 0) {
+        if (contact.parentElement !== lid) lid.append(contact);
+        ratio = machine.offsetHeight / machine.offsetWidth;
         header.style.setProperty('--head-top', (header.getBoundingClientRect().top - stage.getBoundingClientRect().top) + 'px');
         renderStory();
       } else {
-        story.classList.remove('pinned', 'entering', 'exit', 'end');
-        [achievements, projects, command, ...rows].forEach(el => el.removeAttribute('style'));
+        story.classList.remove('pinned', 'entering', 'exit', 'end', 'rear');
+        if (contact.parentElement === lid) contactSteps.before(contact);
+        [achievements, projects, machine, command, listLine, listCommand, ...rows].forEach(el => el.removeAttribute('style'));
         companies.forEach(button => button.disabled = false);
         distance = 0;
         focusTarget = null;
@@ -1111,18 +1383,25 @@
       placeTip();
     }
 
+    function positionFor(target) {
+      if (target === story) return 0;
+      return Math.round(extra + (target === contact ? 2 : 1) * distance);
+    }
+
     document.querySelectorAll('.jump').forEach(link => {
+      const target = document.querySelector(link.hash);
       link.addEventListener('focus', () => {
-        if (distance && extra && link.hash === '#projects' && !story.classList.contains('entering')) {
+        if (distance && extra && target === projects && !story.classList.contains('entering')) {
           window.scrollTo(0, extra);
         }
       });
       link.addEventListener('click', event => {
-        if (link.hash === '#profile') closeFile(false);
-        if (!distance || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (target !== projects) closeFile(false);
+        if (!distance) return;
         event.preventDefault();
-        focusTarget = link.hash === '#projects' ? projects : story;
-        window.scrollTo({top: link.hash === '#projects' ? distance + extra : 0, behavior: 'smooth'});
+        focusTarget = target;
+        window.scrollTo({top: positionFor(target), behavior: 'smooth'});
       });
     });
     window.addEventListener('scroll', renderStory, {passive: true});
@@ -1131,12 +1410,14 @@
     document.fonts?.addEventListener('loadingdone', layoutStory);
     layoutStory();
 
-    // After native fragment navigation, move the pinned scene to its open position.
-    function followProjectLink() {
-      if (distance && ['#projects', '#work'].includes(location.hash)) window.scrollTo(0, distance + extra);
+    // Native anchors handle the static layout. The pinned scenes share one position.
+    function followLink() {
+      if (!distance) return;
+      if (location.hash === '#contact') window.scrollTo(0, positionFor(contact));
+      if (['#projects', '#work'].includes(location.hash)) window.scrollTo(0, positionFor(projects));
     }
-    window.addEventListener('load', () => requestAnimationFrame(followProjectLink));
-    window.addEventListener('hashchange', followProjectLink);
+    window.addEventListener('load', () => requestAnimationFrame(followLink));
+    window.addEventListener('hashchange', followLink);
   </script>
 </body>
 </html>

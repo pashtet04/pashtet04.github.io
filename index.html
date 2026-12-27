@@ -448,7 +448,7 @@
       border-radius: 0 0 8px 8px;
     }
     .terminal {
-      padding: 1.5rem 2rem;
+      padding: 1rem 2rem;
       border-radius: .5rem;
       background: linear-gradient(115deg, #222425, #151719 83%);
       color: #f6f5f1;
@@ -462,12 +462,12 @@
     .prompt i { color: #a5c9fa; font-style: normal; }
     .cursor { display: inline-block; height: 1.15em; width: .58em; vertical-align: -.2em; background: #9fdab5; }
     .terminal dl { margin: 0; }
-    .output { margin: 1rem 0; }
+    .output { margin: .625rem 0; }
     .terminal dl > div {
       display: grid;
       grid-template-columns: 37% 1fr;
       align-items: center;
-      padding: .8125rem 0;
+      padding: .5rem 0;
       gap: 1rem;
     }
     .terminal dl > div + div { border-top: 1px solid #ffffff1a; }
@@ -476,7 +476,7 @@
       align-items: center;
       font: 600 1.0625rem/1.4 var(--sans);
     }
-    .terminal .project-icon { flex: none; margin-right: .875rem; width: 2.5rem; height: 2.5rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
+    .terminal .project-icon { flex: none; margin-right: .875rem; width: 2rem; height: 2rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
     .terminal dd { margin: 0; color: #c1c6c9; font-size: .875rem; }
     @media (max-width: 46rem) {
       .terminal { padding: 1.25rem; }
@@ -491,13 +491,13 @@
       .display::before { top: .32rem; }
       .terminal { padding: .875rem .75rem; font-size: .875rem; }
       .output { margin: .5rem 0; }
-      .terminal dl > div { grid-template-columns: 1fr; gap: .125rem; padding: .625rem 0 .625rem 3rem; position: relative; }
+      .terminal dl > div { grid-template-columns: 1fr; gap: .125rem; padding: .375rem 0 .375rem 3rem; position: relative; }
       .terminal .project-icon { width: 2.25rem; height: 2.25rem; position: absolute; left: 0; top: calc(50% - 1.125rem); }
       .edge, .hinge { height: .5rem; }
       .ports { width: .5rem; }
     }
     @media (max-width: 22rem) {
-      .terminal { padding: .875rem .625rem; font-size: .8125rem; }
+      .terminal { padding: .875rem .5rem; font-size: .8125rem; }
       .terminal dl > div { padding-left: 2.625rem; }
       .terminal .project-icon { width: 2rem; height: 2rem; top: calc(50% - 1rem); }
     }
@@ -757,7 +757,13 @@
     @media (max-width: 44rem) and (max-height: 37rem) {
       .pinned header { padding-bottom: .625rem; }
       li { padding-top: .4375rem; padding-bottom: .4375rem; }
-      .terminal dl > div { padding-top: .4375rem; padding-bottom: .4375rem; }
+    }
+    @media (max-width: 33.99rem) and (max-height: 40rem) {
+      .terminal dl > div { min-height: 2.75rem; padding-block: .25rem; gap: 1px; }
+      .terminal dt { font-size: .875rem; line-height: 1.25; }
+      .terminal dd { font-size: .75rem; line-height: 1.2; }
+      #file-text { line-height: 1.3; }
+      #file-text p { margin-top: .3125rem; }
     }
 
     @media (min-width: 34rem) and (max-height: 36rem) {
@@ -790,7 +796,7 @@
     }
     @media (min-width: 40rem) and (min-height: 36.01rem) and (max-height: 42rem) {
       .terminal { padding: .875rem 1.5rem; }
-      .terminal dl > div { padding: .625rem 0; }
+      .terminal dl > div { padding: .375rem 0; }
     }
   </style>
   <noscript>
@@ -1037,7 +1043,7 @@
                       <dd>Kubernetes on Talos Linux</dd>
                       <template>
                         <p>Built Kubernetes clusters on Hetzner with Talos and Cilium.</p>
-                        <p>Gave developers a test environment per branch.</p>
+                        <p>Provided developers with a test environment for each branch.</p>
                         <p>Automated test runner scaling and cleanup.</p>
                       </template>
                     </div>
@@ -1078,6 +1084,47 @@
                         <p>Built Kubernetes clusters for data and ML teams.</p>
                         <p>Tuned Apache NiFi disk I/O and JVM settings.</p>
                         <p>Isolated team workspaces and scheduled GPUs in Kubeflow.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt>
+                        <button type="button" class="company" value="delivery" aria-controls="project-file" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#42272f"/>
+                            <path fill="#fe8d91" d="M4 5h9v9H2v-3h3v-1H3V8h3V7H4zM14 8h2v1h1v2h1v3h-4z"/>
+                            <path fill="#ffccbb" d="M4 5h9v2H4zM14 9h2v2h-2zM1 8h3v1H1zM2 11h4v1H2z"/>
+                            <path fill="#1d1829" d="M5 13h4v4H5zM13 13h4v4h-4z"/>
+                            <path fill="#ffe3d9" d="M6 14h2v2H6zM14 14h2v2h-2z"/>
+                          </svg>
+                          Marketplace
+                        </button>
+                      </dt>
+                      <dd>World Cup traffic on AWS</dd>
+                      <template>
+                        <p>Prepared a delivery app for the World Cup with AWS Auto Scaling and Cloudflare WAF.</p>
+                        <p>Wrote on-call and disaster recovery runbooks.</p>
+                        <p>Added distributed tracing with Jaeger and OpenTelemetry.</p>
+                        <p>Moved ML workloads from Azure Databricks to Amazon SageMaker.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt>
+                        <button type="button" class="company" value="databases" aria-controls="project-file" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#193842"/>
+                            <path fill="#3399a7" d="M3 11h3v5H3zM7 8h3v8H7zM11 4h3v12h-3zM15 7h2v9h-2z"/>
+                            <path fill="#73dcee" d="M3 11h2v4H3zM7 8h2v7H7zM11 4h2v11h-2zM15 7h1v8h-1z"/>
+                            <path fill="#c1f9ff" d="M3 11h3v1H3zM7 8h3v1H7zM11 4h3v1h-3zM15 7h2v1h-2z"/>
+                          </svg>
+                          Enterprise data
+                        </button>
+                      </dt>
+                      <dd>8+ PB ClickHouse cluster</dd>
+                      <template>
+                        <p>Deployed an 8+&nbsp;PB ClickHouse cluster with custom Ansible roles and playbooks.</p>
+                        <p>Set up cluster monitoring.</p>
+                        <p>Built highly available PostgreSQL clusters with Patroni.</p>
+                        <p>Deployed Kubernetes with Kubespray and managed Vault access policies.</p>
                       </template>
                     </div>
                     <div>
@@ -1404,7 +1451,7 @@
       listLine.style.setProperty('--reveal', part(.55, .58));
       drawCommand(listCommand, part(.57, .62));
       rows.forEach((row, index) => {
-        const start = .62 + index * .06;
+        const start = .62 + .24 * index / companies.length;
         const visible = part(start, start + .08);
         row.style.setProperty('--reveal', visible);
         if (companies[index]) companies[index].disabled = visible < .9 || turn > .15;

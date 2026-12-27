@@ -51,8 +51,8 @@
       --active: #fdfaf6;
       --subtitle: #585653;
       --prompt: var(--grey);
-      --tip: var(--graphite);
-      --tip-line: #58534d;
+      --tip: #f7efe2;
+      --tip-line: #cbbca9;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -64,8 +64,8 @@
         --active: #ece5dd;
         --subtitle: var(--oak);
         --prompt: var(--oak);
-        --tip: #211e1b;
-        --tip-line: var(--grey);
+        --tip: #ede3d5;
+        --tip-line: #bbae9c;
       }
     }
     * { box-sizing: border-box; }
@@ -154,46 +154,51 @@
     [role="tooltip"] {
       position: fixed;
       z-index: 2;
-      width: max-content;
-      max-width: min(26rem, 100% - 24px);
+      width: min(27.5rem, 100% - 24px);
       padding-bottom: 10px;
-      color: #e5e2df;
-      font: 400 .9375rem/1.5 var(--sans);
+      color: #25221f;
+      font: 400 .9375rem/1.45 var(--mono);
       letter-spacing: normal;
       text-align: left;
       text-wrap: pretty;
       overflow-wrap: anywhere;
     }
     [role="tooltip"] > div {
-      padding: 1rem 1.125rem;
-      border-radius: .625rem;
+      padding: 1rem 1.25rem 1.125rem;
+      border-radius: .3125rem;
       background: var(--tip);
-      box-shadow: 0 5px 18px #14110f30, inset 0 0 0 1px var(--tip-line);
+      box-shadow: 0 4px 14px #14110f26, inset 0 0 0 1px var(--tip-line);
     }
-    [role="tooltip"] p {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--platinum);
-      text-wrap: balance;
-    }
-    [role="tooltip"] dl {
-      display: grid;
-      grid-template-columns: max-content 1fr;
+    .masthead {
+      display: flex;
+      justify-content: space-between;
       align-items: baseline;
-      gap: .5rem 1rem;
-      margin: .75rem 0 0;
-      padding-top: .75rem;
-      border-top: 1px solid #d9c5b24d;
+      gap: .5rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--tip-line);
+      text-transform: uppercase;
     }
+    .masthead span { font-size: .875em; color: #62594f; text-align: right; }
+    .stats {
+      display: flex;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--tip-line);
+    }
+    .stats > div { flex: 1; }
+    .stats > div + div { padding-left: 1.25rem; border-left: 1px solid var(--tip-line); }
+    .stats strong { display: block; font-size: 2.25rem; line-height: 1.5; }
+    .stats span { display: block; font: 400 .9375rem/1.4 var(--sans); color: #574f45; }
+    [role="tooltip"] dl { margin: 0; display: grid; gap: .625rem; padding-top: .625rem; }
     [role="tooltip"] dt {
-      color: var(--oak);
-      font: 700 .8125rem/1.4 var(--mono);
+      color: #775634;
+      font-size: .875em;
+      font-weight: 700;
+      text-transform: uppercase;
     }
-    [role="tooltip"] dd { margin: 0; }
-    [role="tooltip"] strong { font-family: var(--mono); font-weight: 700; color: var(--oak); }
-    [role="tooltip"] code { font: 400 1rem/1.5 var(--mono); }
-    [role="tooltip"] code::before { content: "$ "; color: var(--oak); }
+    [role="tooltip"] dd { margin: .125rem 0 0 2ch; }
+    #man { width: min(17rem, 100% - 24px); }
+    #man code { font: inherit; }
+    #man code::before { content: "$ "; color: #775634; }
     [role="tooltip"]::after {
       content: "";
       position: absolute;
@@ -247,25 +252,51 @@
     @media (max-width: 26rem) {
       [role="tooltip"] { font-size: .875rem; }
       [role="tooltip"] > div { padding: .875rem; }
-      [role="tooltip"] p { font-size: .9375rem; }
-      [role="tooltip"] dl { gap: .375rem .625rem; margin-top: .625rem; padding-top: .625rem; }
+      .stats strong { font-size: 1.875rem; }
+      .stats span { font-size: .8125rem; }
+      .stats > div + div { padding-left: .75rem; }
     }
-    @media (max-width: 26rem) and (max-height: 44rem), (orientation: landscape) and (max-height: 30rem) {
-      [role="tooltip"] { font-size: .875rem; line-height: 1.35; }
-      [role="tooltip"] > div { padding: .625rem .75rem; }
-      [role="tooltip"] p { font-size: .875rem; }
-      [role="tooltip"] dl { gap: .25rem .5rem; margin-top: .5rem; padding-top: .5rem; }
+    @media (max-height: 52rem) {
+      [role="tooltip"] { font-size: .875rem; line-height: 1.4; }
+      [role="tooltip"] > div { padding: .75rem 1rem; }
+      [role="tooltip"] dl { gap: .5rem; padding-top: .5rem; }
+      .stats { padding: .375rem 0; }
+      .stats strong { font-size: 1.875rem; }
     }
-    @media (min-width: 34rem) and (max-height: 30rem) {
-      [role="tooltip"] { max-width: min(52rem, 100% - 24px); }
-      [role="tooltip"] > div { padding-block: .5rem; }
-      [role="tooltip"] dl {
-        grid-template-columns: repeat(2, max-content 1fr);
-        gap: .125rem .625rem;
-        margin-top: .375rem;
-        padding-top: .375rem;
-      }
-      [role="tooltip"] dd:nth-child(4n + 2):last-child { grid-column: 2 / -1; }
+    @media (max-height: 44rem), (max-width: 22rem) and (max-height: 50rem) {
+      [role="tooltip"] { font-size: .84375rem; line-height: 1.3; }
+      [role="tooltip"] > div { padding: .5rem .625rem; }
+      .masthead { padding-bottom: .25rem; }
+      .stats { padding: .125rem 0 .25rem; }
+      .stats strong { font-size: 1.625rem; }
+      .stats span { font-size: .8125rem; }
+      [role="tooltip"] dl { gap: .1875rem; padding-top: .25rem; }
+      [role="tooltip"] dd { margin: 0 0 0 1ch; }
+    }
+    [role="tooltip"].side { width: min(27.5rem, var(--room)); padding: 0 10px; }
+    [role="tooltip"].side::after {
+      top: var(--anchor);
+      left: 5px;
+      box-shadow: -1px 1px var(--tip-line);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    [role="tooltip"].side.left::after {
+      left: auto;
+      right: 5px;
+      box-shadow: 1px -1px var(--tip-line);
+    }
+    @media (max-height: 36rem) {
+      [role="tooltip"]:not(.side) dt, [role="tooltip"]:not(.side) dd { display: inline; }
+      [role="tooltip"]:not(.side) dt { margin-right: .5rem; }
+      [role="tooltip"]:not(.side) dd { margin: 0; }
+      .stats strong { font-size: 1.375rem; }
+      [role="tooltip"]:not(.side) { width: min(52rem, 100% - 24px); }
+      .stats > div + div { padding-left: .625rem; }
+    }
+    @media (min-width: 34rem) and (max-height: 36rem) {
+      [role="tooltip"]:not(.side) .stats > div { display: flex; align-items: baseline; gap: .625rem; }
+      [role="tooltip"]:not(.side) dl { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+      [role="tooltip"]:not(.side) dl > div:nth-child(odd):last-child { grid-column: 1 / -1; }
     }
   </style>
   <noscript>
@@ -302,10 +333,14 @@
           <button type="button" aria-describedby="production">Keeping production <br>running since 2012</button>
           <div role="tooltip" id="production" hidden>
             <div>
-              <p>Built standby sites so traffic can fail over during outages.</p>
+              <div class="masthead" aria-hidden="true"><b>Production(8)</b><span>Operations</span></div>
+              <div class="stats">
+                <div><strong>Since 2012</strong></div>
+              </div>
               <dl>
-                <dt>IaC</dt><dd>Terraform, Terragrunt and Ansible</dd>
-                <dt>Network</dt><dd>IPsec VPNs, routing, DNS and firewall rules</dd>
+                <div><dt>Failover</dt><dd>Built standby sites to take over during outages.</dd></div>
+                <div><dt>IaC</dt><dd>Terraform, Terragrunt and Ansible</dd></div>
+                <div><dt>Network</dt><dd>IPsec VPNs, routing, DNS and firewall rules</dd></div>
               </dl>
             </div>
           </div>
@@ -326,10 +361,12 @@
           <button type="button" aria-describedby="costs">Avoided ~€1.3M/year <br>in cloud costs</button>
           <div role="tooltip" id="costs" hidden>
             <div>
-              <p>A full move to Google Cloud would have cost an estimated <strong>€1.3M more per year</strong>.</p>
+              <div class="masthead" aria-hidden="true"><b>Cloud(7)</b><span>Costs</span></div>
+              <div class="stats">
+                <div><strong>€1.3M/year</strong> <span>estimated cloud costs avoided</span></div>
+              </div>
               <dl>
-                <dt>Baseline</dt><dd>Scaling on Hetzner</dd>
-                <dt>Pricing</dt><dd>On-demand rates</dd>
+                <div><dt>Comparison</dt><dd>Scaling on Hetzner vs. a full migration to Google Cloud at on-demand rates.</dd></div>
               </dl>
             </div>
           </div>
@@ -350,12 +387,13 @@
           <button type="button" aria-describedby="kubernetes">Building &amp; running <br>Kubernetes</button>
           <div role="tooltip" id="kubernetes" hidden>
             <div>
-              <p>Built self-managed clusters on Hetzner with Talos Linux and Cilium.</p>
+              <div class="masthead" aria-hidden="true"><b>Kubernetes(8)</b><span>Clusters</span></div>
               <dl>
-                <dt>Managed</dt><dd>AWS (EKS) and Google Cloud (GKE)</dd>
-                <dt>Data</dt><dd>PostgreSQL, MySQL, ClickHouse, Redis and Valkey</dd>
-                <dt>Messaging</dt><dd>RabbitMQ and Kafka</dd>
-                <dt>Recovery</dt><dd>S3 backups and WAL archiving</dd>
+                <div><dt>Self-managed</dt><dd>Talos Linux and Cilium on Hetzner</dd></div>
+                <div><dt>Managed</dt><dd>AWS (EKS), Google Cloud (GKE)</dd></div>
+                <div><dt>Databases</dt><dd>PostgreSQL, MySQL, ClickHouse, Redis and Valkey</dd></div>
+                <div><dt>Messaging</dt><dd>RabbitMQ and Kafka</dd></div>
+                <div><dt>Recovery</dt><dd>Backups and WAL in S3</dd></div>
               </dl>
             </div>
           </div>
@@ -376,12 +414,15 @@
           <button type="button" aria-describedby="delivery">Self-service <br>CI/CD</button>
           <div role="tooltip" id="delivery" hidden>
             <div>
-              <p>Developers can test any branch in its own environment.</p>
+              <div class="masthead" aria-hidden="true"><b>CI/CD(1)</b><span>Self-service</span></div>
+              <div class="stats">
+                <div><strong>4×</strong> <span>testing capacity</span></div>
+                <div><strong>−48%</strong> <span>cost per test run</span></div>
+              </div>
               <dl>
-                <dt>Capacity</dt><dd><strong>4×</strong> as many runs in parallel</dd>
-                <dt>Cost</dt><dd><strong>48%</strong> less per test run</dd>
-                <dt>CI/CD</dt><dd>GitLab CI, GitHub Actions, Jenkins and TeamCity</dd>
-                <dt>GitOps</dt><dd>Argo CD and Helm</dd>
+                <div><dt>Description</dt><dd>Developers get a test environment per branch.</dd></div>
+                <div><dt>CI/CD</dt><dd>GitLab CI, GitHub Actions, Jenkins and TeamCity</dd></div>
+                <div><dt>GitOps</dt><dd>Argo CD and Helm</dd></div>
               </dl>
             </div>
           </div>
@@ -404,10 +445,11 @@
           <button type="button" aria-describedby="on-call">Observability &amp; <br>incident management</button>
           <div role="tooltip" id="on-call" hidden>
             <div>
-              <p>Managing on-call rotations and leading incident response.</p>
+              <div class="masthead" aria-hidden="true"><b>On-call(8)</b><span>Observability</span></div>
               <dl>
-                <dt>Metrics</dt><dd>Prometheus, VictoriaMetrics and Grafana</dd>
-                <dt>Logs</dt><dd>Elasticsearch and OpenSearch</dd>
+                <div><dt>Description</dt><dd>Managing on-call rotations and leading incident response.</dd></div>
+                <div><dt>Metrics</dt><dd>Prometheus, VictoriaMetrics and Grafana</dd></div>
+                <div><dt>Logs</dt><dd>Elasticsearch and OpenSearch</dd></div>
               </dl>
             </div>
           </div>
@@ -430,11 +472,12 @@
           <button type="button" aria-describedby="security">Security &amp; <br>access control</button>
           <div role="tooltip" id="security" hidden>
             <div>
-              <p>Engineers use single sign-on. Each service has its own identity.</p>
+              <div class="masthead" aria-hidden="true"><b>Security(7)</b><span>Access control</span></div>
               <dl>
-                <dt>People</dt><dd>Keycloak SSO and Kubernetes RBAC</dd>
-                <dt>Secrets</dt><dd>Vault and OpenBao</dd>
-                <dt>Services</dt><dd>Workload identity, JWTs or AppRole</dd>
+                <div><dt>Description</dt><dd>Engineers use single sign-on. Each service has its own identity.</dd></div>
+                <div><dt>People</dt><dd>Keycloak SSO and Kubernetes RBAC</dd></div>
+                <div><dt>Services</dt><dd>Workload identity, JWTs or AppRole</dd></div>
+                <div><dt>Secrets</dt><dd>Vault and OpenBao</dd></div>
               </dl>
             </div>
           </div>
@@ -452,7 +495,12 @@
           </svg>
           <button type="button" aria-describedby="man">Still reads <br>man pages</button>
           <div role="tooltip" id="man" hidden>
-            <div><code>man 1 man</code></div>
+            <div>
+              <div class="masthead" aria-hidden="true"><b>Man(1)</b><span>User commands</span></div>
+              <dl>
+                <div><dt>Synopsis</dt><dd><code>man 1 man</code></dd></div>
+              </dl>
+            </div>
           </div>
         </li>
       </ul>
@@ -470,14 +518,30 @@
         setActive(null);
         return;
       }
+      const room = innerHeight - box.bottom;
+      const sideRoom = Math.max(box.left, width - box.right);
+      const lastRow = active.matches(':last-child');
+      // On short landscape screens, use the space beside the card.
+      const side = !lastRow && innerHeight <= 576 && sideRoom >= 238;
+      tip.classList.toggle('side', side);
+      if (side) {
+        const left = box.left > width - box.right;
+        tip.classList.remove('below');
+        tip.classList.toggle('left', left);
+        tip.style.setProperty('--room', sideRoom + 'px');
+        const center = (Math.max(0, box.top) + Math.min(innerHeight, box.bottom)) / 2;
+        const top = Math.max(6, Math.min(center - tip.offsetHeight / 2, innerHeight - tip.offsetHeight - 6));
+        tip.style.left = (left ? box.left - tip.offsetWidth : box.right) + 'px';
+        tip.style.top = top + 'px';
+        tip.style.setProperty('--anchor', Math.max(12, Math.min(tip.offsetHeight - 12, center - top)) + 'px');
+        return;
+      }
       const center = (Math.max(0, box.left) + Math.min(width, box.right)) / 2;
       const left = Math.max(12, Math.min(center - tip.offsetWidth / 2, width - tip.offsetWidth - 12));
       tip.style.left = left + 'px';
       tip.style.setProperty('--anchor', Math.max(12, Math.min(tip.offsetWidth - 12, center - left)) + 'px');
 
       const height = tip.offsetHeight;
-      const room = innerHeight - box.bottom;
-      const lastRow = active.matches(':last-child');
       const below = box.top < height + 6 ? room > box.top : lastRow && room >= height + 6;
       tip.classList.toggle('below', below);
       const top = below ? box.bottom : box.top - height;

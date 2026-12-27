@@ -94,35 +94,50 @@
     li button:focus:not(:focus-visible)::after { box-shadow: none; }
     li.open { border-color: var(--accent); box-shadow: 0 2px 0 var(--accent); }
     [role="tooltip"] {
+      --surface: #142420;
+      --mint: #87e9c0;
       position: fixed;
       z-index: 2;
       width: max-content;
-      max-width: min(40ch, 100% - 24px);
+      max-width: min(26rem, 100% - 24px);
       padding-bottom: 10px;
-      color: #f1f6f4;
-      text-align: left;
-      white-space: pre-line;
-      text-wrap: pretty;
-      font-size: .875rem;
-      line-height: 1.55;
+      color: #dce8e4;
+      font: .9375rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       letter-spacing: normal;
+      text-align: left;
+      text-wrap: pretty;
       overflow-wrap: anywhere;
     }
-    [role="tooltip"] div {
-      position: relative;
-      padding: .75rem 1rem .75rem 2rem;
-      background: #172522;
-      border-radius: .5rem;
-      box-shadow: 0 4px 14px #0002, inset 0 0 0 1px #b0eed433;
+    [role="tooltip"] > div {
+      padding: 1rem 1.125rem;
+      border-radius: .625rem;
+      background: var(--surface);
+      box-shadow: 0 5px 18px #0003, inset 0 0 0 1px #b0eed440;
     }
-    [role="tooltip"] div::before {
-      content: "#";
-      position: absolute;
-      left: .85rem;
-      color: #7ed6a7;
-      font-weight: bold;
+    [role="tooltip"] p {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      text-wrap: balance;
     }
-    #cards li:last-child [role="tooltip"] div::before { content: "$"; }
+    [role="tooltip"] dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      align-items: baseline;
+      gap: .5rem 1rem;
+      margin: .75rem 0 0;
+      padding-top: .75rem;
+      border-top: 1px solid #b0eed433;
+    }
+    [role="tooltip"] dt {
+      color: var(--mint);
+      font: 600 .8125rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    [role="tooltip"] dd { margin: 0; }
+    [role="tooltip"] strong { color: var(--mint); }
+    [role="tooltip"] code { font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    [role="tooltip"] code::before { content: "$ "; color: var(--mint); }
     [role="tooltip"]::after {
       content: "";
       position: absolute;
@@ -130,7 +145,7 @@
       bottom: 5px;
       width: 10px;
       height: 10px;
-      background: #172522;
+      background: var(--surface);
       transform: translateX(-50%) rotate(45deg);
     }
     [role="tooltip"].below { padding: 10px 0 0; }
@@ -172,11 +187,41 @@
       li { gap: .5rem; padding-top: .625rem; padding-bottom: .625rem; }
       svg { width: 2.625rem; height: 2.625rem; }
     }
-    @media (orientation: landscape) and (max-height: 30rem) {
-      [role="tooltip"] { max-width: min(68ch, 100% - 24px); line-height: 1.35; }
-      [role="tooltip"] div { padding-top: .5rem; padding-bottom: .5rem; }
+    @media (max-width: 26rem) {
+      [role="tooltip"] { font-size: .875rem; }
+      [role="tooltip"] > div { padding: .875rem; }
+      [role="tooltip"] p { font-size: .9375rem; }
+      [role="tooltip"] dl { gap: .375rem .625rem; margin-top: .625rem; padding-top: .625rem; }
+    }
+    @media (max-width: 26rem) and (max-height: 44rem), (orientation: landscape) and (max-height: 30rem) {
+      [role="tooltip"] { font-size: .875rem; line-height: 1.35; }
+      [role="tooltip"] > div { padding: .625rem .75rem; }
+      [role="tooltip"] p { font-size: .875rem; }
+      [role="tooltip"] dl { gap: .25rem .5rem; margin-top: .5rem; padding-top: .5rem; }
+    }
+    @media (min-width: 34rem) and (max-height: 30rem) {
+      [role="tooltip"] { max-width: min(52rem, 100% - 24px); }
+      [role="tooltip"] > div { padding-block: .5rem; }
+      [role="tooltip"] dl {
+        grid-template-columns: repeat(2, max-content 1fr);
+        gap: .125rem .625rem;
+        margin-top: .375rem;
+        padding-top: .375rem;
+      }
+      [role="tooltip"] dd:nth-child(4n + 2):last-child { grid-column: 2 / -1; }
     }
   </style>
+  <noscript>
+    <style>
+      li:hover [role="tooltip"], li:focus-within [role="tooltip"] {
+        display: block;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      [role="tooltip"]::after { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <main>
@@ -187,7 +232,7 @@
 
     <section aria-label="Achievements">
       <ul id="cards" role="list">
-        <li title="Infrastructure as Code with Terraform and Ansible. Production operations, disaster recovery and failover.&#10;Networking · IPsec VPNs, routing, DNS and firewall rules">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v6h1v2h1v2h1v4h1v2h-1v1h-2v1h-4v-1H9v1H5v-1H3v-1H2v-2h1v-4h1v-2h1v-2h1V4h1V2h2z"/>
             <path fill="#394962" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
@@ -197,9 +242,18 @@
             <path fill="#ffac2d" d="M10 9h4v1h-4zM4 17h3v1h1v3H5v-1H3v-2h1zM17 17h3v1h1v2h-2v1h-3v-3h1z"/>
             <path fill="#ffde68" d="M4 17h3v1H4zM17 17h3v1h-3zM10 9h2v1h-2z"/>
           </svg>
-          <span>Keeping production <br>running since 2012</span>
+          <button type="button" aria-describedby="production">Keeping production <br>running since 2012</button>
+          <div role="tooltip" id="production" hidden>
+            <div>
+              <p>Built standby sites so traffic can fail over during outages.</p>
+              <dl>
+                <dt>IaC</dt><dd>Terraform and Ansible</dd>
+                <dt>Network</dt><dd>IPsec VPNs, routing, DNS and firewall rules</dd>
+              </dl>
+            </div>
+          </div>
         </li>
-        <li title="A full migration to Google Cloud at on-demand rates would have cost an estimated €1.3M more per year than scaling on Hetzner.">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
             <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
@@ -212,9 +266,18 @@
             <path fill="#fff7a8" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
             <path fill="#944316" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
           </svg>
-          <span>Avoided ~€1.3M/year <br>in cloud costs</span>
+          <button type="button" aria-describedby="costs">Avoided ~€1.3M/year <br>in cloud costs</button>
+          <div role="tooltip" id="costs" hidden>
+            <div>
+              <p>A full move to Google Cloud would have cost an estimated <strong>€1.3M more per year</strong>.</p>
+              <dl>
+                <dt>Baseline</dt><dd>Scaling on Hetzner</dd>
+                <dt>Pricing</dt><dd>On-demand rates</dd>
+              </dl>
+            </div>
+          </div>
         </li>
-        <li title="AWS (EKS), Google Cloud (GKE) and self-managed clusters on Hetzner with Talos Linux and Cilium.&#10;PostgreSQL, MySQL, ClickHouse, Redis/Valkey, RabbitMQ and Kafka. S3 backups and WAL archiving.">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h2v1h2v1h1v2h1v4h-1v1h-1v1H3v-1H2v-1H1V8h1V6h2V5h2V4h1V2h2z"/>
             <path fill="#94d0ff" d="M9 2h6v1h2v2h2v1h2v2h1v4H2V8h1V7h1V6h3V4h1V3h1z"/>
@@ -227,9 +290,20 @@
             <path d="M6 11h7v2H6zM6 17h7v2H6zM15 10h3v3h-3zM15 16h3v3h-3z"/>
             <path fill="#67ffd2" d="M16 11h1v1h-1zM16 17h1v1h-1z"/>
           </svg>
-          <span>Building &amp; running <br>Kubernetes</span>
+          <button type="button" aria-describedby="kubernetes">Building &amp; running <br>Kubernetes</button>
+          <div role="tooltip" id="kubernetes" hidden>
+            <div>
+              <p>Built self-managed clusters on Hetzner with Talos Linux and Cilium.</p>
+              <dl>
+                <dt>Managed</dt><dd>AWS (EKS) and Google Cloud (GKE)</dd>
+                <dt>Data</dt><dd>PostgreSQL, MySQL, ClickHouse, Redis and Valkey</dd>
+                <dt>Messaging</dt><dd>RabbitMQ and Kafka</dd>
+                <dt>Recovery</dt><dd>S3 backups and WAL archiving</dd>
+              </dl>
+            </div>
+          </div>
         </li>
-        <li title="On-demand test environments for any branch. 4× the testing capacity. Test runs cost 48% less.&#10;CI/CD · GitLab CI, GitHub Actions, Jenkins and TeamCity&#10;GitOps · Argo CD and Helm">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 1h5v1h1v1h1v5h-1v1H9v1H8v4h1v1h1v1h1v5h-1v1H9v1H4v-1H3v-1H2v-5h1v-1h1v-1h1v-4H4V9H3V8H2V3h1V2h1z"/>
             <path d="M16 2h5v1h1v1h1v5h-1v1h-1v1h-1v2h-1v2h-1v1h-2v1h-6v-1H8v-2h1v-1h6v-1h1v-2h-1V9h-1V4h1V3h1z"/>
@@ -242,9 +316,20 @@
             <path fill="#eafff7" d="M4 2h4v1H4zM3 3h1v3H3zM4 15h4v1H4zM3 16h1v3H3zM16 3h4v1h-4zM15 4h1v3h-1z"/>
             <path d="M5 4h3v3H5zM5 17h3v3H5zM17 5h3v3h-3z"/>
           </svg>
-          <span>Self-service <br>CI/CD</span>
+          <button type="button" aria-describedby="delivery">Self-service <br>CI/CD</button>
+          <div role="tooltip" id="delivery" hidden>
+            <div>
+              <p>Developers can test any branch in its own environment.</p>
+              <dl>
+                <dt>Capacity</dt><dd><strong>4×</strong> as many runs in parallel</dd>
+                <dt>Cost</dt><dd><strong>48%</strong> less per test run</dd>
+                <dt>CI/CD</dt><dd>GitLab CI, GitHub Actions, Jenkins and TeamCity</dd>
+                <dt>GitOps</dt><dd>Argo CD and Helm</dd>
+              </dl>
+            </div>
+          </div>
         </li>
-        <li title="Building observability stacks, managing the on-call rotation and leading incident response.&#10;Metrics · Prometheus, VictoriaMetrics and Grafana&#10;Logs · Elasticsearch and OpenSearch">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 5h4v1h1v1h1v6H9v1h1v6H1v-4h1v-1h1v-1h1v-1H3v-1H2V7h1V6h1zM16 5h4v1h1v1h1v5h-1v1h-1v1h1v1h1v1h1v4h-9v-6h1v-1h-1V7h1V6h1z"/>
             <path fill="#b69af7" d="M4 6h4v1h1v2H4v1H3V7h1zM4 15h4v4H2v-3h2z"/>
@@ -259,9 +344,18 @@
             <path fill="#24a579" d="M8 15h2v1h1v1h2v-1h1v-1h2v2h2v4H6v-4h2z"/>
             <path fill="#7be0ad" d="M8 15h2v1H8zM6 17h2v2H7v2H6zM10 16h1v1h-1zM11 17h2v1h-2z"/>
           </svg>
-          <span>Observability &amp; <br>incident management</span>
+          <button type="button" aria-describedby="on-call">Observability &amp; <br>incident management</button>
+          <div role="tooltip" id="on-call" hidden>
+            <div>
+              <p>Managing on-call rotations and leading incident response.</p>
+              <dl>
+                <dt>Metrics</dt><dd>Prometheus, VictoriaMetrics and Grafana</dd>
+                <dt>Logs</dt><dd>Elasticsearch and OpenSearch</dd>
+              </dl>
+            </div>
+          </div>
         </li>
-        <li title="Engineers sign in through Keycloak SSO. Kubernetes RBAC controls access.&#10;Services use workload identity, JWTs or AppRole to fetch secrets from Vault and OpenBao.">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v2h1v6h-5V6h-1V5h-2v1h-1v6H5V6h1V4h1V2h2z"/>
             <path fill="#7591b3" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
@@ -276,9 +370,19 @@
             <path d="M10 13h4v1h1v2h-1v1h-1v2h-2v-2h-1v-1H9v-2h1z"/>
             <path fill="#415374" d="M10 14h2v1h-2z"/>
           </svg>
-          <span>Security &amp; <br>access control</span>
+          <button type="button" aria-describedby="security">Security &amp; <br>access control</button>
+          <div role="tooltip" id="security" hidden>
+            <div>
+              <p>Engineers use single sign-on. Each service has its own identity.</p>
+              <dl>
+                <dt>People</dt><dd>Keycloak SSO and Kubernetes RBAC</dd>
+                <dt>Secrets</dt><dd>Vault and OpenBao</dd>
+                <dt>Services</dt><dd>Workload identity, JWTs or AppRole</dd>
+              </dl>
+            </div>
+          </div>
         </li>
-        <li title="man 1 man">
+        <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4h6v1h2v1h2V5h2V4h6v2h2v14h-9v1h-4v-1H1V6h2z"/>
             <path fill="#c7483c" d="M2 7h20v12h-9v1h-2v-1H2z"/>
@@ -289,7 +393,10 @@
             <path fill="#e25541" d="M15 14h3v6h-1v-1h-1v1h-1z"/>
             <path fill="#ff9163" d="M15 14h1v4h-1z"/>
           </svg>
-          <span>Still reads <br>man pages</span>
+          <button type="button" aria-describedby="man">Still reads <br>man pages</button>
+          <div role="tooltip" id="man" hidden>
+            <div><code>man 1 man</code></div>
+          </div>
         </li>
       </ul>
     </section>
@@ -334,23 +441,8 @@
       }
     }
 
-    // Keep native titles as the fallback when JavaScript is disabled.
-    document.querySelectorAll('li[title]').forEach((card, index) => {
-      const label = card.querySelector('span');
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.append(...label.childNodes);
-      label.replaceWith(button);
-
-      const tip = document.createElement('div');
-      tip.hidden = true;
-      tip.id = 'tip-' + index;
-      tip.setAttribute('role', 'tooltip');
-      tip.appendChild(document.createElement('div')).textContent = card.title;
-      button.setAttribute('aria-describedby', tip.id);
-      card.removeAttribute('title');
-      card.append(tip);
-
+    document.querySelectorAll('#cards li').forEach(card => {
+      const button = card.querySelector('button');
       const show = () => setActive(card);
       const hide = () => { if (active === card) setActive(null); };
       card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });

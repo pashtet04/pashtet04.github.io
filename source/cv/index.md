@@ -5,7 +5,7 @@ date: 2023-07-06 11:29:33
 
 <table border="0">
     <tr>
-        <td><b style="font-size:20px">Pavel Klyuev</br>Site Reliability Engineer of Dataplatform team at Leroy Merlin</b></td>
+        <td><b style="font-size:20px">Pavel Klyuev</br>Site Reliability Engineer, Data Platform</b></td>
         <td><b style="font-size:30px"></td>
     </tr>
     <tr>
@@ -14,7 +14,7 @@ date: 2023-07-06 11:29:33
 
 ## Work Experience
 
-### Leroy Merlin
+### Global retail company
 <div style="text-align: right">
 
 _Moscow, Russia_ -- _Dec 2020 to Present_
@@ -32,7 +32,7 @@ _Moscow, Russia_ -- _Dec 2020 to Present_
 - Ensured security by hardening both applications and infrastructure with configurations such as TLS, mTLS, SAML, and LDAP.
 - Mentored and provided guidance to junior team members.
 
-### Snoonu
+### Delivery marketplace
 <div style="text-align: right">
 
 _Doha, Qatar_ -- _May 2022 to Jan 2023_

@@ -468,9 +468,7 @@
       align-items: center;
       font: 600 1.0625rem/1.4 var(--sans);
     }
-    .terminal img { margin-right: .875rem; width: 2.5rem; height: 2.5rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
-    .terminal .beeline { box-shadow: none; }
-    .terminal .leroy { object-fit: contain; background: white; padding: .18rem; }
+    .terminal .project-icon { flex: none; margin-right: .875rem; width: 2.5rem; height: 2.5rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
     .terminal dd { margin: 0; color: #c1c6c9; font-size: .875rem; }
     @media (max-width: 46rem) {
       .terminal { padding: 1.25rem; }
@@ -486,14 +484,14 @@
       .terminal { padding: .875rem .75rem; font-size: .875rem; }
       .output { margin: .5rem 0; }
       .terminal dl > div { grid-template-columns: 1fr; gap: .125rem; padding: .625rem 0 .625rem 3rem; position: relative; }
-      .terminal img { width: 2.25rem; height: 2.25rem; position: absolute; left: 0; top: calc(50% - 1.125rem); }
+      .terminal .project-icon { width: 2.25rem; height: 2.25rem; position: absolute; left: 0; top: calc(50% - 1.125rem); }
       .edge, .hinge { height: .5rem; }
       .ports { width: .5rem; }
     }
     @media (max-width: 22rem) {
       .terminal { padding: .875rem .625rem; font-size: .8125rem; }
       .terminal dl > div { padding-left: 2.625rem; }
-      .terminal img { width: 2rem; height: 2rem; top: calc(50% - 1rem); }
+      .terminal .project-icon { width: 2rem; height: 2rem; top: calc(50% - 1rem); }
     }
     /* The directory sets the screen height even when a file is open. */
     .terminal, .output, #companies > div { position: relative; }
@@ -559,7 +557,7 @@
       .list-line .user, .ready .user { display: none; }
       .file-head { padding: 0 0 .25rem; }
       #file-name { font-size: 1rem; }
-      #file-name img { position: static; margin-right: .625rem; width: 2rem; height: 2rem; }
+      #file-name .project-icon { position: static; margin-right: .625rem; width: 2rem; height: 2rem; }
       #back-to-projects { font-size: .8125rem; padding: 0; }
       #file-text { font-size: .8125rem; line-height: 1.4; }
       #file-text p { margin-top: .625rem; padding-left: 1.5ch; }
@@ -569,7 +567,7 @@
       .output { margin: .25rem 0; }
       .file-head { padding: 0 0 .125rem; }
       #file-name { font-size: .9375rem; }
-      #file-name img { width: 1.5rem; height: 1.5rem; }
+      #file-name .project-icon { width: 1.5rem; height: 1.5rem; }
       #back-to-projects { min-height: 1.75rem; font-size: .8125rem; }
       #file-text { font-size: .8125rem; line-height: 1.25; }
       #file-text p { margin-top: .1875rem; }
@@ -584,7 +582,10 @@
 
     /* The same contact panel sits below the terminal in the static layout. */
     .steps { display: flex; justify-content: center; }
-    .steps .jump { margin-left: 0; margin-right: 0; }
+    .steps .jump { margin-left: 0; margin-right: 0; white-space: nowrap; }
+    @media (max-width: 21rem) {
+      .steps .jump { padding: 0 .5rem; }
+    }
     .contact-steps { padding-bottom: 1rem; }
     #contact {
       position: relative;
@@ -721,8 +722,8 @@
     }
     .pinned .stage > section { grid-area: 2 / 1; align-self: center; }
     .pinned #projects { min-height: 0; padding: 0 0 2.5rem; margin-top: var(--extra); }
-    .pinned .stage > .jump, .pinned .steps { grid-area: 3 / 1; margin-bottom: 0; padding-bottom: 0; }
-    .pinned.end .stage > .jump, .pinned:not(.end) .project-steps,
+    .pinned .steps { grid-area: 3 / 1; margin-bottom: 0; padding-bottom: 0; }
+    .pinned.end .profile-steps, .pinned:not(.end) .project-steps,
     .pinned.rear .project-steps, .pinned:not(.rear) .contact-steps { visibility: hidden; }
     .pinned .stage > #contact { display: none; }
     .pinned #contact {
@@ -763,7 +764,7 @@
       .terminal dl > div { grid-template-columns: 36% 1fr; padding: .25rem 0; gap: .5rem; }
       .terminal dt { font-size: .875rem; }
       .terminal dd { font-size: .8125rem; }
-      .terminal img { position: static; width: 1.625rem; height: 1.625rem; margin-right: .5rem; }
+      .terminal .project-icon { position: static; width: 1.625rem; height: 1.625rem; margin-right: .5rem; }
     }
 
     @media (min-width: 34rem) and (max-height: 23rem) {
@@ -775,7 +776,7 @@
       .display { padding-bottom: .3125rem; }
       .terminal { padding-block: .25rem; line-height: 1.2; }
       .terminal .ready { display: none; }
-      .terminal img { height: 1.5rem; width: 1.5rem; }
+      .terminal .project-icon { height: 1.5rem; width: 1.5rem; }
     }
     @media (min-width: 44rem) and (max-height: 42rem) {
       .pinned li { padding-top: .625rem; padding-bottom: .625rem; }
@@ -991,7 +992,10 @@
         </li>
       </ul>
     </section>
-    <a class="jump" href="#projects" aria-label="Scroll to selected projects">↓ ~/projects</a>
+    <nav class="steps profile-steps" aria-label="From profile">
+      <a class="jump" href="#projects" aria-label="Show selected projects">↓ ~/projects</a>
+      <a class="jump" href="#contact" aria-label="Show contact details">↓ ~/contact</a>
+    </nav>
 
     <section id="projects" tabindex="-1" aria-label="Selected projects">
       <div class="laptop" id="work">
@@ -1010,7 +1014,20 @@
                 <div class="output">
                   <dl id="companies">
                     <div>
-                      <dt><button type="button" class="company" value="altegio" aria-controls="project-file" disabled><img src="logos/altegio.png" alt="">Altegio</button></dt>
+                      <dt>
+                        <button type="button" class="company" value="kubernetes" aria-controls="project-file" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#243248"/>
+                            <path fill="#78b3ff" d="M7 3h6v1h2v2h2v1h1v5h-2v1H4v-1H2V7h2V6h2V4h1z"/>
+                            <path fill="#c6e5ff" d="M7 4h6v1h1v2h2v1h1v2H3V8h2V7h2z"/>
+                            <path fill="#182338" d="M4 8h12v10H4z"/>
+                            <path fill="#6f9ff5" d="M5 9h10v3H5zM5 14h10v3H5z"/>
+                            <path fill="#d5edff" d="M6 10h4v1H6zM6 15h4v1H6z"/>
+                            <path fill="#93fbd3" d="M13 10h1v1h-1zM13 15h1v1h-1z"/>
+                          </svg>
+                          SaaS platform
+                        </button>
+                      </dt>
                       <dd>Kubernetes on Talos Linux</dd>
                       <template>
                         <p>Built Kubernetes clusters on Hetzner with Talos and Cilium.</p>
@@ -1019,8 +1036,18 @@
                       </template>
                     </div>
                     <div>
-                      <dt><button type="button" class="company" value="actum" aria-controls="project-file" disabled><img src="logos/actum.svg" alt="">Actum</button></dt>
-                      <dd>AI &amp; voice infrastructure</dd>
+                      <dt>
+                        <button type="button" class="company" value="voice" aria-controls="project-file" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#193933"/>
+                            <path fill="#5ac3ac" d="M2 9h1v2H2zM4 7h1v6H4zM16 7h1v6h-1zM18 9h1v2h-1z"/>
+                            <path fill="#8bedd1" d="M6 5h1v10H6zM8 8h1v4H8zM12 6h1v8h-1zM14 8h1v4h-1z"/>
+                            <path fill="#c5ffe6" d="M10 3h1v14h-1z"/>
+                          </svg>
+                          Voice AI
+                        </button>
+                      </dt>
+                      <dd>SIP, RTP &amp; vector search</dd>
                       <template>
                         <p>Ran AI services and vector search on Kubernetes.</p>
                         <p>Routed SIP with OpenSIPS and RTP with RTPengine.</p>
@@ -1028,7 +1055,18 @@
                       </template>
                     </div>
                     <div>
-                      <dt><button type="button" class="company" value="leroy-merlin" aria-controls="project-file" disabled><img class="leroy" src="logos/leroy-merlin.svg" alt="">Leroy Merlin</button></dt>
+                      <dt>
+                        <button type="button" class="company" value="data" aria-controls="project-file" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#322a46"/>
+                            <path fill="#a084e1" d="M4 5h12v11h-2v1H6v-1H4z"/>
+                            <path fill="#c3a4fc" d="M4 5h2V4h8v1h2v2h-2v1H6V7H4zM4 9h2v1h8V9h2v2h-2v1H6v-1H4zM4 13h2v1h8v-1h2v2h-2v1H6v-1H4z"/>
+                            <path fill="#eadbff" d="M6 4h2V3h4v1h2v2H6z"/>
+                            <path fill="#534272" d="M4 7h2v1h8V7h2v1h-2v1H6V8H4zM4 11h2v1h8v-1h2v1h-2v1H6v-1H4z"/>
+                          </svg>
+                          Global retail
+                        </button>
+                      </dt>
                       <dd>Data &amp; ML platforms</dd>
                       <template>
                         <p>Built Kubernetes clusters for data and ML teams.</p>
@@ -1037,7 +1075,17 @@
                       </template>
                     </div>
                     <div>
-                      <dt><button type="button" class="company" value="beeline" aria-controls="project-file" disabled><img class="beeline" src="logos/beeline.svg" alt="">Beeline</button></dt>
+                      <dt>
+                        <button type="button" class="company" value="migrations" aria-controls="project-file" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#413124"/>
+                            <path fill="#ffd589" d="M3 5h10V3h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1V8H3z"/>
+                            <path fill="#efa25d" d="M17 12H7v-2H6v1H5v1H4v1H3v1h1v1h1v1h1v1h1v-2h10z"/>
+                            <path fill="#ffbf6f" d="M3 7h10v1H3zM7 12h10v1H7z"/>
+                          </svg>
+                          Telecom
+                        </button>
+                      </dt>
                       <dd>GitLab &amp; Jira migrations</dd>
                       <template>
                         <p>Merged three Jira instances and migrated GitLab without downtime.</p>
@@ -1254,8 +1302,8 @@
         }
         typed.textContent = '';
         cat.textContent = line;
-        fileName.textContent = button.textContent;
-        fileName.prepend(button.querySelector('img').cloneNode());
+        fileName.textContent = button.textContent.trim();
+        fileName.prepend(button.querySelector('.project-icon').cloneNode(true));
         fileText.textContent = '';
         fileText.append(button.closest('div').querySelector('template').content.cloneNode(true));
         terminal.classList.replace('typing', 'reading');
@@ -1391,7 +1439,7 @@
     document.querySelectorAll('.jump').forEach(link => {
       const target = document.querySelector(link.hash);
       link.addEventListener('focus', () => {
-        if (distance && extra && target === projects && !story.classList.contains('entering')) {
+        if (distance && extra && link.closest('.profile-steps')) {
           window.scrollTo(0, extra);
         }
       });

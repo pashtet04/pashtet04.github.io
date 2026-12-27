@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Pavel Klyuev</title>
   <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/PlayfairDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Fraunces-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
       font-family: Inter;
@@ -16,8 +16,8 @@
       font-display: swap;
     }
     @font-face {
-      font-family: "Playfair Display";
-      src: url("fonts/PlayfairDisplay-Bold.woff2") format("woff2");
+      font-family: Fraunces;
+      src: url("fonts/Fraunces-Bold-latin.woff2") format("woff2");
       font-weight: 700;
       font-display: swap;
     }
@@ -91,8 +91,8 @@
     h1 {
       color: var(--title);
       margin: 0 0 .4rem;
-      font: 700 1em/1.16 "Playfair Display", Georgia, serif;
-      letter-spacing: -.015em;
+      font: 700 1em/1.12 Fraunces, Georgia, serif;
+      letter-spacing: -.03em;
     }
     h1::before {
       content: "$";
@@ -308,6 +308,7 @@
         transform: translateX(-50%);
       }
       [role="tooltip"]::after { display: none; }
+      #production .stats { display: none; }
     </style>
   </noscript>
 </head>
@@ -330,12 +331,12 @@
             <path fill="#ffac2d" d="M10 9h4v1h-4zM4 17h3v1h1v3H5v-1H3v-2h1zM17 17h3v1h1v2h-2v1h-3v-3h1z"/>
             <path fill="#ffde68" d="M4 17h3v1H4zM17 17h3v1h-3zM10 9h2v1h-2z"/>
           </svg>
-          <button type="button" aria-describedby="production">Keeping production <br>running since 2012</button>
+          <button type="button" aria-describedby="production">Keeping production <br>running since <time id="production-start">2012</time></button>
           <div role="tooltip" id="production" hidden>
             <div>
               <div class="masthead" aria-hidden="true"><b>Production(8)</b><span>Operations</span></div>
               <div class="stats">
-                <div><strong>Since 2012</strong></div>
+                <div><strong id="experience"></strong> <span>in production</span></div>
               </div>
               <dl>
                 <div><dt>Failover</dt><dd>Built standby sites to take over during outages.</dd></div>
@@ -507,6 +508,9 @@
     </section>
   </main>
   <script>
+    const startYear = Number(document.getElementById('production-start').textContent);
+    document.getElementById('experience').textContent = (new Date().getFullYear() - startYear) + ' years';
+
     let active, tapped;
 
     function placeTip() {

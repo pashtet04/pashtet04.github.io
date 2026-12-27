@@ -339,7 +339,7 @@
       <div id="more" hidden>
         <div id="ticker">
           <ul id="extras" role="list" aria-label="More achievements">
-            <li title="GitLab CI tests 4 branches at once on Kubernetes, up from 1 on VMs. Infrastructure cost per passing run fell by 48%.">
+            <li title="GitLab CI handles 4 test runs at once on Kubernetes, up from 1 on VMs. Infrastructure cost per successful run fell by 48%.">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
                 <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
@@ -350,9 +350,9 @@
                 <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
                 <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
               </svg>
-              <span>4× as many branches <br>tested in parallel</span>
+              <span>4× parallel CI runs <br>48% less per run</span>
             </li>
-            <li title="CI/CD with GitLab CI, GitHub Actions, Jenkins and TeamCity. GitOps with Argo CD and Helm.">
+            <li title="From commit to production with the tools your team already uses. GitLab CI, GitHub Actions, Jenkins, TeamCity, Argo CD and Helm.">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#fb782d" d="M4 15h5v5H8v1H6v-1H5v2H3v1H1v-2h1v-2h2v-1H3v-2h1z"/>
                 <path fill="#ffd744" d="M5 16h3v3H7v1H6v-1H5v2H3v-2h2v-1H4v-1h1z"/>
@@ -371,7 +371,7 @@
                 <path fill="#6ddcff" d="M13 7h3v2h-1v1h-1v1h-2V8h1z"/>
                 <path fill="#fff" d="M13 8h2v1h-1v1h-1z"/>
               </svg>
-              <span>Built a continuous <br>delivery platform</span>
+              <span>Building continuous <br>delivery platforms</span>
             </li>
             <li title="Built the Kubernetes infrastructure for document ingestion, embeddings and vector search.">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -540,6 +540,12 @@
       tip.style.top = Math.max(6, Math.min(innerHeight - height - 6, top)) + 'px';
     }
 
+    function revealFocusedCard() {
+      if (active?.parentElement === extras && active.contains(document.activeElement)) {
+        active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+
     function setActive(card) {
       if (card === active) return;
       if (active) {
@@ -549,9 +555,7 @@
       active = card;
       syncScroll();
       if (active) {
-        if (active.parentElement === extras && active.contains(document.activeElement)) {
-          active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        }
+        revealFocusedCard();
         active.classList.add('open');
         active.querySelector('[role="tooltip"]').hidden = false;
         placeTip();
@@ -590,7 +594,11 @@
       tapped = e.pointerType === 'touch' ? active : null;
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setActive(null); });
-    window.addEventListener('resize', () => { syncScroll(); placeTip(); });
+    window.addEventListener('resize', () => {
+      syncScroll();
+      revealFocusedCard();
+      placeTip();
+    });
     window.addEventListener('scroll', placeTip, { passive: true });
     ticker.addEventListener('scroll', placeTip, { passive: true });
 

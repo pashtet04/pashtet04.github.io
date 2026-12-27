@@ -6,40 +6,70 @@
   <meta name="description" content="Pavel Klyuev — SRE / Platform Engineer.">
   <meta name="color-scheme" content="light dark">
   <title>Pavel Klyuev</title>
+  <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Fraunces-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face {
+      font-family: Inter;
+      src: url("fonts/Inter-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Fraunces;
+      src: url("fonts/Fraunces-Bold-latin.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Mono";
+      src: url("fonts/SpaceMono-Regular-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Mono";
+      src: url("fonts/SpaceMono-Bold-latin.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
     :root {
       color-scheme: light dark;
-      --ice: #34f6f2;
-      --frost: #78e3fd;
-      --cyan: #d1f5ff;
-      --alice: #eef8ff;
-      --violet: #7d53de;
-      --navy: #181739;
-      --outline: var(--navy);
-      --blue-shade: #3988ca;
-      --violet-shade: #4d359b;
-      --bg: var(--alice);
-      --tile: var(--cyan);
-      --ink: var(--navy);
-      --line: var(--frost);
-      --accent: var(--violet);
-      --active: var(--frost);
-      --subtitle: var(--violet);
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --black: #14110f;
+      --graphite: #34312d;
+      --grey: #7e7f83;
+      --oak: #d9c5b2;
+      --platinum: #f3f3f4;
+      --bg: var(--platinum);
+      --tile: #fff;
+      --ink: var(--graphite);
+      --title: var(--black);
+      --line: #dedddd;
+      --accent: #795e46;
+      --active: #fdfaf6;
+      --subtitle: #585653;
+      --prompt: var(--grey);
+      --tip: var(--graphite);
+      --tip-line: #58534d;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #100f25;
-        --tile: #222044;
-        --outline: #080821;
-        --ink: var(--alice);
-        --line: #494078;
-        --accent: var(--ice);
-        --active: #302960;
-        --subtitle: var(--frost);
+        --bg: var(--graphite);
+        --tile: #d9d5cf;
+        --ink: var(--black);
+        --title: var(--platinum);
+        --line: #c0b9b1;
+        --active: #ece5dd;
+        --subtitle: var(--oak);
+        --prompt: var(--oak);
+        --tip: #211e1b;
+        --tip-line: var(--grey);
       }
     }
     * { box-sizing: border-box; }
-    ::selection { background: var(--violet); color: var(--alice); }
+    ::selection { background: var(--oak); color: var(--black); }
     body {
       margin: 0;
       padding: 2.5rem 1rem;
@@ -49,18 +79,30 @@
       place-items: center;
       background: var(--bg);
       color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--sans);
     }
     main { width: min(100%, 47rem); }
     header {
       width: fit-content;
       margin: 0 auto clamp(2rem, 6vh, 3.5rem);
-      padding-inline-start: 2ch;
-      font-size: clamp(1.6rem, 5vw, 2.5rem);
+      padding-inline-start: 1em;
+      font-size: clamp(1.875rem, 5.5vw, 2.875rem);
     }
-    h1 { font-size: inherit; text-indent: -2ch; font-weight: 600; margin: 0 0 .45rem; }
-    h1::before { content: "$ "; color: var(--accent); }
-    header p { margin: 0; font-size: clamp(.85rem, 2.5vw, 1rem); line-height: 1.6; color: var(--subtitle); }
+    h1 {
+      color: var(--title);
+      margin: 0 0 .4rem;
+      font: 700 1em/1.12 Fraunces, Georgia, serif;
+      letter-spacing: -.03em;
+    }
+    h1::before {
+      content: "$";
+      display: inline-block;
+      width: 1.1em;
+      margin-inline-start: -1.1em;
+      font: 700 .9em/1 var(--mono);
+      color: var(--prompt);
+    }
+    header p { margin: 0; font: 400 clamp(.85rem, 2.5vw, 1rem)/1.6 var(--mono); color: var(--subtitle); }
     ul {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -82,13 +124,14 @@
       border-radius: .6rem;
       box-shadow: 0 2px 0 var(--line);
       background: var(--tile);
-      font-size: .9375rem;
+      font-size: 1rem;
+      font-weight: 500;
       line-height: 1.45;
       text-align: center;
       text-wrap: balance;
     }
     li:last-child { grid-column: 2; }
-    svg { width: 4.5rem; height: 4.5rem; fill: var(--outline); shape-rendering: crispEdges; }
+    svg { width: 4.5rem; height: 4.5rem; fill: #182338; shape-rendering: crispEdges; }
     button {
       font: inherit;
       letter-spacing: inherit;
@@ -107,15 +150,15 @@
     }
     li button:focus::after { box-shadow: inset 0 0 0 2px var(--accent); }
     li button:focus:not(:focus-visible)::after { box-shadow: none; }
-    li.open { background: var(--active); border-color: var(--accent); box-shadow: 0 2px 0 var(--accent); }
+    li.open { background: var(--active); border-color: var(--accent); box-shadow: 0 2px 0 var(--oak); }
     [role="tooltip"] {
       position: fixed;
       z-index: 2;
       width: max-content;
       max-width: min(26rem, 100% - 24px);
       padding-bottom: 10px;
-      color: var(--cyan);
-      font: .9375rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #e5e2df;
+      font: 400 .9375rem/1.5 var(--sans);
       letter-spacing: normal;
       text-align: left;
       text-wrap: pretty;
@@ -124,14 +167,14 @@
     [role="tooltip"] > div {
       padding: 1rem 1.125rem;
       border-radius: .625rem;
-      background: var(--navy);
-      box-shadow: 0 5px 18px #100f2533, inset 0 0 0 1px var(--violet);
+      background: var(--tip);
+      box-shadow: 0 5px 18px #14110f30, inset 0 0 0 1px var(--tip-line);
     }
     [role="tooltip"] p {
       margin: 0;
       font-size: 1rem;
       font-weight: 600;
-      color: var(--alice);
+      color: var(--platinum);
       text-wrap: balance;
     }
     [role="tooltip"] dl {
@@ -141,16 +184,16 @@
       gap: .5rem 1rem;
       margin: .75rem 0 0;
       padding-top: .75rem;
-      border-top: 1px solid #78e3fd40;
+      border-top: 1px solid #d9c5b24d;
     }
     [role="tooltip"] dt {
-      color: var(--frost);
-      font: 600 .8125rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--oak);
+      font: 700 .8125rem/1.4 var(--mono);
     }
     [role="tooltip"] dd { margin: 0; }
-    [role="tooltip"] strong { color: var(--ice); }
-    [role="tooltip"] code { font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    [role="tooltip"] code::before { content: "$ "; color: var(--ice); }
+    [role="tooltip"] strong { font-family: var(--mono); font-weight: 700; color: var(--oak); }
+    [role="tooltip"] code { font: 400 1rem/1.5 var(--mono); }
+    [role="tooltip"] code::before { content: "$ "; color: var(--oak); }
     [role="tooltip"]::after {
       content: "";
       position: absolute;
@@ -158,12 +201,12 @@
       bottom: 5px;
       width: 10px;
       height: 10px;
-      background: var(--navy);
-      box-shadow: 1px 1px var(--violet);
+      background: var(--tip);
+      box-shadow: 1px 1px var(--tip-line);
       transform: translateX(-50%) rotate(45deg);
     }
     [role="tooltip"].below { padding: 10px 0 0; }
-    [role="tooltip"].below::after { top: 5px; bottom: auto; box-shadow: -1px -1px var(--violet); }
+    [role="tooltip"].below::after { top: 5px; bottom: auto; box-shadow: -1px -1px var(--tip-line); }
     @media (max-height: 50rem), (max-width: 44rem) {
       body { padding: 1rem; }
       header { margin-bottom: 1.5rem; }
@@ -177,23 +220,23 @@
         justify-self: center;
         width: calc((100% - var(--gap)) / 2);
       }
-      li { font-size: clamp(.8125rem, 3.3vw, .9375rem); padding: 1rem .375rem; }
+      li { font-size: clamp(.875rem, 3.6vw, .9375rem); padding: 1rem .375rem; }
       svg { width: 3rem; height: 3rem; }
     }
     @media (max-width: 23.75rem) {
       body { padding: 1rem .5rem; }
       ul { --gap: .5rem; }
       li {
-        font-size: clamp(.75rem, 3.75vw, .8125rem);
-        letter-spacing: -.02em;
+        font-size: clamp(.8125rem, 3.75vw, .875rem);
+        letter-spacing: -.01em;
         padding: .875rem .125rem;
       }
     }
     @media (max-width: 19rem) {
       ul { grid-template-columns: 1fr; }
       li:last-child { width: 100%; }
-      header { padding-inline-start: 0; }
-      h1 { text-indent: 0; }
+      header { font-size: 1.5rem; }
+      header p { font-size: .75rem; }
     }
     @media (max-width: 44rem) and (max-height: 40rem) {
       body { padding-top: .75rem; padding-bottom: .75rem; }
@@ -249,12 +292,12 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v6h1v2h1v2h1v4h1v2h-1v1h-2v1h-4v-1H9v1H5v-1H3v-1H2v-2h1v-4h1v-2h1v-2h1V4h1V2h2z"/>
-            <path fill="var(--violet)" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
-            <path fill="var(--alice)" d="M8 5h3v1h2V5h3v4h-1v2h1v2h1v3h-1v2h-1v2H9v-2H8v-2H7v-3h1v-2h1V9H8z"/>
-            <path fill="var(--frost)" d="M15 12h1v1h1v3h-1v2h-1v2H9v-1h4v-1h1v-2h1z"/>
+            <path fill="#394962" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
+            <path fill="#f6f9ff" d="M8 5h3v1h2V5h3v4h-1v2h1v2h1v3h-1v2h-1v2H9v-2H8v-2H7v-3h1v-2h1V9H8z"/>
+            <path fill="#c1d7e7" d="M15 12h1v1h1v3h-1v2h-1v2H9v-1h4v-1h1v-2h1z"/>
             <path d="M9 6h1v2H9zM14 6h1v2h-1zM10 8h4v1h1v1h-1v1h-4v-1H9V9h1zM4 16h4v1h1v2H4zM16 16h4v3h-5v-2h1z"/>
-            <path fill="var(--ice)" d="M10 9h4v1h-4zM4 17h3v1h1v3H5v-1H3v-2h1zM17 17h3v1h1v2h-2v1h-3v-3h1z"/>
-            <path fill="var(--alice)" d="M4 17h3v1H4zM17 17h3v1h-3zM10 9h2v1h-2z"/>
+            <path fill="#ffac2d" d="M10 9h4v1h-4zM4 17h3v1h1v3H5v-1H3v-2h1zM17 17h3v1h1v2h-2v1h-3v-3h1z"/>
+            <path fill="#ffde68" d="M4 17h3v1H4zM17 17h3v1h-3zM10 9h2v1h-2z"/>
           </svg>
           <button type="button" aria-describedby="production">Keeping production <br>running since 2012</button>
           <div role="tooltip" id="production" hidden>
@@ -269,16 +312,16 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="var(--violet)" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
+            <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
             <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
-            <path fill="var(--violet)" d="M10 7h9v2h-9zM10 11h9v2h-9zM10 15h9v2h-9zM10 18h9v1h-2v1h-7z"/>
-            <path fill="var(--frost)" d="M11 5h6v1h2v1h-2v1h-6V7h-1V6h1zM11 10h8v1h-2v1h-6zM11 14h8v1h-2v1h-6zM11 18h7v1h-7z"/>
-            <path fill="var(--alice)" d="M11 5h6v1h-6zM15 8h2v1h-2zM15 12h2v1h-2zM15 16h2v1h-2z"/>
+            <path fill="#d47b22" d="M10 7h9v2h-9zM10 11h9v2h-9zM10 15h9v2h-9zM10 18h9v1h-2v1h-7z"/>
+            <path fill="#ffbf32" d="M11 5h6v1h2v1h-2v1h-6V7h-1V6h1zM11 10h8v1h-2v1h-6zM11 14h8v1h-2v1h-6zM11 18h7v1h-7z"/>
+            <path fill="#fff28a" d="M11 5h6v1h-6zM15 8h2v1h-2zM15 12h2v1h-2zM15 16h2v1h-2z"/>
             <path d="M6 9h5v1h2v1h1v2h1v5h-1v2h-1v1h-2v1H6v-1H4v-1H3v-2H2v-5h1v-2h1v-1h2z"/>
-            <path fill="var(--violet)" d="M6 10h5v1h2v2h1v5h-1v2h-2v1H6v-1H4v-2H3v-5h1v-2h2z"/>
-            <path fill="var(--ice)" d="M6 10h5v1h1v2h1v5h-2v2H6v-1H4v-2H3v-4h1v-2h2z"/>
-            <path fill="var(--alice)" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
-            <path fill="var(--navy)" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
+            <path fill="#ee8922" d="M6 10h5v1h2v2h1v5h-1v2h-2v1H6v-1H4v-2H3v-5h1v-2h2z"/>
+            <path fill="#ffca36" d="M6 10h5v1h1v2h1v5h-2v2H6v-1H4v-2H3v-4h1v-2h2z"/>
+            <path fill="#fff7a8" d="M6 10h5v1H6zM4 11h2v1H5v1H4zM3 13h1v4H3zM11 18h1v1h-1z"/>
+            <path fill="#944316" d="M7 12h4v1H8v1h2v1H7v1h3v1H8v1h3v1H7v-2H6v-1H5v-1h1v-1h1z"/>
           </svg>
           <button type="button" aria-describedby="costs">Avoided ~€1.3M/year <br>in cloud costs</button>
           <div role="tooltip" id="costs" hidden>
@@ -294,15 +337,15 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h2v1h2v1h1v2h1v4h-1v1h-1v1H3v-1H2v-1H1V8h1V6h2V5h2V4h1V2h2z"/>
-            <path fill="var(--frost)" d="M9 2h6v1h2v2h2v1h2v2h1v4H2V8h1V7h1V6h3V4h1V3h1z"/>
-            <path fill="var(--alice)" d="M9 2h6v1h-5v1H9v2H7V4h1V3h1zM4 6h3v1H4zM2 8h1V7h1v2H3v2H2z"/>
-            <path fill="var(--blue-shade)" d="M15 4h1v1h1v1h-2zM18 6h2v1h-2zM20 7h1v1h1v4h-2z"/>
+            <path fill="#94d0ff" d="M9 2h6v1h2v2h2v1h2v2h1v4H2V8h1V7h1V6h3V4h1V3h1z"/>
+            <path fill="#e3f7ff" d="M9 2h6v1h-5v1H9v2H7V4h1V3h1zM4 6h3v1H4zM2 8h1V7h1v2H3v2H2z"/>
+            <path fill="#5097ea" d="M15 4h1v1h1v1h-2zM18 6h2v1h-2zM20 7h1v1h1v4h-2z"/>
             <path d="M5 8h14v1h1v12h-1v1H5v-1H4V9h1z"/>
-            <path fill="var(--violet-shade)" d="M5 10h14v4H5zM5 16h14v4H5z"/>
-            <path fill="var(--violet)" d="M5 10h13v3H5zM5 16h13v3H5z"/>
-            <path fill="var(--cyan)" d="M6 9h12v1H6zM5 15h14v1H5z"/>
+            <path fill="#4065bb" d="M5 10h14v4H5zM5 16h14v4H5z"/>
+            <path fill="#759ff7" d="M5 10h13v3H5zM5 16h13v3H5z"/>
+            <path fill="#c5eaff" d="M6 9h12v1H6zM5 15h14v1H5z"/>
             <path d="M6 11h7v2H6zM6 17h7v2H6zM15 10h3v3h-3zM15 16h3v3h-3z"/>
-            <path fill="var(--ice)" d="M16 11h1v1h-1zM16 17h1v1h-1z"/>
+            <path fill="#67ffd2" d="M16 11h1v1h-1zM16 17h1v1h-1z"/>
           </svg>
           <button type="button" aria-describedby="kubernetes">Building &amp; running <br>Kubernetes</button>
           <div role="tooltip" id="kubernetes" hidden>
@@ -321,13 +364,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 1h5v1h1v1h1v5h-1v1H9v1H8v4h1v1h1v1h1v5h-1v1H9v1H4v-1H3v-1H2v-5h1v-1h1v-1h1v-4H4V9H3V8H2V3h1V2h1z"/>
             <path d="M16 2h5v1h1v1h1v5h-1v1h-1v1h-1v2h-1v2h-1v1h-2v1h-6v-1H8v-2h1v-1h6v-1h1v-2h-1V9h-1V4h1V3h1z"/>
-            <path fill="var(--blue-shade)" d="M6 8h1v9H6zM10 14h6v-1h1v-3h2v3h-1v1h-1v1h-2v1h-4z"/>
-            <path fill="var(--ice)" d="M9 14h7v1H9zM17 10h1v3h-1z"/>
-            <path fill="var(--blue-shade)" d="M4 2h5v1h1v5H9v1H4V8H3V3h1zM4 15h5v1h1v5H9v1H4v-1H3v-5h1z"/>
-            <path fill="var(--ice)" d="M4 2h4v1h1v4H8v1H4V7H3V3h1zM4 15h4v1h1v4H8v1H4v-1H3v-4h1z"/>
-            <path fill="var(--violet-shade)" d="M16 3h5v1h1v5h-1v1h-5V9h-1V4h1z"/>
-            <path fill="var(--violet)" d="M16 3h4v1h1v4h-1v1h-4V8h-1V4h1z"/>
-            <path fill="var(--alice)" d="M4 2h4v1H4zM3 3h1v3H3zM4 15h4v1H4zM3 16h1v3H3zM16 3h4v1h-4zM15 4h1v3h-1z"/>
+            <path fill="#28a879" d="M6 8h1v9H6zM10 14h6v-1h1v-3h2v3h-1v1h-1v1h-2v1h-4z"/>
+            <path fill="#72f3bc" d="M9 14h7v1H9zM17 10h1v3h-1z"/>
+            <path fill="#1b966c" d="M4 2h5v1h1v5H9v1H4V8H3V3h1zM4 15h5v1h1v5H9v1H4v-1H3v-5h1z"/>
+            <path fill="#66dfab" d="M4 2h4v1h1v4H8v1H4V7H3V3h1zM4 15h4v1h1v4H8v1H4v-1H3v-4h1z"/>
+            <path fill="#4086d3" d="M16 3h5v1h1v5h-1v1h-5V9h-1V4h1z"/>
+            <path fill="#82caff" d="M16 3h4v1h1v4h-1v1h-4V8h-1V4h1z"/>
+            <path fill="#eafff7" d="M4 2h4v1H4zM3 3h1v3H3zM4 15h4v1H4zM3 16h1v3H3zM16 3h4v1h-4zM15 4h1v3h-1z"/>
             <path d="M5 4h3v3H5zM5 17h3v3H5zM17 5h3v3h-3z"/>
           </svg>
           <button type="button" aria-describedby="delivery">Self-service <br>CI/CD</button>
@@ -346,17 +389,17 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 5h4v1h1v1h1v6H9v1h1v6H1v-4h1v-1h1v-1h1v-1H3v-1H2V7h1V6h1zM16 5h4v1h1v1h1v5h-1v1h-1v1h1v1h1v1h1v4h-9v-6h1v-1h-1V7h1V6h1z"/>
-            <path fill="var(--violet)" d="M4 6h4v1h1v2H4v1H3V7h1zM4 15h4v4H2v-3h2z"/>
-            <path fill="var(--frost)" d="M16 6h4v1h1v3h-1V9h-5V7h1zM16 15h4v1h2v3h-6z"/>
-            <path fill="var(--cyan)" d="M4 9h4v4H4v-1H3v-2h1z"/>
-            <path fill="var(--frost)" d="M16 9h4v1h1v2h-1v1h-4z"/>
+            <path fill="#b69af7" d="M4 6h4v1h1v2H4v1H3V7h1zM4 15h4v4H2v-3h2z"/>
+            <path fill="#589ff1" d="M16 6h4v1h1v3h-1V9h-5V7h1zM16 15h4v1h2v3h-6z"/>
+            <path fill="#ffcb97" d="M4 9h4v4H4v-1H3v-2h1z"/>
+            <path fill="#c88b64" d="M16 9h4v1h1v2h-1v1h-4z"/>
             <path d="M5 10h1v1H5zM18 10h1v1h-1zM10 2h5v1h1v1h1v8h-1v1h-1v1h1v1h1v1h1v1h1v5H5v-5h1v-1h1v-1h1v-1h1v-1H8v-1H7V5h1V4h1V3h1z"/>
-            <path fill="var(--violet)" d="M10 3h5v1h1v5H8V5h2z"/>
-            <path fill="var(--frost)" d="M10 3h4v1h-3v1H9v1H8V5h1V4h1z"/>
-            <path fill="var(--alice)" d="M10 7h1v1h4v1h1v2h-1v1h-1v1h-4v-1H9v-1H8V9h1V8h1zM10 14h4v2h-4z"/>
+            <path fill="#ac5636" d="M10 3h5v1h1v5H8V5h2z"/>
+            <path fill="#f7944f" d="M10 3h4v1h-3v1H9v1H8V5h1V4h1z"/>
+            <path fill="#ffbb86" d="M10 7h1v1h4v1h1v2h-1v1h-1v1h-4v-1H9v-1H8V9h1V8h1zM10 14h4v2h-4z"/>
             <path d="M10 9h1v2h-1zM13 9h1v2h-1z"/>
-            <path fill="var(--ice)" d="M8 15h2v1h1v1h2v-1h1v-1h2v2h2v4H6v-4h2z"/>
-            <path fill="var(--cyan)" d="M8 15h2v1H8zM6 17h2v2H7v2H6zM10 16h1v1h-1zM11 17h2v1h-2z"/>
+            <path fill="#24a579" d="M8 15h2v1h1v1h2v-1h1v-1h2v2h2v4H6v-4h2z"/>
+            <path fill="#7be0ad" d="M8 15h2v1H8zM6 17h2v2H7v2H6zM10 16h1v1h-1zM11 17h2v1h-2z"/>
           </svg>
           <button type="button" aria-describedby="on-call">Observability &amp; <br>incident management</button>
           <div role="tooltip" id="on-call" hidden>
@@ -372,17 +415,17 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v2h1v6h-5V6h-1V5h-2v1h-1v6H5V6h1V4h1V2h2z"/>
-            <path fill="var(--blue-shade)" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
-            <path fill="var(--frost)" d="M9 2h6v1h1v1h-2V3h-4v1H9v1H8v2H7v3H6V6h1V4h1V3h1zM15 6h1v3h-1z"/>
-            <path fill="var(--alice)" d="M9 2h4v1H9zM7 4h1v2H7z"/>
+            <path fill="#7591b3" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
+            <path fill="#c5eaff" d="M9 2h6v1h1v1h-2V3h-4v1H9v1H8v2H7v3H6V6h1V4h1V3h1zM15 6h1v3h-1z"/>
+            <path fill="#fff" d="M9 2h4v1H9zM7 4h1v2H7z"/>
             <path d="M5 9h14v1h1v1h1v10h-1v1h-1v1H5v-1H4v-1H3V11h1v-1h1z"/>
-            <path fill="var(--violet-shade)" d="M5 10h14v1h1v10h-1v1H5v-1H4V11h1z"/>
-            <path fill="var(--violet)" d="M5 10h14v10H5v-1H4v-8h1z"/>
-            <path fill="var(--frost)" d="M5 10h14v1H6v1H5v7H4v-8h1zM6 13h1v4H6zM15 20h3v1h-3z"/>
-            <path fill="var(--alice)" d="M5 10h5v1H5zM4 11h1v2H4z"/>
-            <path fill="var(--cyan)" d="M10 14h4v1h1v3h-1v2h-4v-2H9v-3h1z"/>
+            <path fill="#d36a21" d="M5 10h14v1h1v10h-1v1H5v-1H4V11h1z"/>
+            <path fill="#ffb52e" d="M5 10h14v10H5v-1H4v-8h1z"/>
+            <path fill="#ffdf66" d="M5 10h14v1H6v1H5v7H4v-8h1zM6 13h1v4H6zM15 20h3v1h-3z"/>
+            <path fill="#fff7bc" d="M5 10h5v1H5zM4 11h1v2H4z"/>
+            <path fill="#ffe780" d="M10 14h4v1h1v3h-1v2h-4v-2H9v-3h1z"/>
             <path d="M10 13h4v1h1v2h-1v1h-1v2h-2v-2h-1v-1H9v-2h1z"/>
-            <path fill="var(--blue-shade)" d="M10 14h2v1h-2z"/>
+            <path fill="#415374" d="M10 14h2v1h-2z"/>
           </svg>
           <button type="button" aria-describedby="security">Security &amp; <br>access control</button>
           <div role="tooltip" id="security" hidden>
@@ -399,13 +442,13 @@
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4h6v1h2v1h2V5h2V4h6v2h2v14h-9v1h-4v-1H1V6h2z"/>
-            <path fill="var(--violet)" d="M2 7h20v12h-9v1h-2v-1H2z"/>
-            <path fill="var(--frost)" d="M3 6h6v1h6V6h6v12h-7v1h-4v-1H3z"/>
-            <path fill="var(--alice)" d="M4 5h5v1h2v1h2V6h2V5h5v11h-6v1h-1v1h-2v-1h-1v-1H4z"/>
-            <path fill="var(--frost)" d="M11 7h2v11h-2zM4 16h6v1H4zM14 16h6v1h-6z"/>
-            <path fill="var(--violet-shade)" d="M5 8h4v1H5zM5 10h5v1H5zM5 12h4v1H5zM14 8h5v1h-5zM14 10h4v1h-4zM14 12h5v1h-5z"/>
-            <path fill="var(--violet)" d="M15 14h3v6h-1v-1h-1v1h-1z"/>
-            <path fill="var(--ice)" d="M15 14h1v4h-1z"/>
+            <path fill="#c7483c" d="M2 7h20v12h-9v1h-2v-1H2z"/>
+            <path fill="#e69d5a" d="M3 6h6v1h6V6h6v12h-7v1h-4v-1H3z"/>
+            <path fill="#fff3c9" d="M4 5h5v1h2v1h2V6h2V5h5v11h-6v1h-1v1h-2v-1h-1v-1H4z"/>
+            <path fill="#dfba80" d="M11 7h2v11h-2zM4 16h6v1H4zM14 16h6v1h-6z"/>
+            <path fill="#9c7657" d="M5 8h4v1H5zM5 10h5v1H5zM5 12h4v1H5zM14 8h5v1h-5zM14 10h4v1h-4zM14 12h5v1h-5z"/>
+            <path fill="#e25541" d="M15 14h3v6h-1v-1h-1v1h-1z"/>
+            <path fill="#ff9163" d="M15 14h1v4h-1z"/>
           </svg>
           <button type="button" aria-describedby="man">Still reads <br>man pages</button>
           <div role="tooltip" id="man" hidden>
@@ -474,6 +517,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setActive(null); });
     window.addEventListener('resize', placeTip);
     window.addEventListener('scroll', placeTip, { passive: true });
+    document.fonts?.addEventListener('loadingdone', placeTip);
   </script>
 </body>
 </html>

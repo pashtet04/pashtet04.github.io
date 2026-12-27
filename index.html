@@ -72,24 +72,30 @@
       text-wrap: balance;
     }
     svg { width: 4.5rem; height: 4.5rem; fill: #182338; shape-rendering: crispEdges; }
+    @media (max-height: 50rem), (max-width: 44rem) {
+      body { padding: 1rem; }
+      header { margin-bottom: 1.5rem; }
+      li { gap: .625rem; padding: .875rem .5rem; }
+    }
     @media (max-width: 44rem) {
-      body { padding: 1.5rem .75rem; }
-      ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-      li { font-size: clamp(.8125rem, 3.3vw, .9375rem); gap: .625rem; padding: 1rem .375rem; }
+      body { padding: 1rem .75rem; }
+      /* Each card spans two tracks so an odd last card can sit in the middle. */
+      ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+      li { grid-column: span 2; font-size: clamp(.8125rem, 3.3vw, .9375rem); padding: 1rem .375rem; }
+      li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
       svg { width: 3rem; height: 3rem; }
     }
-    @media (max-width: 22.5rem) {
+    @media (max-width: 23.75rem) {
       body { padding: 1rem .5rem; }
-      header { margin-bottom: 1.5rem; }
       ul { gap: .5rem; }
       li {
         font-size: clamp(.75rem, 3.75vw, .8125rem);
         letter-spacing: -.02em;
-        padding: .875rem .25rem;
+        padding: .875rem .125rem;
       }
     }
     @media (max-width: 19rem) {
-      ul { grid-template-columns: 1fr; }
+      ul { display: flex; flex-direction: column; }
       header { padding-inline-start: 0; }
       h1 { text-indent: 0; }
     }
@@ -130,6 +136,20 @@
             <path fill="#67ffd2" d="M16 11h1v1h-1zM16 17h1v1h-1z"/>
           </svg>
           <span>Building K8s <br>on Talos Linux</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 1h6v1h2v1h2v2h2v2h1v2h1v6h-1v2h-1v2h-2v2h-2v1h-2v1H9v-1H7v-1H5v-2H3v-2H2v-2H1V9h1V7h1V5h2V3h2V2h2z"/>
+            <path fill="#3673cc" d="M9 2h6v1h2v1h2v2h1v1h1v2h1v6h-1v2h-1v1h-2v2h-1v1h-2v1H9v-1H7v-1H6v-2H4v-1H3v-2H2V9h1V7h1V6h2V4h1V3h2z"/>
+            <path fill="#60baf7" d="M9 2h6v1h2v1h1v2h1v7h-1v2h-2v2h-2v1H6v-1H3v-2H2V9h1V7h1V6h2V4h1V3h2z"/>
+            <path fill="#36a464" d="M4 7h3V5h5v2h-2v2H8v3H6v-1H4zM7 12h4v1h2v3h-2v2h-1v3H8v-3H7v-2H6v-3h1zM16 5h2v1h2v1h1v2h1v6h-1v2h-2v-2h-1v-2h-3V9h2V8h-2V6h1z"/>
+            <path fill="#83e689" d="M4 7h2V5h2V4h4v2h-2v2H7v2H5V9H4zM6 12h4v1h2v2h-2v1H8v-1H6zM15 9h3V8h2v4h-2v-1h-3z"/>
+            <path fill="#ceedff" d="M7 3h2V2h5v1H9v1H7zM3 7h1V6h1v2H4v2H3z"/>
+            <path d="M15 14h4v1h1v1h2v1h1v4h-1v1H12v-1h-1v-3h1v-1h2v-2h1z"/>
+            <path fill="#b3d5f2" d="M15 16h1v-1h3v2h2v1h1v3H12v-3h3z"/>
+            <path fill="#fff" d="M15 16h1v-1h3v2h2v2h-4v1h-5v-2h3z"/>
+          </svg>
+          <span title="Experience with AWS, Google Cloud, Azure, Yandex Cloud, Timeweb and DigitalOcean.">Cloud operations <br>AWS · GCP · Azure</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -175,6 +195,36 @@
             <path fill="#7be0ad" d="M8 15h2v1H8zM6 17h2v2H7v2H6zM10 16h1v1h-1zM11 17h2v1h-2z"/>
           </svg>
           <span>Led a team <br>of 4 SREs</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 1h2v1h2v1h3v1h4v9h-1v2h-1v2h-2v2h-2v2h-2v1h-1v1h-2v-1H10v-1H8v-2H6v-2H4v-2H3v-2H2V4h4V3h3V2h2z"/>
+            <path fill="#8262ca" d="M11 2h2v1h2v1h3v1h3v8h-1v2h-1v2h-2v2h-2v1h-2v1h-2v-1H9v-1H7v-2H5v-2H4v-2H3V5h3V4h3V3h2z"/>
+            <path fill="#d6b9ff" d="M11 2h2v1h2v1h3v1h3v1h-4V5h-3V4h-3v1H9v1H7v1H5v5H4v1H3V5h3V4h3V3h2z"/>
+            <path fill="#483288" d="M11 4h2v1h2v1h2v1h2v6h-1v2h-2v2h-2v1h-1v1h-2v-1h-1v-1H8v-2H6v-2H5V7h2V6h2V5h2z"/>
+            <path fill="#6747b4" d="M11 5h1v13h-1v-1H9v-2H7v-2H6V8h2V7h2V6h1z"/>
+            <path d="M15 8h2v3h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-3h2v1h1v1h2v-1h1v-1h1V9h1z"/>
+            <path fill="#c3ffdf" d="M15 8h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-2h2v1h1v1h2v-1h1v-1h1V9h1z"/>
+            <path fill="#fff" d="M11 2h2v1h-2zM3 5h3v1H4v2H3zM7 10h2v1H7zM15 8h2v1h-2z"/>
+          </svg>
+          <span title="Built clusters across availability zones and set up standby sites for traffic failover.">Multi-zone clusters <br>and failover</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 13h3v2h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-1h-1v-2h-2v-2h2z"/>
+            <path fill="#f27b3c" d="M17 16h1v1h2v1h1v1h1v2h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1z"/>
+            <path fill="#ffcc6b" d="M17 16h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1z"/>
+            <path d="M7 1h6v1h2v1h2v2h1v2h1v6h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z"/>
+            <path fill="#63839c" d="M7 2h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-2H2V7h1V5h1V4h1V3h2z"/>
+            <path fill="#bad5e5" d="M7 2h6v1h2v1h-2v1H7v2H5v6H3V7h1V5h1V4h2z"/>
+            <path d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2z"/>
+            <path fill="#8ecdec" d="M7 5h6v1h1v1h1v6h-1v1h-1v1H7v-1H6v-1H5V7h1V6h1z"/>
+            <path fill="#dbf6fe" d="M7 5h5v1h1v5h-1v2h-2v1H7v-1H5V7h1V6h1z"/>
+            <path fill="#fff" d="M7 6h2v1H7v2H6V7h1z"/>
+            <path fill="#c53942" d="M9 6h2v5H9zM9 12h2v2H9z"/>
+            <path fill="#fe7465" d="M9 6h1v4H9zM9 12h1v1H9z"/>
+          </svg>
+          <span>Debugging tricky <br>production issues</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">

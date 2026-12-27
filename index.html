@@ -84,6 +84,7 @@
       --extra: 0px;
       --screen: 100vh;
       --scene: 300vh;
+      --laptop-width: min(100%, 93vw, 45rem, max(23rem, 107vh));
       width: min(100%, 47rem);
       margin: 0 auto;
       overflow-anchor: none;
@@ -311,9 +312,14 @@
     #projects:focus, #profile:focus { outline: 0; }
     #cards button { scroll-margin-top: 8rem; }
     .pinned #cards button { scroll-margin-top: 0; }
+    /* Both faces and the keyboard share a single footprint, independent of the text. */
+    .laptop, #contact {
+      width: var(--laptop-width);
+      container-type: inline-size;
+    }
+    .lid, #contact { aspect-ratio: 16 / 10; }
     .laptop {
-      --depth: 3200px;
-      width: 86%;
+      --depth: 6400px;
       margin: auto;
       scroll-margin-top: inherit;
       position: relative;
@@ -371,6 +377,8 @@
       -webkit-backface-visibility: hidden;
     }
     .display {
+      position: absolute;
+      inset: 0;
       padding: 1.125rem .75rem .875rem;
       background: #101011;
       box-shadow: inset 0 0 0 1px #505052, inset 0 0 0 2px #aaa9a5, inset 0 0 0 3px #303033;
@@ -404,7 +412,7 @@
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       transform-origin: top;
-      transform: translateY(100%) perspective(var(--depth)) rotateX(87deg);
+      transform: translateY(100%) perspective(var(--depth)) rotateX(86deg);
       background: linear-gradient(90deg, #98989a, #d8d7d5 8%, #b8b7b6 48%, #d8d7d5 92%, #98989a);
       border-radius: .25rem;
       box-shadow: 0 9px 22px #14110f40;
@@ -449,6 +457,9 @@
       border-radius: 0 0 8px 8px;
     }
     .terminal {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       padding: 1rem 2rem;
       border-radius: .5rem;
       background: linear-gradient(115deg, #222425, #151719 83%);
@@ -462,13 +473,17 @@
     .prompt b { color: #9fdab5; }
     .prompt i { color: #a5c9fa; font-style: normal; }
     .cursor { display: inline-block; height: 1.15em; width: .58em; vertical-align: -.2em; background: #9fdab5; }
-    .terminal dl { margin: 0; }
-    .output { margin: .625rem 0; }
+    .output { flex: 1; min-height: 0; margin: .625rem 0; }
+    .terminal dl {
+      display: grid;
+      height: 100%;
+      grid-auto-rows: minmax(0, 1fr);
+      margin: 0;
+    }
     .terminal dl > div {
       display: grid;
       grid-template-columns: 37% 1fr;
       align-items: center;
-      padding: .5rem 0;
       gap: 1rem;
     }
     .terminal dl > div + div { border-top: 1px solid #ffffff1a; }
@@ -479,30 +494,6 @@
     }
     .terminal .project-icon { flex: none; margin-right: .875rem; width: 2rem; height: 2rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
     .terminal dd { margin: 0; color: #c1c6c9; font-size: .875rem; }
-    @media (max-width: 46rem) {
-      .terminal { padding: 1.25rem; }
-      .terminal dl > div { grid-template-columns: 40% 1fr; gap: .5rem; }
-      .terminal dt { font-size: 1rem; }
-      .terminal dd { font-size: .8125rem; }
-    }
-    @media (max-width: 40rem) {
-      #projects { scroll-margin-top: 5.75rem; }
-      .laptop { width: 90%; --depth: 4400px; }
-      .display { padding: .875rem .4375rem .5625rem; border-radius: .875rem .875rem .125rem .125rem; }
-      .display::before { top: .32rem; }
-      .terminal { padding: .875rem .75rem; font-size: .875rem; }
-      .output { margin: .5rem 0; }
-      .terminal dl > div { grid-template-columns: 1fr; gap: .125rem; padding: .375rem 0 .375rem 3rem; position: relative; }
-      .terminal .project-icon { width: 2.25rem; height: 2.25rem; position: absolute; left: 0; top: calc(50% - 1.125rem); }
-      .edge, .hinge { height: .5rem; }
-      .ports { width: .5rem; }
-    }
-    @media (max-width: 22rem) {
-      .terminal { padding: .875rem .5rem; font-size: .8125rem; }
-      .terminal dl > div { padding-left: 2.625rem; }
-      .terminal .project-icon { width: 2rem; height: 2rem; top: calc(50% - 1rem); }
-    }
-    /* The directory sets the screen height even when a file is open. */
     .terminal, .output, #companies > div { position: relative; }
     #companies > div, .ready { opacity: var(--reveal, 1); }
     .typing .ready, .reading .ready { opacity: 1; }
@@ -531,12 +522,6 @@
     .company:active::after { background: #9fdab51a; }
     .reading #companies { visibility: hidden; }
     .reading .ls { display: none; }
-    @media (max-width: 23.75rem) {
-      .reading .list-line i, .typing .ready i { display: none; }
-    }
-    @media (max-width: 21.5rem) {
-      .line .user { display: none; }
-    }
     .cat { color: #f6f5f1; }
     .file {
       position: absolute;
@@ -559,34 +544,64 @@
     #file-text:focus { outline: 1px solid #9fdab5; outline-offset: 2px; }
     #file-text p { position: relative; margin: .875rem 0 0; padding-left: 2ch; }
     #file-text p::before { content: "-"; position: absolute; left: 0; color: #9fdab5; }
-    @media (max-width: 46rem) {
-      #file-text { font-size: .875rem; }
-    }
-    @media (max-width: 40rem) {
-      .list-line .user, .ready .user { display: none; }
+    @container (max-width: 41rem) {
+      .display { padding: .875rem .5rem .5rem; border-radius: .875rem .875rem .25rem .25rem; }
+      .display::before { top: .3125rem; }
+      .terminal { padding: .5rem 1rem; font-size: .875rem; line-height: 1.35; }
+      .output { margin: .3125rem 0; }
+      .terminal dl > div { grid-template-columns: 39% 1fr; gap: .5rem; }
+      .terminal dt { font-size: .9375rem; }
+      .terminal dd { font-size: .8125rem; }
+      .terminal .project-icon { width: 1.625rem; height: 1.625rem; margin-right: .5rem; }
+      .edge, .hinge { height: .5rem; }
+      .ports { width: .5rem; }
       .file-head { padding: 0 0 .25rem; }
       #file-name { font-size: 1rem; }
-      #file-name .project-icon { position: static; margin-right: .625rem; width: 2rem; height: 2rem; }
-      #back-to-projects { font-size: .8125rem; padding: 0; }
-      #file-text { font-size: .8125rem; line-height: 1.4; }
-      #file-text p { margin-top: .625rem; padding-left: 1.5ch; }
-      #companies dd { padding-right: .875rem; }
+      #back-to-projects { font-size: .8125rem; min-height: 2rem; }
+      #file-text { font-size: .875rem; line-height: 1.4; }
+      #file-text p { margin-top: .5rem; padding-left: 1.5ch; }
     }
-    @media (min-width: 34rem) and (max-height: 36rem) {
-      .output { margin: .25rem 0; }
-      .file-head { padding: 0 0 .125rem; }
-      #file-name { font-size: .9375rem; }
-      #file-name .project-icon { width: 1.5rem; height: 1.5rem; }
-      #back-to-projects { min-height: 1.75rem; font-size: .8125rem; }
-      #file-text { font-size: .8125rem; line-height: 1.25; }
-      #file-text p { margin-top: .1875rem; }
+    /* Keep all six projects within reach on a phone. */
+    @container (max-width: 31rem) {
+      .display { padding: .75rem .375rem .375rem; }
+      .display::before { top: .25rem; width: 4px; height: 4px; }
+      .terminal { padding: .375rem .625rem; font-size: .8125rem; }
+      .list-line .user, .ready .user { display: none; }
+      .terminal dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .875rem; }
+      .terminal dl > div { grid-template-columns: 1fr; }
+      .terminal dl > div:nth-child(2) { border-top: 0; }
+      .terminal dt { font-size: clamp(.8125rem, 3.8cqi, 1rem); }
+      .terminal .project-icon { width: 7cqi; height: 7cqi; margin-right: .375rem; }
+      .terminal dd { display: none; }
+      .company::after { font-size: 1rem; }
+      .reading .line, .reading .ready { display: none; }
+      .reading .output { margin: 0; }
+      .file-head { padding-bottom: .125rem; }
+      #file-name { font-size: .9rem; }
+      #file-text { font: .875rem/1.3 var(--sans); }
+      #file-text p { margin-top: .25rem; }
     }
-    @media (min-width: 34rem) and (max-height: 23rem) {
-      .typing .list-line { display: none; }
-      .terminal.typing .ready { display: block; }
-      .terminal.typing { display: flex; flex-direction: column; }
-      .typing .ready { order: -1; }
-      .typing .line { order: -2; }
+    @container (max-width: 24rem) {
+      /* The cat command doubles as the file heading on small screens. */
+      .reading .list-line { line-height: 2rem; border-bottom: 1px solid #ffffff24; }
+      .file-head { position: absolute; right: 0; bottom: 100%; padding: 0; border: 0; }
+      #file-name { display: none; }
+      #file-text { font-size: .8125rem; }
+    }
+    @container (max-width: 21rem) {
+      .terminal { padding-inline: .375rem; line-height: 1.25; }
+      .line .user, .reading .list-line i, .typing .ready i { display: none; }
+      .terminal dl { column-gap: .5rem; }
+      .terminal dt { font-size: .75rem; }
+      .output { margin: .125rem 0; }
+      .terminal.reading { padding-block: .125rem .25rem; }
+      .reading .list-line { line-height: 1.5rem; }
+      #back-to-projects { min-height: 1.5rem; }
+      #file-text { line-height: 1.2; }
+      #file-text p { margin-top: .125rem; padding-left: 1.25ch; }
+    }
+    @container (max-width: 18rem) {
+      .company:enabled::after { content: ""; }
     }
 
     /* The same contact panel sits below the terminal in the static layout. */
@@ -601,11 +616,10 @@
       display: grid;
       align-content: center;
       justify-items: center;
-      gap: 1.625rem;
+      gap: clamp(.625rem, 3vw, 1.625rem);
       margin: 3rem auto 0;
-      width: 86%;
-      min-height: 25rem;
-      padding: 1.5rem .5rem;
+      min-height: 0;
+      padding: .5rem;
       border: 1px solid #828383;
       border-radius: 1.1rem 1.1rem .45rem .45rem;
       background: linear-gradient(115deg, #e0dfdc, #cac9c6 32%, #d5d4d1 63%, #aeadaa);
@@ -688,27 +702,17 @@
     @media (prefers-reduced-motion: no-preference) {
       .social a { transition: transform .16s, box-shadow .16s; }
     }
-    @media (max-width: 40rem) {
-      #contact { width: 90%; min-height: 22rem; gap: 1.375rem; }
-      .penguin { width: 5rem; height: 5rem; }
-      .address { font-size: clamp(.875rem, 4.65vw, 1.125rem); }
-      .address a { padding: .625rem .5rem; }
+    @container (max-width: 31rem) {
+      .penguin { width: 17cqi; height: 17cqi; }
+      .address { font-size: clamp(.8125rem, 4.65cqi, 1.125rem); padding: .125rem; }
+      .address a { padding: .5rem; }
       #copy { width: 2.75rem; height: 2.75rem; }
-      #contact .social a { width: 3rem; justify-content: center; padding: 0; border-radius: .8rem; }
-      .social svg { width: 1.625rem; height: 1.625rem; }
+      #contact .social a { width: 2.75rem; justify-content: center; padding: 0; border-radius: .8rem; min-height: 2.75rem; }
+      .social svg { width: 1.5rem; height: 1.5rem; }
       .social span { display: none; }
     }
-    @media (max-height: 36rem) {
-      #contact { min-height: 13rem; padding: .75rem .375rem; gap: .75rem; scroll-margin-top: 5rem; }
-      .penguin { width: 3.125rem; height: 3.125rem; }
-      .address { font-size: 1rem; padding: 0; }
-      #copy { height: 2.75rem; }
-      #contact .social a { min-height: 2.75rem; }
-    }
-    @media (max-width: 19rem) {
-      .address { font-size: .8125rem; }
-      .address a { padding-left: .25rem; padding-right: .25rem; }
-      .social { gap: .625rem; }
+    @media (max-width: 40rem) {
+      #projects, #contact { scroll-margin-top: 5.75rem; }
     }
 
     /* Only pin the scene when the complete layout fits in the viewport. */
@@ -730,7 +734,7 @@
       background: var(--bg);
     }
     .pinned .stage > section { grid-area: 2 / 1; align-self: center; }
-    .pinned #projects { min-height: 0; padding: 0 0 2.5rem; margin-top: var(--extra); }
+    .pinned #projects { min-height: 0; padding: 0 0 3rem; margin-top: var(--extra); }
     .pinned .steps { grid-area: 3 / 1; margin-bottom: 0; padding-bottom: 0; }
     .pinned.end .profile-steps, .pinned:not(.end) .project-steps,
     .pinned.rear .project-steps, .pinned:not(.rear) .contact-steps { visibility: hidden; }
@@ -752,52 +756,27 @@
     @media (max-height: 36rem) {
       header { padding: .5rem 0; font-size: 1.65rem; }
       header p { font-size: .8125rem; }
-      #projects { scroll-margin-top: 4.5rem; }
+      #projects, #contact { scroll-margin-top: 4.5rem; }
       #cards button { scroll-margin-top: 5rem; }
     }
     @media (max-width: 44rem) and (max-height: 37rem) {
       .pinned header { padding-bottom: .625rem; }
       li { padding-top: .4375rem; padding-bottom: .4375rem; }
     }
-    @media (max-width: 33.99rem) and (max-height: 40rem) {
-      .terminal dl > div { min-height: 2.75rem; padding-block: .25rem; gap: 1px; }
-      .terminal dt { font-size: .875rem; line-height: 1.25; }
-      .terminal dd { font-size: .75rem; line-height: 1.2; }
-      #file-text { line-height: 1.3; }
-      #file-text p { margin-top: .3125rem; }
-    }
-
     @media (min-width: 34rem) and (max-height: 36rem) {
       #projects { padding: .5rem 0 1.625rem; }
       .jump { margin-top: 0; }
-      .laptop { width: 92%; max-width: 37rem; }
-      .display { padding: .875rem .5rem .5rem; }
-      .display::before { top: .3125rem; }
-      .terminal { padding: .5rem 1rem; font-size: .875rem; }
-      .terminal dl > div { grid-template-columns: 36% 1fr; padding: .25rem 0; gap: .5rem; }
-      .terminal dt { font-size: .875rem; }
-      .terminal dd { font-size: .8125rem; }
-      .terminal .project-icon { position: static; width: 1.625rem; height: 1.625rem; margin-right: .5rem; }
     }
-
     @media (min-width: 34rem) and (max-height: 23rem) {
       header { padding: .25rem 0; font-size: 1.5rem; }
       h1 { margin-bottom: 0; }
       header p { font-size: .75rem; line-height: 1.3; }
       #projects { scroll-margin-top: 3.25rem; padding: .25rem 0 1.25rem; }
       #contact { scroll-margin-top: 3.625rem; }
-      .display { padding-bottom: .3125rem; }
-      .terminal { padding-block: .25rem; line-height: 1.2; }
-      .terminal .ready { display: none; }
-      .terminal .project-icon { height: 1.5rem; width: 1.5rem; }
     }
     @media (min-width: 44rem) and (max-height: 42rem) {
       .pinned li { padding-top: .625rem; padding-bottom: .625rem; }
       .pinned li svg { width: 3.5rem; height: 3.5rem; }
-    }
-    @media (min-width: 40rem) and (min-height: 36.01rem) and (max-height: 42rem) {
-      .terminal { padding: .875rem 1.5rem; }
-      .terminal dl > div { padding: .375rem 0; }
     }
   </style>
   <noscript>
@@ -1447,7 +1426,7 @@
       projects.style.opacity = smooth(part(.1, .26));
       projects.style.transform = open === 1 ? '' : 'translateY(' + (-68 * (1 - open)) + '%)';
       projects.style.setProperty('--lid', (-128 * (1 - open)) + 'deg');
-      projects.style.setProperty('--deck', (52 + 35 * open + 6 * turn) + 'deg');
+      projects.style.setProperty('--deck', (52 + 34 * open + 8 * turn) + 'deg');
       turnLaptop(turn);
       drawCommand(command, part(.38, .56));
       listLine.style.setProperty('--reveal', part(.55, .58));

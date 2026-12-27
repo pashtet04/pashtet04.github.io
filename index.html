@@ -12,7 +12,6 @@
       --bg: #fcfcfb;
       --tile: #fff;
       --ink: #182224;
-      --muted: #556365;
       --line: #d9e0df;
       --accent: #187858;
     }
@@ -21,7 +20,6 @@
         --bg: #101415;
         --tile: #191f21;
         --ink: #edf4f1;
-        --muted: #b3c1c1;
         --line: #353f40;
         --accent: #7ed6a7;
       }
@@ -48,16 +46,6 @@
     h1 { font-size: inherit; text-indent: -2ch; font-weight: 600; margin: 0 0 .45rem; }
     h1::before { content: "$ "; color: var(--accent); }
     header p { margin: 0; font-size: clamp(.85rem, 2.5vw, 1rem); line-height: 1.6; }
-    h2 {
-      display: flex;
-      align-items: center;
-      margin: 0 0 1rem;
-      color: var(--muted);
-      font-size: .875rem;
-      font-weight: 500;
-    }
-    h2::after { content: ""; flex: 1; margin: 0 .8rem; height: 1px; background: var(--line); }
-    h2 span { order: 1; color: var(--accent); }
     ul {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -114,8 +102,7 @@
       <p>SRE / Platform Engineer</p>
     </header>
 
-    <section aria-labelledby="achievements">
-      <h2 id="achievements">Achievements unlocked <span aria-hidden="true">6/6</span></h2>
+    <section aria-label="Achievements">
       <ul role="list">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">

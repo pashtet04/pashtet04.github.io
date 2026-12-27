@@ -174,16 +174,15 @@
       background: var(--tile);
       border-bottom: 1px solid var(--line);
     }
-    #extras {
-      display: flex;
+    #ticker {
       flex: 1;
       min-width: 0;
-      gap: 0;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
     }
-    #extras::-webkit-scrollbar { display: none; }
+    #ticker::-webkit-scrollbar { display: none; }
+    #extras { display: flex; gap: 0; }
     #extras li {
       display: flex;
       justify-content: center;
@@ -248,7 +247,7 @@
 
     <section aria-label="Achievements">
       <ul id="cards" role="list">
-        <li title="From Linux servers to Kubernetes clusters running PostgreSQL, ClickHouse and Valkey.">
+        <li title="Ran PostgreSQL, ClickHouse and Valkey on Kubernetes. Set up backup sites to take traffic during outages.">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h1v6h1v2h1v2h1v4h1v2h-1v1h-2v1h-4v-1H9v1H5v-1H3v-1H2v-2h1v-4h1v-2h1v-2h1V4h1V2h2z"/>
             <path fill="#394962" d="M9 2h6v1h-5v1H8v2H7V4h1V3h1zM6 12h1v2H6v2H4v-2h1v-1h1z"/>
@@ -338,175 +337,164 @@
       </ul>
       <button type="button" id="show-more" aria-expanded="false" aria-controls="more" hidden></button>
       <div id="more" hidden>
-        <ul id="extras" role="list" aria-label="More achievements">
-          <li title="Cut infrastructure costs per successful GitLab CI test run on Kubernetes.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
-              <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
-              <path fill="#99f3d0" d="M3 4h18v1h-1v1H4v1H3v11H2V5h1z"/>
-              <path d="M3 7h18v11H3zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8z"/>
-              <path fill="#25374a" d="M4 8h16v1H5v8H4z"/>
-              <path fill="#6cf3ad" d="M6 9h2v1h1v1h1v1h1v1h-1v1H9v1H8v1H6v-1h1v-1h1v-1h1v-1H8v-1H7v-1H6zM11 15h5v1h-5z"/>
-              <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
-              <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
-            </svg>
-            <span>48% lower cost <br>per passing CI run</span>
-          </li>
-          <li title="GitLab CI/CD builds and tests changes. Argo CD handles GitOps deployments to Kubernetes.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#fb782d" d="M4 15h5v5H8v1H6v-1H5v2H3v1H1v-2h1v-2h2v-1H3v-2h1z"/>
-              <path fill="#ffd744" d="M5 16h3v3H7v1H6v-1H5v2H3v-2h2v-1H4v-1h1z"/>
-              <path fill="#fff6bf" d="M5 17h2v2H5z"/>
-              <path d="M1 11h1v-1h1V9h1V8h1V7h6v7H5v-1H1zM10 13h7v6h-1v1h-1v1h-1v1h-1v1h-2v-4h-1zM3 14h3v1h1v1h1v1h1v1h1v3H8v-1H7v-1H6v-1H5v-1H4v-1H3z"/>
-              <path fill="#ea4148" d="M2 11h1v-1h1V9h1V8h4v4H2zM12 15h4v4h-1v1h-1v1h-1v1h-1z"/>
-              <path fill="#ff8566" d="M5 8h3v1H5zM4 9h1v1H4zM12 19h1v2h-1z"/>
-              <path d="M17 1h6v6h-1v3h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-1H6v-1H5v-2H4v-2h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h2V2h3z"/>
-              <path fill="#8aa2bf" d="M17 2h5v5h-1v3h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H8v-1H7v-1H6v-2h1v-2h1V9h1V8h1V7h1V6h1V5h1V4h2V3h2z"/>
-              <path fill="#e9f4ff" d="M17 2h5v4h-1v2h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-2v1H9v-1H8v-1H7v-1H6v-2h1v-2h1V9h1V8h1V7h1V6h1V5h1V4h2V3h2z"/>
-              <path fill="#fff" d="M13 4h3v1h-3v1h-1v1h-1v1h-1v1H9v1H8V9h1V8h1V7h1V6h1V5h1z"/>
-              <path fill="#e83643" d="M17 2h5v5h-1v1h-1V7h-1V6h-1V5h-1V4h-1V3h1z"/>
-              <path fill="#ff8a71" d="M17 2h4v1h-3v1h-1z"/>
-              <path d="M12 6h5v1h1v5h-1v1h-5v-1h-1V7h1z"/>
-              <path fill="#368ae2" d="M13 7h3v1h1v3h-1v1h-3v-1h-1V8h1z"/>
-              <path fill="#6ddcff" d="M13 7h3v2h-1v1h-1v1h-2V8h1z"/>
-              <path fill="#fff" d="M13 8h2v1h-1v1h-1z"/>
-            </svg>
-            <span>Built a continuous <br>delivery platform</span>
-          </li>
-          <li title="Spread clusters across zones and set up alternate sites to take traffic during outages.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 1h2v1h2v1h3v1h4v9h-1v2h-1v2h-2v2h-2v2h-2v1h-1v1h-2v-1H10v-1H8v-2H6v-2H4v-2H3v-2H2V4h4V3h3V2h2z"/>
-              <path fill="#8262ca" d="M11 2h2v1h2v1h3v1h3v8h-1v2h-1v2h-2v2h-2v1h-2v1h-2v-1H9v-1H7v-2H5v-2H4v-2H3V5h3V4h3V3h2z"/>
-              <path fill="#d6b9ff" d="M11 2h2v1h2v1h3v1h3v1h-4V5h-3V4h-3v1H9v1H7v1H5v5H4v1H3V5h3V4h3V3h2z"/>
-              <path fill="#483288" d="M11 4h2v1h2v1h2v1h2v6h-1v2h-2v2h-2v1h-1v1h-2v-1h-1v-1H8v-2H6v-2H5V7h2V6h2V5h2z"/>
-              <path fill="#6747b4" d="M11 5h1v13h-1v-1H9v-2H7v-2H6V8h2V7h2V6h1z"/>
-              <path d="M15 8h2v3h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-3h2v1h1v1h2v-1h1v-1h1V9h1z"/>
-              <path fill="#c3ffdf" d="M15 8h2v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-2h2v1h1v1h2v-1h1v-1h1V9h1z"/>
-              <path fill="#fff" d="M11 2h2v1h-2zM3 5h3v1H4v2H3zM7 10h2v1H7zM15 8h2v1h-2z"/>
-            </svg>
-            <span>Built standby sites <br>for production</span>
-          </li>
-          <li title="Built the Kubernetes infrastructure for document ingestion, embeddings and vector search.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 13h3v2h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-1h-1v-2h-2v-2h2z"/>
-              <path fill="#f27b3c" d="M17 16h1v1h2v1h1v1h1v2h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1z"/>
-              <path fill="#ffcc6b" d="M17 16h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1z"/>
-              <path d="M7 1h6v1h2v1h2v2h1v2h1v6h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z"/>
-              <path fill="#63839c" d="M7 2h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-2H2V7h1V5h1V4h1V3h2z"/>
-              <path fill="#bad5e5" d="M7 2h6v1h2v1h-2v1H7v2H5v6H3V7h1V5h1V4h2z"/>
-              <path d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2z"/>
-              <path fill="#8ecdec" d="M7 5h6v1h1v1h1v6h-1v1h-1v1H7v-1H6v-1H5V7h1V6h1z"/>
-              <path fill="#dbf6fe" d="M7 5h5v1h1v5h-1v2h-2v1H7v-1H5V7h1V6h1z"/>
-              <path fill="#fff" d="M7 6h2v1H7v2H6V7h1z"/>
-              <path fill="#c53942" d="M9 6h2v5H9zM9 12h2v2H9z"/>
-              <path fill="#fe7465" d="M9 6h1v4H9zM9 12h1v1H9z"/>
-            </svg>
-            <span>Took AI search <br>to production</span>
-          </li>
-          <li title="Services used workload identity, JWTs or AppRole to fetch secrets from Vault and OpenBao.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 1h6v1h2v2h1v2h1v6h-5V6h-1V5h-2v1h-1v6H5V6h1V4h1V2h2z"/>
-              <path fill="#7591b3" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
-              <path fill="#c5eaff" d="M9 2h6v1h1v1h-2V3h-4v1H9v1H8v2H7v3H6V6h1V4h1V3h1zM15 6h1v3h-1z"/>
-              <path fill="#fff" d="M9 2h4v1H9zM7 4h1v2H7z"/>
-              <path d="M5 9h14v1h1v1h1v10h-1v1h-1v1H5v-1H4v-1H3V11h1v-1h1z"/>
-              <path fill="#d36a21" d="M5 10h14v1h1v10h-1v1H5v-1H4V11h1z"/>
-              <path fill="#ffb52e" d="M5 10h14v10H5v-1H4v-8h1z"/>
-              <path fill="#ffdf66" d="M5 10h14v1H6v1H5v7H4v-8h1zM6 13h1v4H6zM15 20h3v1h-3z"/>
-              <path fill="#fff7bc" d="M5 10h5v1H5zM4 11h1v2H4z"/>
-              <path fill="#ffe780" d="M10 14h4v1h1v3h-1v2h-4v-2H9v-3h1z"/>
-              <path d="M10 13h4v1h1v2h-1v1h-1v2h-2v-2h-1v-1H9v-2h1z"/>
-              <path fill="#415374" d="M10 14h2v1h-2z"/>
-            </svg>
-            <span>Centralized access <br>to secrets</span>
-          </li>
-          <li title="Keycloak handled single sign-on. Kubernetes RBAC limited each team to the resources it needed.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 4h18v1h1v1h1v13h-1v1h-1v1H3v-1H2v-1H1V6h1V5h1z"/>
-              <path fill="#7e9ed0" d="M3 5h18v1h1v13h-1v1H3v-1H2V6h1z"/>
-              <path fill="#d7eeff" d="M2 8h19v11H3v-1H2z"/>
-              <path fill="#f6fbff" d="M2 9h18v1H3v8H2z"/>
-              <path fill="#4975c8" d="M3 5h18v1h1v3H2V6h1z"/>
-              <path fill="#7ccaff" d="M3 5h17v1H3v2H2V6h1z"/>
-              <path d="M9 1h6v1h1v5h-1v1H9V7H8V2h1z"/>
-              <path fill="#7991ae" d="M9 2h6v5H9z"/>
-              <path fill="#e1f5ff" d="M9 2h5v1h-4v3H9zM11 5h2v1h-2z"/>
-              <path d="M6 10h3v1h1v3H9v1h1v1h1v2H4v-2h1v-1h1v-1H5v-3h1z"/>
-              <path fill="#ffb583" d="M6 12h3v2H6z"/>
-              <path fill="#5873db" d="M6 16h3v1H6z"/>
-              <path fill="#517295" d="M12 11h7v1h-7zM12 13h4v1h-4z"/>
-              <path d="M17 14h5v1h1v6h-1v1h-2v1h-3v-1h-2v-1h-1v-5h1v-1h2z"/>
-              <path fill="#169663" d="M17 15h5v6h-2v1h-3v-1h-2v-5h2z"/>
-              <path fill="#42ce90" d="M17 15h4v4h-1v1h-5v-4h2z"/>
-              <path fill="#fff" d="M20 16h2v1h-1v1h-1v1h-1v1h-2v-1h-1v-2h1v1h2v-1h1z"/>
-            </svg>
-            <span>One login for <br>internal tools</span>
-          </li>
-          <li title="Built the network and routing for live calls using OpenSIPS, RTPengine and private links.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 2h8v1h2v1h2v2h1v2h1v4h1v6h-1v1h-3v-1h-1v-6h1V8h-1V7h-1V6h-2V5H9v1H7v1H6v1H5v4H4v5H2V8h1V6h1V4h2V3h2z"/>
-              <path fill="#547299" d="M8 3h8v1h2v1h1v1h1v2h1v5h-1V8h-1V7h-1V6h-1V5h-2V4H9v1H7v1H6v1H5v1H4v4H3V8h1V6h1V5h1V4h2z"/>
-              <path fill="#c9e6ff" d="M8 3h7v1H8zM6 4h2v1H6zM4 6h1v2H4zM3 8h1v3H3z"/>
-              <path d="M3 10h4v1h1v8H7v1H3v-1H2v-1H1v-6h1v-1h1zM17 10h4v1h1v1h1v6h-1v1h-1v1h-1v1h-1v1h-5v1H9v-4h5v1h4v-1h-2v-8h1z"/>
-              <path fill="#df6636" d="M3 11h3v8H3v-1H2v-6h1zM18 11h3v1h1v6h-1v1h-3z"/>
-              <path fill="#ffac49" d="M3 11h2v7H3v-1H2v-5h1zM18 11h2v1h1v5h-1v1h-2z"/>
-              <path fill="#ffe298" d="M3 11h2v1H3v3H2v-3h1zM18 11h2v1h-1v3h-1z"/>
-              <path fill="#8aafcc" d="M6 11h1v8H6zM17 11h1v7h-1zM18 19h2v1h-1v1h-5v-1h4z"/>
-              <path fill="#5dd39f" d="M10 20h3v2h-3zM10 11h1v4h-1zM12 9h1v8h-1zM14 12h1v2h-1z"/>
-            </svg>
-            <span>Brought voice calls <br>to Kubernetes</span>
-          </li>
-          <li title="Teams ran Kubeflow pipelines on a shared GPU cluster with separate workspaces and access controls.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M1 2h6v3H4v3H1zM17 2h6v6h-3V5h-3zM1 16h3v3h3v3H1zM20 16h3v6h-6v-3h3z"/>
-              <path fill="#38ddac" d="M2 3h4v1H3v3H2zM18 3h4v4h-1V4h-3zM2 17h1v3h3v1H2zM21 17h1v4h-4v-1h3z"/>
-              <path d="M10 3h4v1h2v1h2v1h2v12h-2v1h-2v1h-2v1h-4v-1H8v-1H6v-1H4V6h2V5h2V4h2z"/>
-              <path fill="#9881e8" d="M10 4h4v1h2v1h2v1h-2v1h-2v1h-4V8H8V7H6V6h2V5h2z"/>
-              <path fill="#d7c7ff" d="M10 4h3v1h-3v1H8v1H6V6h2V5h2zM8 7h2V6h2V5h2v1h-2v1h-2v1H8z"/>
-              <path fill="#7761cf" d="M5 8h2v1h2v1h2v10h-1v-1H8v-1H6v-1H5z"/>
-              <path fill="#503ca1" d="M13 10h2V9h2V8h2v9h-1v1h-2v1h-2v1h-1z"/>
-              <path fill="#b49cff" d="M5 8h1v8H5zM8 9h2v3H8zM10 16h1v3h-1z"/>
-              <path d="M1 12h22v3H1z"/>
-              <path fill="#53f6b4" d="M2 13h20v1H2z"/>
-              <path fill="#e0ffef" d="M6 13h9v1H6zM19 13h2v1h-2z"/>
-            </svg>
-            <span>Built a shared <br>ML platform</span>
-          </li>
-          <li title="Verified OpenBao recovery from isolated Raft snapshots with Google Cloud KMS for auto-unseal.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 2h15v1h1v1h1v14h-1v2h-1v1h-3v-2H7v2H4v-1H3v-1H2v-1H1V4h1V3h1z"/>
-              <path fill="#426088" d="M3 3h15v1h1v13h-1v1H3v-1H2V4h1z"/>
-              <path fill="#9cbad1" d="M3 3h14v1h1v12H3v-1H2V4h1z"/>
-              <path fill="#e0f5ff" d="M3 3h14v1H3v10H2V4h1z"/>
-              <path d="M4 5h13v11H4z"/>
-              <path fill="#617c9c" d="M5 6h11v9H5z"/>
-              <path fill="#bcdff5" d="M3 7h2v2H3zM3 12h2v2H3zM14 9h1v3h-1z"/>
-              <path d="M8 7h3v1h1v1h1v3h-1v1h-1v1H8v-1H7v-1H6V9h1V8h1z"/>
-              <path fill="#ffc348" d="M8 8h3v1h1v3h-1v1H8v-1H7V9h1z"/>
-              <path d="M9 9h1v2H9zM14 11h2v2h4v1h2v2h1v4h-1v1h-1v1h-2v1h-7v-4h6v-1h-2v2h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
-              <path fill="#17a475" d="M15 12v2h5v1h1v1h1v4h-2v1h-1v1h-6v-2h6v-3h-4v2h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
-              <path fill="#76f6b2" d="M15 13v1h5v1h1v2h-1v-1h-6v1h-1v-2h1v-1h1zM13 20h5v1h-5z"/>
-            </svg>
-            <span>Recovered secrets <br>from backups</span>
-          </li>
-          <li title="Automated IPsec gateways, routes and firewall rules with Terraform.">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 6h14v12H5z" fill="none" stroke="#182338" stroke-width="2"/>
-              <path fill="#50c99b" d="M13 5h2v1h-2zM16 5h3v1h-3zM18 7h1v2h-1zM4 14h1v2H4zM5 17h2v1H5zM8 17h2v1H8z"/>
-              <path d="M2 2h9v1h1v8H8v1h2v1H3v-1h2v-1H1V3h1zM13 12h9v1h1v8h-4v1h2v1h-7v-1h2v-1h-4v-8h1z"/>
-              <path fill="#3984cc" d="M2 3h9v6H2zM13 13h9v6h-9z"/>
-              <path fill="#76d8ff" d="M2 3h8v1H9v1H8v1H7v1H6v1H2zM13 13h8v1h-1v1h-1v1h-1v1h-1v1h-4z"/>
-              <path fill="#e0faff" d="M2 3h6v1H3v3H2zM19 13h2v1h-2z"/>
-              <path fill="#a2bad3" d="M2 9h9v1H2zM13 19h9v1h-9z"/>
-              <path d="M10 6h4v1h1v1h1v2h1v7H7v-7h1V8h1V7h1z"/>
-              <path fill="#eef6ff" d="M10 7h4v1h1v2h-1V8h-4v2H9V8h1z"/>
-              <path fill="#f59428" d="M8 11h8v5H8z"/>
-              <path fill="#ffd85a" d="M8 11h7v4H8z"/>
-              <path d="M11 12h2v3h-2z"/>
-            </svg>
-            <span>Linked private <br>sites to the cloud</span>
-          </li>
-        </ul>
+        <div id="ticker">
+          <ul id="extras" role="list" aria-label="More achievements">
+            <li title="Cut infrastructure costs per successful GitLab CI test run on Kubernetes.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3h18v1h1v1h1v14h-1v1h-1v1H3v-1H2v-1H1V5h1V4h1z"/>
+                <path fill="#56b19b" d="M3 4h18v1h1v13h-1v2H3v-1H2V5h1z"/>
+                <path fill="#99f3d0" d="M3 4h18v1h-1v1H4v1H3v11H2V5h1z"/>
+                <path d="M3 7h18v11H3zM4 5h1v1H4zM6 5h1v1H6zM8 5h1v1H8z"/>
+                <path fill="#25374a" d="M4 8h16v1H5v8H4z"/>
+                <path fill="#6cf3ad" d="M6 9h2v1h1v1h1v1h1v1h-1v1H9v1H8v1H6v-1h1v-1h1v-1h1v-1H8v-1H7v-1H6zM11 15h5v1h-5z"/>
+                <path fill="#ffcd43" d="M19 11h3v1h-1v2h2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v-2h1v-2h-2v-1h1v-2h1v-1h1z"/>
+                <path fill="#fff490" d="M19 11h2v1h-1v1h-1v2h-2v-1h1v-2h1z"/>
+              </svg>
+              <span>48% lower cost <br>per passing CI run</span>
+            </li>
+            <li title="GitLab CI/CD builds and tests changes. Argo CD handles GitOps deployments to Kubernetes.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#fb782d" d="M4 15h5v5H8v1H6v-1H5v2H3v1H1v-2h1v-2h2v-1H3v-2h1z"/>
+                <path fill="#ffd744" d="M5 16h3v3H7v1H6v-1H5v2H3v-2h2v-1H4v-1h1z"/>
+                <path fill="#fff6bf" d="M5 17h2v2H5z"/>
+                <path d="M1 11h1v-1h1V9h1V8h1V7h6v7H5v-1H1zM10 13h7v6h-1v1h-1v1h-1v1h-1v1h-2v-4h-1zM3 14h3v1h1v1h1v1h1v1h1v3H8v-1H7v-1H6v-1H5v-1H4v-1H3z"/>
+                <path fill="#ea4148" d="M2 11h1v-1h1V9h1V8h4v4H2zM12 15h4v4h-1v1h-1v1h-1v1h-1z"/>
+                <path fill="#ff8566" d="M5 8h3v1H5zM4 9h1v1H4zM12 19h1v2h-1z"/>
+                <path d="M17 1h6v6h-1v3h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1H9v-1H8v-1H7v-1H6v-1H5v-2H4v-2h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h2V2h3z"/>
+                <path fill="#8aa2bf" d="M17 2h5v5h-1v3h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1H9v-1H8v-1H7v-1H6v-2h1v-2h1V9h1V8h1V7h1V6h1V5h1V4h2V3h2z"/>
+                <path fill="#e9f4ff" d="M17 2h5v4h-1v2h-1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-2v1h-2v1H9v-1H8v-1H7v-1H6v-2h1v-2h1V9h1V8h1V7h1V6h1V5h1V4h2V3h2z"/>
+                <path fill="#fff" d="M13 4h3v1h-3v1h-1v1h-1v1h-1v1H9v1H8V9h1V8h1V7h1V6h1V5h1z"/>
+                <path fill="#e83643" d="M17 2h5v5h-1v1h-1V7h-1V6h-1V5h-1V4h-1V3h1z"/>
+                <path fill="#ff8a71" d="M17 2h4v1h-3v1h-1z"/>
+                <path d="M12 6h5v1h1v5h-1v1h-5v-1h-1V7h1z"/>
+                <path fill="#368ae2" d="M13 7h3v1h1v3h-1v1h-3v-1h-1V8h1z"/>
+                <path fill="#6ddcff" d="M13 7h3v2h-1v1h-1v1h-2V8h1z"/>
+                <path fill="#fff" d="M13 8h2v1h-1v1h-1z"/>
+              </svg>
+              <span>Built a continuous <br>delivery platform</span>
+            </li>
+            <li title="Built the Kubernetes infrastructure for document ingestion, embeddings and vector search.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 13h3v2h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-3v-1h-1v-1h-1v-1h-1v-1h-1v-2h-2v-2h2z"/>
+                <path fill="#f27b3c" d="M17 16h1v1h2v1h1v1h1v2h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1z"/>
+                <path fill="#ffcc6b" d="M17 16h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1z"/>
+                <path d="M7 1h6v1h2v1h2v2h1v2h1v6h-1v2h-1v2h-2v1h-2v1H7v-1H5v-1H3v-2H2v-2H1V7h1V5h1V3h2V2h2z"/>
+                <path fill="#63839c" d="M7 2h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-2H2V7h1V5h1V4h1V3h2z"/>
+                <path fill="#bad5e5" d="M7 2h6v1h2v1h-2v1H7v2H5v6H3V7h1V5h1V4h2z"/>
+                <path d="M7 4h6v1h2v2h1v6h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2z"/>
+                <path fill="#8ecdec" d="M7 5h6v1h1v1h1v6h-1v1h-1v1H7v-1H6v-1H5V7h1V6h1z"/>
+                <path fill="#dbf6fe" d="M7 5h5v1h1v5h-1v2h-2v1H7v-1H5V7h1V6h1z"/>
+                <path fill="#fff" d="M7 6h2v1H7v2H6V7h1z"/>
+                <path fill="#c53942" d="M9 6h2v5H9zM9 12h2v2H9z"/>
+                <path fill="#fe7465" d="M9 6h1v4H9zM9 12h1v1H9z"/>
+              </svg>
+              <span>Took AI search <br>to production</span>
+            </li>
+            <li title="Services used workload identity, JWTs or AppRole to fetch secrets from Vault and OpenBao.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 1h6v1h2v2h1v2h1v6h-5V6h-1V5h-2v1h-1v6H5V6h1V4h1V2h2z"/>
+                <path fill="#7591b3" d="M9 2h6v1h2v3h1v5h-3V6h-1V4h-4v1H9v1H8v5H6V6h1V4h1V3h1z"/>
+                <path fill="#c5eaff" d="M9 2h6v1h1v1h-2V3h-4v1H9v1H8v2H7v3H6V6h1V4h1V3h1zM15 6h1v3h-1z"/>
+                <path fill="#fff" d="M9 2h4v1H9zM7 4h1v2H7z"/>
+                <path d="M5 9h14v1h1v1h1v10h-1v1h-1v1H5v-1H4v-1H3V11h1v-1h1z"/>
+                <path fill="#d36a21" d="M5 10h14v1h1v10h-1v1H5v-1H4V11h1z"/>
+                <path fill="#ffb52e" d="M5 10h14v10H5v-1H4v-8h1z"/>
+                <path fill="#ffdf66" d="M5 10h14v1H6v1H5v7H4v-8h1zM6 13h1v4H6zM15 20h3v1h-3z"/>
+                <path fill="#fff7bc" d="M5 10h5v1H5zM4 11h1v2H4z"/>
+                <path fill="#ffe780" d="M10 14h4v1h1v3h-1v2h-4v-2H9v-3h1z"/>
+                <path d="M10 13h4v1h1v2h-1v1h-1v2h-2v-2h-1v-1H9v-2h1z"/>
+                <path fill="#415374" d="M10 14h2v1h-2z"/>
+              </svg>
+              <span>Centralized access <br>to secrets</span>
+            </li>
+            <li title="Keycloak handled single sign-on. Kubernetes RBAC limited each team to the resources it needed.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 4h18v1h1v1h1v13h-1v1h-1v1H3v-1H2v-1H1V6h1V5h1z"/>
+                <path fill="#7e9ed0" d="M3 5h18v1h1v13h-1v1H3v-1H2V6h1z"/>
+                <path fill="#d7eeff" d="M2 8h19v11H3v-1H2z"/>
+                <path fill="#f6fbff" d="M2 9h18v1H3v8H2z"/>
+                <path fill="#4975c8" d="M3 5h18v1h1v3H2V6h1z"/>
+                <path fill="#7ccaff" d="M3 5h17v1H3v2H2V6h1z"/>
+                <path d="M9 1h6v1h1v5h-1v1H9V7H8V2h1z"/>
+                <path fill="#7991ae" d="M9 2h6v5H9z"/>
+                <path fill="#e1f5ff" d="M9 2h5v1h-4v3H9zM11 5h2v1h-2z"/>
+                <path d="M6 10h3v1h1v3H9v1h1v1h1v2H4v-2h1v-1h1v-1H5v-3h1z"/>
+                <path fill="#ffb583" d="M6 12h3v2H6z"/>
+                <path fill="#5873db" d="M6 16h3v1H6z"/>
+                <path fill="#517295" d="M12 11h7v1h-7zM12 13h4v1h-4z"/>
+                <path d="M17 14h5v1h1v6h-1v1h-2v1h-3v-1h-2v-1h-1v-5h1v-1h2z"/>
+                <path fill="#169663" d="M17 15h5v6h-2v1h-3v-1h-2v-5h2z"/>
+                <path fill="#42ce90" d="M17 15h4v4h-1v1h-5v-4h2z"/>
+                <path fill="#fff" d="M20 16h2v1h-1v1h-1v1h-1v1h-2v-1h-1v-2h1v1h2v-1h1z"/>
+              </svg>
+              <span>One login for <br>internal tools</span>
+            </li>
+            <li title="Built the network and routing for live calls using OpenSIPS, RTPengine and private links.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 2h8v1h2v1h2v2h1v2h1v4h1v6h-1v1h-3v-1h-1v-6h1V8h-1V7h-1V6h-2V5H9v1H7v1H6v1H5v4H4v5H2V8h1V6h1V4h2V3h2z"/>
+                <path fill="#547299" d="M8 3h8v1h2v1h1v1h1v2h1v5h-1V8h-1V7h-1V6h-1V5h-2V4H9v1H7v1H6v1H5v1H4v4H3V8h1V6h1V5h1V4h2z"/>
+                <path fill="#c9e6ff" d="M8 3h7v1H8zM6 4h2v1H6zM4 6h1v2H4zM3 8h1v3H3z"/>
+                <path d="M3 10h4v1h1v8H7v1H3v-1H2v-1H1v-6h1v-1h1zM17 10h4v1h1v1h1v6h-1v1h-1v1h-1v1h-1v1h-5v1H9v-4h5v1h4v-1h-2v-8h1z"/>
+                <path fill="#df6636" d="M3 11h3v8H3v-1H2v-6h1zM18 11h3v1h1v6h-1v1h-3z"/>
+                <path fill="#ffac49" d="M3 11h2v7H3v-1H2v-5h1zM18 11h2v1h1v5h-1v1h-2z"/>
+                <path fill="#ffe298" d="M3 11h2v1H3v3H2v-3h1zM18 11h2v1h-1v3h-1z"/>
+                <path fill="#8aafcc" d="M6 11h1v8H6zM17 11h1v7h-1zM18 19h2v1h-1v1h-5v-1h4z"/>
+                <path fill="#5dd39f" d="M10 20h3v2h-3zM10 11h1v4h-1zM12 9h1v8h-1zM14 12h1v2h-1z"/>
+              </svg>
+              <span>Brought voice calls <br>to Kubernetes</span>
+            </li>
+            <li title="Teams ran Kubeflow pipelines on a shared GPU cluster with separate workspaces and access controls.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1 2h6v3H4v3H1zM17 2h6v6h-3V5h-3zM1 16h3v3h3v3H1zM20 16h3v6h-6v-3h3z"/>
+                <path fill="#38ddac" d="M2 3h4v1H3v3H2zM18 3h4v4h-1V4h-3zM2 17h1v3h3v1H2zM21 17h1v4h-4v-1h3z"/>
+                <path d="M10 3h4v1h2v1h2v1h2v12h-2v1h-2v1h-2v1h-4v-1H8v-1H6v-1H4V6h2V5h2V4h2z"/>
+                <path fill="#9881e8" d="M10 4h4v1h2v1h2v1h-2v1h-2v1h-4V8H8V7H6V6h2V5h2z"/>
+                <path fill="#d7c7ff" d="M10 4h3v1h-3v1H8v1H6V6h2V5h2zM8 7h2V6h2V5h2v1h-2v1h-2v1H8z"/>
+                <path fill="#7761cf" d="M5 8h2v1h2v1h2v10h-1v-1H8v-1H6v-1H5z"/>
+                <path fill="#503ca1" d="M13 10h2V9h2V8h2v9h-1v1h-2v1h-2v1h-1z"/>
+                <path fill="#b49cff" d="M5 8h1v8H5zM8 9h2v3H8zM10 16h1v3h-1z"/>
+                <path d="M1 12h22v3H1z"/>
+                <path fill="#53f6b4" d="M2 13h20v1H2z"/>
+                <path fill="#e0ffef" d="M6 13h9v1H6zM19 13h2v1h-2z"/>
+              </svg>
+              <span>Built a shared <br>ML platform</span>
+            </li>
+            <li title="Verified OpenBao recovery from isolated Raft snapshots with Google Cloud KMS for auto-unseal.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 2h15v1h1v1h1v14h-1v2h-1v1h-3v-2H7v2H4v-1H3v-1H2v-1H1V4h1V3h1z"/>
+                <path fill="#426088" d="M3 3h15v1h1v13h-1v1H3v-1H2V4h1z"/>
+                <path fill="#9cbad1" d="M3 3h14v1h1v12H3v-1H2V4h1z"/>
+                <path fill="#e0f5ff" d="M3 3h14v1H3v10H2V4h1z"/>
+                <path d="M4 5h13v11H4z"/>
+                <path fill="#617c9c" d="M5 6h11v9H5z"/>
+                <path fill="#bcdff5" d="M3 7h2v2H3zM3 12h2v2H3zM14 9h1v3h-1z"/>
+                <path d="M8 7h3v1h1v1h1v3h-1v1h-1v1H8v-1H7v-1H6V9h1V8h1z"/>
+                <path fill="#ffc348" d="M8 8h3v1h1v3h-1v1H8v-1H7V9h1z"/>
+                <path d="M9 9h1v2H9zM14 11h2v2h4v1h2v2h1v4h-1v1h-1v1h-2v1h-7v-4h6v-1h-2v2h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
+                <path fill="#17a475" d="M15 12v2h5v1h1v1h1v4h-2v1h-1v1h-6v-2h6v-3h-4v2h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/>
+                <path fill="#76f6b2" d="M15 13v1h5v1h1v2h-1v-1h-6v1h-1v-2h1v-1h1zM13 20h5v1h-5z"/>
+              </svg>
+              <span>Recovered secrets <br>from backups</span>
+            </li>
+            <li title="Automated IPsec gateways, routes and firewall rules with Terraform.">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 6h14v12H5z" fill="none" stroke="#182338" stroke-width="2"/>
+                <path fill="#50c99b" d="M13 5h2v1h-2zM16 5h3v1h-3zM18 7h1v2h-1zM4 14h1v2H4zM5 17h2v1H5zM8 17h2v1H8z"/>
+                <path d="M2 2h9v1h1v8H8v1h2v1H3v-1h2v-1H1V3h1zM13 12h9v1h1v8h-4v1h2v1h-7v-1h2v-1h-4v-8h1z"/>
+                <path fill="#3984cc" d="M2 3h9v6H2zM13 13h9v6h-9z"/>
+                <path fill="#76d8ff" d="M2 3h8v1H9v1H8v1H7v1H6v1H2zM13 13h8v1h-1v1h-1v1h-1v1h-1v1h-4z"/>
+                <path fill="#e0faff" d="M2 3h6v1H3v3H2zM19 13h2v1h-2z"/>
+                <path fill="#a2bad3" d="M2 9h9v1H2zM13 19h9v1h-9z"/>
+                <path d="M10 6h4v1h1v1h1v2h1v7H7v-7h1V8h1V7h1z"/>
+                <path fill="#eef6ff" d="M10 7h4v1h1v2h-1V8h-4v2H9V8h1z"/>
+                <path fill="#f59428" d="M8 11h8v5H8z"/>
+                <path fill="#ffd85a" d="M8 11h7v4H8z"/>
+                <path d="M11 12h2v3h-2z"/>
+              </svg>
+              <span>Linked private <br>sites to the cloud</span>
+            </li>
+          </ul>
+        </div>
         <div class="controls">
           <button type="button" id="prev" aria-label="Previous achievement"></button>
           <button type="button" id="pause" aria-label="Pause scrolling"></button>
@@ -519,19 +507,21 @@
     const grid = document.getElementById('cards');
     const more = document.getElementById('more');
     const toggle = document.getElementById('show-more');
+    const ticker = document.getElementById('ticker');
     const extras = document.getElementById('extras');
     const pause = document.getElementById('pause');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const pixelsPerSecond = 20;
     let paused = reducedMotion.matches;
-    let timer, active, tapped;
-    let direction = 1;
+    let backwards = false;
+    let motion, active, tapped;
 
     function placeTip() {
       if (!active) return;
       const tip = active.querySelector('[role="tooltip"]');
       const box = active.getBoundingClientRect();
       const width = document.documentElement.clientWidth;
-      const end = active.parentElement === extras ? extras.clientWidth : width;
+      const end = active.parentElement === extras ? ticker.clientWidth : width;
       if (box.right <= 0 || box.left >= end || box.bottom <= 0 || box.top >= innerHeight) {
         setActive(null);
         return;
@@ -557,12 +547,15 @@
         active.querySelector('[role="tooltip"]').hidden = true;
       }
       active = card;
+      syncScroll();
       if (active) {
+        if (active.parentElement === extras && active.contains(document.activeElement)) {
+          active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
         active.classList.add('open');
         active.querySelector('[role="tooltip"]').hidden = false;
         placeTip();
       }
-      syncScroll();
     }
 
     // Keep native titles as the fallback when JavaScript is disabled.
@@ -597,19 +590,35 @@
       tapped = e.pointerType === 'touch' ? active : null;
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setActive(null); });
-    window.addEventListener('resize', placeTip);
+    window.addEventListener('resize', () => { syncScroll(); placeTip(); });
     window.addEventListener('scroll', placeTip, { passive: true });
-    extras.addEventListener('scroll', placeTip, { passive: true });
+    ticker.addEventListener('scroll', placeTip, { passive: true });
 
-    // Move one pixel per tick. No cloned cards or duplicate tab stops.
+    // Use subpixel motion for playback and native scrolling for interaction.
     function syncScroll() {
-      clearInterval(timer);
-      if (more.hidden || document.hidden || paused || active) return;
-      timer = setInterval(() => {
-        if (extras.scrollLeft >= extras.scrollWidth - extras.clientWidth - 1) direction = -1;
-        if (extras.scrollLeft <= 0) direction = 1;
-        extras.scrollLeft += direction;
-      }, 66);
+      if (motion) {
+        const offset = ticker.getBoundingClientRect().left - extras.getBoundingClientRect().left;
+        backwards = motion.effect.getComputedTiming().currentIteration % 2 === 1;
+        motion.cancel();
+        motion = null;
+        ticker.scrollLeft = Math.round(offset);
+      }
+      if (more.hidden || document.hidden || paused || active || !extras.animate) return;
+
+      const distance = extras.scrollWidth - ticker.clientWidth;
+      if (distance <= 0) return;
+      const offset = ticker.scrollLeft;
+      ticker.scrollLeft = 0;
+      motion = extras.animate([
+        { transform: 'translate3d(0, 0, 0)' },
+        { transform: `translate3d(-${distance}px, 0, 0)` }
+      ], {
+        duration: distance * 1000 / pixelsPerSecond,
+        easing: 'linear',
+        iterations: Infinity,
+        direction: 'alternate'
+      });
+      motion.currentTime = (backwards ? 2 * distance - offset : offset) * 1000 / pixelsPerSecond;
     }
 
     function setPaused(value) {
@@ -623,12 +632,12 @@
       setPaused(true);
       const width = extras.firstElementChild.getBoundingClientRect().width;
       // Account for browsers that round scrollLeft to whole pixels.
-      const index = (extras.scrollLeft + by) / width;
+      const index = (ticker.scrollLeft + by) / width;
       const target = by > 0 ? Math.floor(index) + 1 : Math.ceil(index) - 1;
-      const end = extras.scrollWidth - extras.clientWidth;
-      if (by > 0 && extras.scrollLeft >= end - 1) extras.scrollLeft = 0;
-      else if (by < 0 && extras.scrollLeft <= 1) extras.scrollLeft = end;
-      else extras.scrollLeft = target * width;
+      const end = ticker.scrollWidth - ticker.clientWidth;
+      if (by > 0 && ticker.scrollLeft >= end - 1) ticker.scrollLeft = 0;
+      else if (by < 0 && ticker.scrollLeft <= 1) ticker.scrollLeft = end;
+      else ticker.scrollLeft = target * width;
     }
 
     const moreLabel = '+' + extras.childElementCount + ' more';
@@ -642,16 +651,16 @@
       document.body.classList.toggle('expanded', !more.hidden);
       if (!more.hidden) {
         window.scrollTo(0, 0);
-        extras.scrollLeft = 0;
-        direction = 1;
+        ticker.scrollLeft = 0;
+        backwards = false;
       }
       syncScroll();
     });
     pause.addEventListener('click', () => setPaused(!paused));
     document.getElementById('prev').addEventListener('click', () => step(-1));
     document.getElementById('next').addEventListener('click', () => step(1));
-    extras.addEventListener('touchmove', () => setPaused(true), { passive: true });
-    extras.addEventListener('wheel', e => {
+    ticker.addEventListener('touchmove', () => setPaused(true), { passive: true });
+    ticker.addEventListener('wheel', e => {
       if (e.deltaX || e.shiftKey) setPaused(true);
     }, { passive: true });
     reducedMotion.addEventListener('change', () => setPaused(reducedMotion.matches));

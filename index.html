@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pavel Klyuev, SRE and platform engineer. Running production systems since 2012.">
+  <meta name="description" content="Pavel Klyuev, SRE and platform engineer. Running production systems since 2012. Infrastructure reviews, troubleshooting and ongoing support for small teams.">
   <meta name="color-scheme" content="light dark">
   <title>Pavel Klyuev — SRE / Platform Engineer</title>
   <link rel="icon" href="/favicon.ico?v=tux" sizes="16x16 32x32 48x48" type="image/x-icon">
@@ -85,14 +85,14 @@
     main {
       --extra: 0px;
       --screen: 100vh;
-      --scene: 300vh;
+      --scene: 400vh;
       --laptop-width: min(100%, 93vw, 45rem, max(23rem, 107vh));
       width: min(100%, 47rem);
       margin: 0 auto;
       overflow-anchor: none;
     }
     @supports (height: 100svh) {
-      main { --screen: 100svh; --scene: 300svh; }
+      main { --screen: 100svh; --scene: 400svh; }
     }
     header {
       position: sticky;
@@ -482,8 +482,8 @@
     .prompt i { color: #a5c9fa; font-style: normal; }
     .cursor { display: inline-block; height: 1.15em; width: .58em; vertical-align: -.2em; background: #9fdab5; }
     .output { flex: 1; min-height: 0; margin: .625rem 0; }
+    .terminal dl:not([hidden]) { display: grid; }
     .terminal dl {
-      display: grid;
       height: 100%;
       grid-auto-rows: minmax(0, 1fr);
       margin: 0;
@@ -502,12 +502,12 @@
     }
     .terminal .project-icon { flex: none; margin-right: .875rem; width: 2rem; height: 2rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
     .terminal dd { margin: 0; color: #c1c6c9; font-size: 1.25rem; line-height: 1.2; }
-    .terminal, .output, #companies > div { position: relative; }
-    #companies > div, .ready { opacity: var(--reveal, 1); }
+    .terminal, .output, .terminal dl > div { position: relative; }
+    .terminal dl > div, .ready { opacity: var(--reveal, 1); }
     .typing .ready, .reading .ready { opacity: 1; }
-    .company { display: flex; align-items: center; text-align: left; }
-    .company:disabled { cursor: default; }
-    .company::after {
+    .entry { display: flex; align-items: center; text-align: left; }
+    .entry:disabled { cursor: default; }
+    .entry::after {
       content: "";
       position: absolute;
       left: 0; top: 0; right: 0; bottom: 0;
@@ -518,17 +518,17 @@
       color: #9fdab5;
       font: 1.25rem/1 var(--mono);
     }
-    .company:enabled::after { content: "›"; }
+    .entry:enabled::after { content: "›"; }
     #companies dd { padding-right: 1.25rem; }
-    .company:focus { outline: none; }
-    .company:focus::after, #back-to-projects:focus { outline: 2px solid #9fdab5; outline-offset: 2px; }
-    .company:focus:not(:focus-visible)::after, #back-to-projects:focus:not(:focus-visible) { outline: none; }
+    .entry:focus { outline: none; }
+    .entry:focus::after, #back-to-projects:focus { outline: 2px solid #9fdab5; outline-offset: 2px; }
+    .entry:focus:not(:focus-visible)::after, #back-to-projects:focus:not(:focus-visible) { outline: none; }
     @media (hover: hover) {
-      .company:enabled:hover::after { background: #9fdab511; }
-      .company:enabled:hover, #back-to-projects:hover { color: #9fdab5; }
+      .entry:enabled:hover::after { background: #9fdab511; }
+      .entry:enabled:hover, #back-to-projects:hover { color: #9fdab5; }
     }
-    .company:active::after { background: #9fdab51a; }
-    .reading #companies { visibility: hidden; }
+    .entry:active::after { background: #9fdab51a; }
+    .reading dl { visibility: hidden; }
     .reading .ls { display: none; }
     .cat { color: #f6f5f1; }
     .file {
@@ -582,7 +582,7 @@
       .terminal dt { font-size: 1.25rem; }
       .terminal .project-icon { width: 7cqi; height: 7cqi; margin-right: .375rem; }
       .terminal dd { display: none; }
-      .company::after { font-size: 1rem; }
+      .entry::after { font-size: 1rem; }
       .reading .line, .reading .ready { display: none; }
       .reading .output { margin: 0; }
       .file-head { padding-bottom: .125rem; }
@@ -610,15 +610,60 @@
       #file-text p { margin-top: .125rem; padding-left: 1.25ch; }
     }
     @container (max-width: 18rem) {
-      .company:enabled::after { content: ""; }
+      .entry:enabled::after { content: ""; }
+    }
+
+    /* Both directories use the same display and file reader. */
+    #services { grid-template-columns: 1fr; outline: none; }
+    #services > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .5rem; align-content: center; }
+    #services dt { grid-area: 1 / 1; }
+    #services dd { display: block; }
+    #services .summary { grid-area: 2 / 1; padding-left: 2.875rem; font: 1.25rem/1 var(--sans); }
+    @container (width > 41rem) {
+      .service { padding-left: 2.875rem; }
+      .service .project-icon { position: absolute; left: 0; top: calc(50% - 1rem); }
+    }
+    #services .rate { grid-area: 1 / 2 / 3; padding-right: 1.5rem; }
+    #services .rate, .quote { color: #9fdab5; white-space: nowrap; }
+    .quote { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; font: 1.25rem/1.2 var(--mono); }
+    .quote a { display: inline-flex; align-items: center; min-height: 2rem; color: #a5c9fa; text-underline-offset: .2em; }
+    .quote a:hover, .quote a:focus-visible { color: #fff; }
+    .in-services #file-text p { padding: 0; }
+    .in-services #file-text p::before { content: none; }
+    @container (max-width: 41rem) {
+      #services .summary { display: none; }
+      #services .rate { grid-row: 1; }
+      .quote { margin-top: .5rem; }
+    }
+    @container (max-width: 31rem) {
+      .in-services .terminal:not(.reading) .line { display: none; }
+      #services .rate, .quote { font-size: 1rem; }
+      #services .rate { padding-right: 1rem; }
+      #services .project-icon { width: 5.5cqi; height: 5.5cqi; }
+      #services > div:nth-child(2) { border-top: 1px solid #ffffff1a; }
+      .quote { margin-top: .25rem; }
+    }
+    @container (max-width: 23rem) {
+      #services dt { font-size: 1rem; }
+      #services .rate { padding-right: .875rem; }
+      #services > div { gap: .125rem; }
+    }
+    @container (max-width: 21rem) {
+      .in-services .terminal:not(.reading) { padding-block: .125rem; line-height: 1; }
+      .in-services .output { margin: 0; }
     }
 
     /* The same contact panel sits below the terminal in the static layout. */
-    .steps { display: flex; justify-content: center; }
+    .steps { display: flex; flex-wrap: wrap; justify-content: center; }
     .steps .jump { margin-left: 0; margin-right: 0; white-space: nowrap; }
-    @media (max-width: 21rem) {
-      .steps .jump { padding: 0 .5rem; }
+    @media (max-width: 32rem) {
+      .steps .jump { font-size: 1rem; padding: 0 .375rem; }
     }
+    @media (max-width: 21rem) {
+      .steps .jump { padding: 0 .25rem; }
+      .steps .arrow { display: none; }
+    }
+    .in-services .project-steps, main:not(.in-services) .service-steps { display: none; }
     .contact-steps { padding-bottom: 1rem; }
     #contact {
       position: relative;
@@ -745,8 +790,8 @@
     .pinned .stage > section { grid-area: 2 / 1; align-self: center; }
     .pinned #projects { min-height: 0; padding: 0 0 3rem; margin-top: var(--extra); }
     .pinned .steps { grid-area: 3 / 1; margin-bottom: 0; padding-bottom: 0; }
-    .pinned.end .profile-steps, .pinned:not(.end) .project-steps,
-    .pinned.rear .project-steps, .pinned:not(.rear) .contact-steps { visibility: hidden; }
+    .pinned.end .profile-steps, .pinned:not(.end) .project-steps, .pinned:not(.end) .service-steps,
+    .pinned.rear .project-steps, .pinned.rear .service-steps, .pinned:not(.rear) .contact-steps { visibility: hidden; }
     .pinned .stage > #contact { display: none; }
     .pinned #contact {
       position: absolute;
@@ -793,6 +838,10 @@
       ul { grid-auto-rows: auto; align-items: start; }
       li:hover [role="tooltip"], li:focus-within [role="tooltip"] { position: static; display: block; width: 100%; }
       #production .stats { display: none; }
+      #services:target { display: grid; scroll-margin-top: 12rem; }
+      #services:target ~ #companies, .terminal:has(#services:target) .prompt,
+      main:has(#services:target) .project-steps { display: none; }
+      main:has(#services:target) .service-steps { display: flex; }
     </style>
   </noscript>
 </head>
@@ -834,7 +883,7 @@
           </div>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="coins" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#f7ad1f" d="M4 3h1v2h2v1H5v2H4V6H2V5h2zM19 1h1v1h1v1h-1v1h-1V3h-1V2h1z"/>
             <path d="M11 4h6v1h2v1h1v13h-1v1h-2v1H9V6h1V5h1z"/>
             <path fill="#d47b22" d="M10 7h9v2h-9zM10 11h9v2h-9zM10 15h9v2h-9zM10 18h9v1h-2v1h-7z"/>
@@ -860,7 +909,7 @@
           </div>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="servers" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 1h6v1h2v2h2v1h2v1h1v2h1v4h-1v1h-1v1H3v-1H2v-1H1V8h1V6h2V5h2V4h1V2h2z"/>
             <path fill="#94d0ff" d="M9 2h6v1h2v2h2v1h2v2h1v4H2V8h1V7h1V6h3V4h1V3h1z"/>
             <path fill="#e3f7ff" d="M9 2h6v1h-5v1H9v2H7V4h1V3h1zM4 6h3v1H4zM2 8h1V7h1v2H3v2H2z"/>
@@ -916,7 +965,7 @@
           </div>
         </li>
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="team" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 5h4v1h1v1h1v6H9v1h1v6H1v-4h1v-1h1v-1h1v-1H3v-1H2V7h1V6h1zM16 5h4v1h1v1h1v5h-1v1h-1v1h1v1h1v1h1v4h-9v-6h1v-1h-1V7h1V6h1z"/>
             <path fill="#b69af7" d="M4 6h4v1h1v2H4v1H3V7h1zM4 15h4v4H2v-3h2z"/>
             <path fill="#589ff1" d="M16 6h4v1h1v3h-1V9h-5V7h1zM16 15h4v1h2v3h-6z"/>
@@ -994,8 +1043,9 @@
       </ul>
     </section>
     <nav class="steps profile-steps" aria-label="From profile">
-      <a class="jump" href="#projects" aria-label="Show selected projects">↓ ~/projects</a>
-      <a class="jump" href="#contact" aria-label="Show contact details">↓ ~/contact</a>
+      <a class="jump" href="#services" aria-label="Show services and prices"><span class="arrow" aria-hidden="true">↓&nbsp;</span>~/services</a>
+      <a class="jump" href="#projects" aria-label="Show selected projects"><span class="arrow" aria-hidden="true">↓&nbsp;</span>~/projects</a>
+      <a class="jump" href="#contact" aria-label="Show contact details"><span class="arrow" aria-hidden="true">↓&nbsp;</span>~/contact</a>
     </nav>
 
     <section id="projects" tabindex="-1" aria-label="Selected projects">
@@ -1011,12 +1061,95 @@
             <div class="display">
               <div class="terminal">
                 <div class="prompt line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~</i>$ <span class="command">cd ~/projects</span></div>
-                <div class="prompt list-line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~/projects</i>$ <span class="ls">ls</span><span class="cat"></span></div>
+                <div class="prompt list-line" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i class="path">~/projects</i>$ <span class="ls">ls</span><span class="cat"></span></div>
                 <div class="output">
+                  <dl id="services" aria-label="Services and prices" tabindex="-1" hidden>
+                    <div>
+                      <dt>
+                        <button type="button" class="entry service" value="review" aria-controls="project-file" aria-describedby="review-rate" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#263547"/>
+                            <path fill="#81b8ff" d="M6 2h6v1h2v2h1v6h-1v2h-2v1H6v-1H4v-2H3V5h1V3h2z"/>
+                            <path fill="#172c49" d="M6 5h6v6H6z"/>
+                            <path fill="#d4ecff" d="M7 4h4v1H7zM5 5h2v2H6v2H5zM12 12h2v1h1v1h1v1h1v1h1v2h-3v-1h-1v-1h-1v-1h-1v-1h-1v-1h1z"/>
+                          </svg>
+                          Infrastructure review
+                        </button>
+                      </dt>
+                      <dd class="summary">Security, performance and reliability</dd>
+                      <dd class="rate" id="review-rate">from €300</dd>
+                      <template>
+                        <p>Get a short report on security gaps, bottlenecks and single points of failure, with a list of what to fix first.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt>
+                        <button type="button" class="entry service" value="costs" aria-controls="project-file" aria-describedby="costs-rate" disabled>
+                          <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#coins"/>
+                          </svg>
+                          Cloud cost review
+                        </button>
+                      </dt>
+                      <dd class="summary">What to cut and how much you could save</dd>
+                      <dd class="rate" id="costs-rate">from €250</dd>
+                      <template>
+                        <p>See which resources sit idle or cost more than they should, with a monthly savings estimate for each change.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt>
+                        <button type="button" class="entry service" value="debug" aria-controls="project-file" aria-describedby="debug-rate" disabled>
+                          <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <rect width="20" height="20" fill="#402835"/>
+                            <path fill="#ff8391" d="M2 5h2v1h2v2H4V7H2zM14 6h2V5h2v2h-2v1h-2zM2 10h16v2H2zM2 15h2v-1h2v2H4v1H2zM14 14h2v1h2v2h-2v-1h-2zM7 4h6v1h1v2H6V5h1zM6 8h8v1h1v6h-1v1h-1v1H7v-1H6v-1H5V9h1z"/>
+                            <path fill="#ffd5c2" d="M6 2h2v2H6zM12 2h2v2h-2zM7 9h2v4H7z"/>
+                            <path fill="#803242" d="M10 9h1v8h-1z"/>
+                          </svg>
+                          Troubleshooting
+                        </button>
+                      </dt>
+                      <dd class="summary">Outages, slow apps and failed deployments</dd>
+                      <dd class="rate" id="debug-rate">€80/hour</dd>
+                      <template>
+                        <p>Describe what went wrong and when it started. We’ll track down the cause, apply a fix and check that it works.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt>
+                        <button type="button" class="entry service" value="setup" aria-controls="project-file" aria-describedby="setup-rate" disabled>
+                          <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#servers"/>
+                          </svg>
+                          Infrastructure setup
+                        </button>
+                      </dt>
+                      <dd class="summary">Servers, deployments and backups</dd>
+                      <dd class="rate" id="setup-rate">from €500</dd>
+                      <template>
+                        <p>Servers, automated deployments, monitoring and backups, plus a short guide for your team.</p>
+                      </template>
+                    </div>
+                    <div>
+                      <dt>
+                        <button type="button" class="entry service" value="support" aria-controls="project-file" aria-describedby="support-rate" disabled>
+                          <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#team"/>
+                          </svg>
+                          Ongoing support
+                        </button>
+                      </dt>
+                      <dd class="summary">Maintenance and incident response</dd>
+                      <dd class="rate" id="support-rate">from €800/month</dd>
+                      <template>
+                        <p>Get help with updates, alerts and incidents. We’ll agree on support hours and response times up front.</p>
+                      </template>
+                    </div>
+                  </dl>
                   <dl id="companies">
                     <div>
                       <dt>
-                        <button type="button" class="company" value="kubernetes" aria-controls="project-file" disabled>
+                        <button type="button" class="entry company" value="kubernetes" aria-controls="project-file" disabled>
                           <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
                             <rect width="20" height="20" fill="#243248"/>
                             <path fill="#78b3ff" d="M7 3h6v1h2v2h2v1h1v5h-2v1H4v-1H2V7h2V6h2V4h1z"/>
@@ -1038,7 +1171,7 @@
                     </div>
                     <div>
                       <dt>
-                        <button type="button" class="company" value="voice" aria-controls="project-file" disabled>
+                        <button type="button" class="entry company" value="voice" aria-controls="project-file" disabled>
                           <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
                             <rect width="20" height="20" fill="#193933"/>
                             <path fill="#5ac3ac" d="M2 9h1v2H2zM4 7h1v6H4zM16 7h1v6h-1zM18 9h1v2h-1z"/>
@@ -1057,7 +1190,7 @@
                     </div>
                     <div>
                       <dt>
-                        <button type="button" class="company" value="data" aria-controls="project-file" disabled>
+                        <button type="button" class="entry company" value="data" aria-controls="project-file" disabled>
                           <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
                             <rect width="20" height="20" fill="#322a46"/>
                             <path fill="#a084e1" d="M4 5h12v11h-2v1H6v-1H4z"/>
@@ -1077,7 +1210,7 @@
                     </div>
                     <div>
                       <dt>
-                        <button type="button" class="company" value="delivery" aria-controls="project-file" disabled>
+                        <button type="button" class="entry company" value="delivery" aria-controls="project-file" disabled>
                           <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
                             <rect width="20" height="20" fill="#42272f"/>
                             <path fill="#fe8d91" d="M4 5h9v9H2v-3h3v-1H3V8h3V7H4zM14 8h2v1h1v2h1v3h-4z"/>
@@ -1098,7 +1231,7 @@
                     </div>
                     <div>
                       <dt>
-                        <button type="button" class="company" value="databases" aria-controls="project-file" disabled>
+                        <button type="button" class="entry company" value="databases" aria-controls="project-file" disabled>
                           <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
                             <rect width="20" height="20" fill="#193842"/>
                             <path fill="#3399a7" d="M3 11h3v5H3zM7 8h3v8H7zM11 4h3v12h-3zM15 7h2v9h-2z"/>
@@ -1118,7 +1251,7 @@
                     </div>
                     <div>
                       <dt>
-                        <button type="button" class="company" value="migrations" aria-controls="project-file" disabled>
+                        <button type="button" class="entry company" value="migrations" aria-controls="project-file" disabled>
                           <svg class="project-icon" viewBox="0 0 20 20" aria-hidden="true">
                             <rect width="20" height="20" fill="#413124"/>
                             <path fill="#ffd589" d="M3 5h10V3h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1V8H3z"/>
@@ -1145,7 +1278,7 @@
                     <div id="file-text"></div>
                   </article>
                 </div>
-                <div class="prompt ready" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i>~/projects</i>$ <span class="typed"></span><span class="cursor"></span></div>
+                <div class="prompt ready" aria-hidden="true"><span class="user"><b>pavel@linux</b>:</span><i class="path">~/projects</i>$ <span class="typed"></span><span class="cursor"></span></div>
               </div>
             </div>
             <div class="cover" aria-hidden="true">&gt;_</div>
@@ -1153,9 +1286,15 @@
         </div>
       </div>
     </section>
+    <nav class="steps service-steps" aria-label="From services">
+      <a class="jump" href="#profile" aria-label="Back to achievements"><span class="arrow" aria-hidden="true">↑&nbsp;</span>cd ..</a>
+      <a class="jump" href="#projects" aria-label="Show selected projects"><span class="arrow" aria-hidden="true">↓&nbsp;</span>~/projects</a>
+      <a class="jump" href="#contact" aria-label="Show contact details"><span class="arrow" aria-hidden="true">↓&nbsp;</span>~/contact</a>
+    </nav>
     <nav class="steps project-steps" aria-label="From projects">
-      <a class="jump" href="#profile" aria-label="Back to achievements">↑ cd ..</a>
-      <a class="jump" href="#contact" aria-label="Show contact details">↓ ~/contact</a>
+      <a class="jump" href="#profile" aria-label="Back to achievements"><span class="arrow" aria-hidden="true">↑&nbsp;</span>cd ..</a>
+      <a class="jump" href="#services" aria-label="Show services and prices"><span class="arrow" aria-hidden="true">↑&nbsp;</span>~/services</a>
+      <a class="jump" href="#contact" aria-label="Show contact details"><span class="arrow" aria-hidden="true">↓&nbsp;</span>~/contact</a>
     </nav>
 
     <section id="contact" aria-label="Contact" tabindex="-1">
@@ -1186,8 +1325,9 @@
       </div>
     </section>
     <nav class="steps contact-steps" aria-label="From contact details">
-      <a class="jump" href="#projects" aria-label="Back to projects">↑ ~/projects</a>
-      <a class="jump" href="#profile" aria-label="Back to achievements">↑ ~</a>
+      <a class="jump" href="#profile" aria-label="Back to achievements"><span class="arrow" aria-hidden="true">↑&nbsp;</span>~</a>
+      <a class="jump" href="#services" aria-label="Show services and prices"><span class="arrow" aria-hidden="true">↑&nbsp;</span>~/services</a>
+      <a class="jump" href="#projects" aria-label="Show selected projects"><span class="arrow" aria-hidden="true">↑&nbsp;</span>~/projects</a>
     </nav>
   </div>
   </main>
@@ -1300,19 +1440,38 @@
     const command = projects.querySelector('.command');
     const listCommand = projects.querySelector('.ls');
     const listLine = projects.querySelector('.list-line');
-    const rows = [...projects.querySelectorAll('#companies > div'), projects.querySelector('.ready')];
+    const services = document.getElementById('services');
+    const portfolio = document.getElementById('companies');
+    const back = document.getElementById('back-to-projects');
+    const ready = projects.querySelector('.ready');
+    const paths = projects.querySelectorAll('.path');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let distance = 0;
     let focusTarget;
 
     const terminal = projects.querySelector('.terminal');
-    const companies = [...projects.querySelectorAll('.company')];
+    const entries = [...terminal.querySelectorAll('.entry')];
     const file = document.getElementById('project-file');
     const fileName = document.getElementById('file-name');
     const fileText = document.getElementById('file-text');
     const typed = terminal.querySelector('.typed');
     const cat = terminal.querySelector('.cat');
-    let selected, typingTimer;
+    let selected, typingTimer, directory;
+
+    function showDirectory(list) {
+      if (directory === list) return;
+      closeFile(false);
+      directory = list;
+      const isService = list === services;
+      const name = isService ? 'services' : 'projects';
+      story.classList.toggle('in-services', isService);
+      services.hidden = !isService;
+      portfolio.hidden = isService;
+      projects.setAttribute('aria-label', isService ? 'Services and prices' : 'Selected projects');
+      back.setAttribute('aria-label', 'Back to ' + name);
+      command.textContent = 'cd ~/' + name;
+      paths.forEach(path => path.textContent = '~/' + name);
+    }
 
     function updateFileScroll() {
       if (file.hidden) return;
@@ -1347,8 +1506,17 @@
         cat.textContent = line;
         fileName.textContent = button.textContent.trim();
         fileName.prepend(button.querySelector('.project-icon').cloneNode(true));
-        fileText.textContent = '';
-        fileText.append(button.closest('div').querySelector('template').content.cloneNode(true));
+        const row = button.closest('div');
+        fileText.replaceChildren(row.querySelector('template').content.cloneNode(true));
+        if (directory === services) {
+          const quote = document.createElement('div');
+          const email = document.createElement('a');
+          quote.className = 'quote';
+          email.href = address.href + '?subject=' + encodeURIComponent(fileName.textContent.trim());
+          email.textContent = 'Email Pavel →';
+          quote.append(row.querySelector('.rate').textContent, email);
+          fileText.append(quote);
+        }
         terminal.classList.replace('typing', 'reading');
         file.hidden = false;
         fileText.scrollTop = 0;
@@ -1358,8 +1526,8 @@
       type();
     }
 
-    companies.forEach(button => button.addEventListener('click', () => readFile(button)));
-    document.getElementById('back-to-projects').addEventListener('click', () => closeFile());
+    entries.forEach(button => button.addEventListener('click', () => readFile(button)));
+    back.addEventListener('click', () => closeFile());
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       if (selected) closeFile();
@@ -1416,13 +1584,14 @@
         if (selected && (scrollY <= 0 || projects.getBoundingClientRect().top >= innerHeight)) closeFile(false);
         return placeTip();
       }
-      // The first screen opens the laptop. The second turns it around.
+      // Open the laptop, change directories, then turn it around.
       const progress = Math.max(0, (scrollY - extra) / distance);
       const part = (from, to) => Math.min(1, Math.max(0, (progress - from) / (to - from)));
       const smooth = t => t * t * (3 - 2 * t);
       const fade = smooth(part(.035, .24));
       const open = smooth(part(.2, .69));
-      const turn = smooth(part(1.18, 1.93));
+      const turn = smooth(part(2.18, 2.93));
+      showDirectory(progress < 1.5 ? services : portfolio);
       if (progress > 0 && !inline && active) setActive(null);
       if (progress < .6 || turn >= .5) closeFile(false);
       story.classList.toggle('entering', progress > .1);
@@ -1440,12 +1609,14 @@
       drawCommand(command, part(.38, .56));
       listLine.style.setProperty('--reveal', part(.55, .58));
       drawCommand(listCommand, part(.57, .62));
-      rows.forEach((row, index) => {
-        const start = .62 + .24 * index / companies.length;
+      const rows = directory.children;
+      for (let index = 0; index <= rows.length; index++) {
+        const row = rows[index] || ready;
+        const start = .62 + .24 * index / rows.length;
         const visible = part(start, start + .08);
         row.style.setProperty('--reveal', visible);
-        if (companies[index]) companies[index].disabled = visible < .9 || turn > .15;
-      });
+        if (row !== ready) row.querySelector('button').disabled = visible < .9 || turn > .15;
+      }
       if (focusTarget && Math.abs(scrollY - positionFor(focusTarget)) < 2) {
         focusTarget.focus({preventScroll: true});
         focusTarget = null;
@@ -1457,7 +1628,7 @@
       header.style.removeProperty('--head-top');
       story.classList.toggle('pinned', !reducedMotion.matches);
       if (stage.offsetHeight > innerHeight + 1) story.classList.remove('pinned');
-      distance = story.classList.contains('pinned') ? (story.offsetHeight - innerHeight) / 2 : 0;
+      distance = story.classList.contains('pinned') ? (story.offsetHeight - innerHeight) / 3 : 0;
       if (distance > 0) {
         if (contact.parentElement !== lid) lid.append(contact);
         ratio = machine.offsetHeight / machine.offsetWidth;
@@ -1466,8 +1637,9 @@
       } else {
         story.classList.remove('pinned', 'entering', 'exit', 'end', 'rear', 'moving');
         if (contact.parentElement === lid) contactSteps.before(contact);
-        [achievements, projects, machine, command, listLine, listCommand, ...rows].forEach(el => el.removeAttribute('style'));
-        companies.forEach(button => button.disabled = false);
+        [achievements, projects, machine, command, listLine, listCommand, ready, ...services.children, ...portfolio.children].forEach(el => el.removeAttribute('style'));
+        entries.forEach(button => button.disabled = false);
+        if (!directory) showDirectory(['#projects', '#work'].includes(location.hash) ? portfolio : services);
         distance = 0;
         focusTarget = null;
       }
@@ -1477,7 +1649,7 @@
 
     function positionFor(target) {
       if (target === story) return 0;
-      return Math.round(extra + (target === contact ? 2 : 1) * distance);
+      return Math.round(extra + (target === contact ? 3 : target === projects ? 2 : 1) * distance);
     }
 
     document.querySelectorAll('.jump').forEach(link => {
@@ -1489,7 +1661,10 @@
       });
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        if (target !== projects) closeFile(false);
+        closeFile(false);
+        if (!distance && (target === services || target === projects)) {
+          showDirectory(target === services ? services : portfolio);
+        }
         if (!distance) return;
         event.preventDefault();
         focusTarget = target;
@@ -1502,11 +1677,15 @@
     document.fonts?.addEventListener('loadingdone', layoutStory);
     layoutStory();
 
-    // Native anchors handle the static layout. The pinned scenes share one position.
+    // Direct links open the right directory even when motion is disabled.
     function followLink() {
-      if (!distance) return;
-      if (location.hash === '#contact') window.scrollTo(0, positionFor(contact));
-      if (['#projects', '#work'].includes(location.hash)) window.scrollTo(0, positionFor(projects));
+      const target = location.hash === '#work' ? projects : document.getElementById(location.hash.slice(1));
+      if (![services, projects, contact, story].includes(target)) return;
+      if (distance) window.scrollTo(0, positionFor(target));
+      else if (target === services || target === projects) {
+        showDirectory(target === services ? services : portfolio);
+        projects.scrollIntoView();
+      }
     }
     window.addEventListener('load', () => requestAnimationFrame(followLink));
     window.addEventListener('hashchange', followLink);

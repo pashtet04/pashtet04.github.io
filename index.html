@@ -11,6 +11,12 @@
   <link rel="preload" href="fonts/PixelOperator-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
+      font-family: Inter;
+      src: url("fonts/Inter-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
       font-family: "Pixel Operator";
       src: url("fonts/PixelOperator-Regular.woff2") format("woff2");
       font-weight: 400;
@@ -481,7 +487,13 @@
     .prompt b { color: #9fdab5; }
     .prompt i { color: #a5c9fa; font-style: normal; }
     .cursor { display: inline-block; height: 1.15em; width: .58em; vertical-align: -.2em; background: #9fdab5; }
-    .output { flex: 1; min-height: 0; margin: .625rem 0; }
+    /* Keep pixel lettering in the shell, with a proportional face for its contents. */
+    .output {
+      flex: 1;
+      min-height: 0;
+      margin: .625rem 0;
+      font: 400 .9375rem/1.3 Inter, system-ui, sans-serif;
+    }
     .terminal dl:not([hidden]) { display: grid; }
     .terminal dl {
       height: 100%;
@@ -495,13 +507,16 @@
       gap: 1rem;
     }
     .terminal dl > div + div { border-top: 1px solid #ffffff1a; }
-    .terminal dt {
+    .terminal dt, #file-name {
       display: flex;
       align-items: center;
-      font: 700 1.5rem/1 var(--sans);
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      line-height: 1.2;
     }
     .terminal .project-icon { flex: none; margin-right: .875rem; width: 2rem; height: 2rem; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff12; }
-    .terminal dd { margin: 0; color: #c1c6c9; font-size: 1.25rem; line-height: 1.2; }
+    .terminal dd { margin: 0; color: #cbd0d3; }
     .terminal, .output, .terminal dl > div { position: relative; }
     .terminal dl > div, .ready { opacity: var(--reveal, 1); }
     .typing .ready, .reading .ready { opacity: 1; }
@@ -516,7 +531,8 @@
       justify-content: flex-end;
       border-radius: .375rem;
       color: #9fdab5;
-      font: 1.25rem/1 var(--mono);
+      font-size: 1.25rem;
+      font-weight: 400;
     }
     .entry:enabled::after { content: "›"; }
     #companies dd { padding-right: 1.25rem; }
@@ -545,30 +561,29 @@
       padding: .5rem 0 .75rem;
       border-bottom: 1px solid #ffffff24;
     }
-    #file-name { display: flex; align-items: center; margin: 0; font: 700 1.5rem/1 var(--sans); }
-    #back-to-projects { color: #9fdab5; font-size: 1.25rem; min-height: 2.75rem; padding: 0 .25rem; }
+    #file-name { margin: 0; font-size: 1.25rem; }
+    #back-to-projects { color: #9fdab5; font-weight: 500; min-height: 2.75rem; padding: 0 .25rem; }
     #back-to-projects:hover { text-decoration: underline; text-underline-offset: .25rem; }
-    #file-text { flex: 1; min-height: 0; overflow: auto; color: #e0e3e3; font: 1.5rem/1.25 var(--sans); }
+    #file-text { flex: 1; min-height: 0; overflow: auto; color: #e0e3e3; font-size: 1.0625rem; line-height: 1.45; }
     #file-text:focus { outline: 1px solid #9fdab5; outline-offset: 2px; }
-    #file-text p { position: relative; margin: .875rem 0 0; padding-left: 2ch; }
+    #file-text p { position: relative; margin: .5rem 0 0; padding-left: 1.5ch; }
     #file-text p::before { content: "-"; position: absolute; left: 0; color: #9fdab5; }
     @container (max-width: 41rem) {
       .display { padding: .875rem .5rem .5rem; border-radius: .875rem .875rem .25rem .25rem; }
       .display::before { top: .3125rem; }
       .terminal { padding: .5rem 1rem; font-size: 1.25rem; line-height: 1.2; }
-      .output { margin: .3125rem 0; }
+      .output { margin: .3125rem 0; font-size: .875rem; }
       .terminal dl > div { grid-template-columns: 39% 1fr; gap: .5rem; }
-      .terminal dt { font-size: 1.25rem; }
-      .terminal dd { font-size: 1.25rem; }
+      .terminal dt { font-size: 1rem; }
       #companies dd { padding-right: .875rem; }
       .terminal .project-icon { width: 1.625rem; height: 1.625rem; margin-right: .5rem; }
       .edge, .hinge { height: .5rem; }
       .ports { width: .5rem; }
       .file-head { padding: 0 0 .25rem; }
-      #file-name { font-size: 1.5rem; }
-      #back-to-projects { font-size: 1.25rem; min-height: 2rem; }
-      #file-text { font-size: 1.25rem; line-height: 1.3; }
-      #file-text p { margin-top: .5rem; padding-left: 1.5ch; }
+      #file-name { font-size: 1.125rem; }
+      #back-to-projects { min-height: 2rem; }
+      #file-text { font-size: .9375rem; line-height: 1.35; }
+      #file-text p { margin-top: .375rem; }
     }
     /* Keep all six projects within reach on a phone. */
     @container (max-width: 31rem) {
@@ -579,15 +594,16 @@
       .terminal dl { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .875rem; }
       .terminal dl > div { grid-template-columns: 1fr; }
       .terminal dl > div:nth-child(2) { border-top: 0; }
-      .terminal dt { font-size: 1.25rem; }
+      .terminal dt { font-size: clamp(.78125rem, 3.95cqi, 1rem); }
+      .company { padding-right: .625rem; }
       .terminal .project-icon { width: 7cqi; height: 7cqi; margin-right: .375rem; }
       .terminal dd { display: none; }
       .entry::after { font-size: 1rem; }
       .reading .line, .reading .ready { display: none; }
       .reading .output { margin: 0; }
       .file-head { padding-bottom: .125rem; }
-      #file-name { font-size: 1.25rem; }
-      #file-text { font: 1.25rem/1.2 var(--sans); }
+      #file-name { font-size: 1rem; }
+      #file-text { font-size: .875rem; }
       #file-text p { margin-top: .25rem; }
     }
     @container (max-width: 24rem) {
@@ -595,13 +611,12 @@
       .reading .list-line { line-height: 2rem; border-bottom: 1px solid #ffffff24; }
       .file-head { position: absolute; right: 0; bottom: 100%; padding: 0; border: 0; }
       #file-name { display: none; }
-      #file-text { font-size: 1.25rem; }
+      #file-text { font-size: .8125rem; line-height: 1.3; }
     }
     @container (max-width: 21rem) {
       .terminal { padding-inline: .375rem; line-height: 1.25; }
       .line .user, .reading .list-line i, .typing .ready i { display: none; }
       .terminal dl { column-gap: .5rem; }
-      .terminal dt { font-size: 1rem; }
       .output { margin: .125rem 0; }
       .terminal.reading { padding-block: .125rem .25rem; }
       .reading .list-line { line-height: 1.5rem; }
@@ -618,33 +633,41 @@
     #services > div { grid-template-columns: minmax(0, 1fr) auto; gap: 0 .5rem; align-content: center; }
     #services dt { grid-area: 1 / 1; }
     #services dd { display: block; }
-    #services .summary { grid-area: 2 / 1; padding-left: 2.875rem; font: 1.25rem/1 var(--sans); }
-    @container (width > 41rem) {
-      .service { padding-left: 2.875rem; }
-      .service .project-icon { position: absolute; left: 0; top: calc(50% - 1rem); }
+    #services .summary { grid-area: 2 / 1; padding-top: .125rem; }
+    @container (width > 36rem) {
+      .service, #services .summary { padding-left: 2.875rem; }
+      .service .project-icon { position: absolute; left: 0; inset-block: 0; margin-block: auto; }
     }
     #services .rate { grid-area: 1 / 2 / 3; padding-right: 1.5rem; }
-    #services .rate, .quote { color: #9fdab5; white-space: nowrap; }
-    .quote { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; font: 1.25rem/1.2 var(--mono); }
+    #services .rate, .quote {
+      color: #9fdab5;
+      white-space: nowrap;
+      font-size: 1rem;
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+    }
+    .quote { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; }
     .quote a { display: inline-flex; align-items: center; min-height: 2rem; color: #a5c9fa; text-underline-offset: .2em; }
     .quote a:hover, .quote a:focus-visible { color: #fff; }
     .in-services #file-text p { padding: 0; }
     .in-services #file-text p::before { content: none; }
     @container (max-width: 41rem) {
+      #services .rate, .quote { font-size: .9375rem; }
+      .quote { margin-top: .5rem; }
+    }
+    @container (max-width: 36rem) {
       #services .summary { display: none; }
       #services .rate { grid-row: 1; }
-      .quote { margin-top: .5rem; }
     }
     @container (max-width: 31rem) {
       .in-services .terminal:not(.reading) .line { display: none; }
-      #services .rate, .quote { font-size: 1rem; }
+      #services .rate, .quote { font-size: clamp(.75rem, 3.65cqi, .9375rem); }
       #services .rate { padding-right: 1rem; }
       #services .project-icon { width: 5.5cqi; height: 5.5cqi; }
       #services > div:nth-child(2) { border-top: 1px solid #ffffff1a; }
       .quote { margin-top: .25rem; }
     }
     @container (max-width: 23rem) {
-      #services dt { font-size: 1rem; }
       #services .rate { padding-right: .875rem; }
       #services > div { gap: .125rem; }
     }
